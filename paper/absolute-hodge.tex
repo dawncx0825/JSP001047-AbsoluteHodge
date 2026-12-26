@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{154969}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Recovering absolute Hodge classes from orbit averages}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Orbit averages and absolute Hodge classes}}
+\fancyhead[R]{\small\thepage}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\tr}{\operatorname{av}_2}
+\newcommand{\bZ}{\mathcal Z}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/#1.lean}{\texttt{#2}}}
+\newcommand{\mt}[2]{\oai{MumfordTate/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Recovering absolute Hodge classes\\from orbit averages}\\[5pt]\large A middle-degree criterion over the rationals}
+\author{\href{https://github.com/dawncx0825}{dawncx0825}\quad\textnormal{\small with OpenAI Codex}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An average seems to lose the action of a specified Galois element. We show how to recover that action by averaging a class supported on just one component of a scheme over the rationals. We give an equivalence between Deligne's full absolute Hodge conjecture and two tests. The first is finiteness of a dyadic orbit over finitely generated fields. The second concerns only averages in middle cohomology of blow-ups of projective space over $\Q$. One blow-up suffices for all codimensions of a given variety. We apply the criterion using Zhang--Yang's reduction, the arithmetic estimates of OpenAI and two internal comparison results of its source archive. The deduction uses no two-embedding comparison theorem. We specify the research inputs separately from the equivalence, which needs only classical results.
+\end{abstract}
+
+\section{The criterion}
+
+Fix $\qb\subset\C$. For a smooth projective scheme $X/\C$ put
+\[
+ V^p(X)=H^{2p}(X(\C),\Q)(p),\qquad
+ D^p(X)=H^{2p}_{\dR}(X/\C)(p).
+\]
+Use $c_X$ for Betti to de Rham comparison and $e_{X,\ell}$ for Betti to \'etale comparison after extension to $\Q_\ell$. Write $\Hdg^p(X)=V^p(X)\cap c_X^{-1}F^0$. Here $\Q(1)_B=(2\pi i)\Q$, the twist shifts $F^a$ to the old $F^{a+p}$, and $2\pi i$ corresponds at $\ell$ to $(\exp(2\pi i/\ell^r))_r$. Thus in untwisted bases a twist by $p$ multiplies the Betti to de Rham matrix by $(2\pi i)^p$ and the Galois action by $\chi_\ell^p$, with $\chi_\ell$ the cyclotomic character. For a model over $K\subset\C$, use $D^p(X/K)$ for its $K$-form, and $G_K=\Gal(\bar K/K)$ with $\bar K$ the algebraic closure in $\C$. We use geometric base change to put the arithmetic action on $V^p(X_\C)\otimes\Q_\ell$.
+
+For $\sigma\in\Aut(\C)$ use pullback along $X^\sigma\to X$ on algebraic cohomology. Denote these maps by $\sigma_{\dR}$ and $\sigma_\ell$ including the coefficient twists. The assertion \textbf{(AH)} is that for every $v\in\Hdg^p(X)$ there is a single $v^\sigma\in\Hdg^p(X^\sigma)$ with
+\begin{equation}\label{pair}
+ c_{X^\sigma}(v^\sigma)=\sigma_{\dR}c_X(v),\qquad
+ e_{X^\sigma,\ell}(v^\sigma)=\sigma_\ell e_{X,\ell}(v)\quad\text{for all primes }\ell .
+\end{equation}
+Comparisons on rational vectors suppress extension of scalars. No map on singular cochains induced by a discontinuous $\sigma$ is intended.
+
+\paragraph{The two tests.}
+For a rational vector $u$ with finite dyadic orbit $O$ under the group under consideration, write $\tr(u)=|O|^{-1}\sum_{z\in O}z$. This starts as a vector over $\Q_2$.
+\begin{itemize}
+\item[\textbf{(F)}] For $K\subset\C$ finitely generated over $\Q$, $X/K$ smooth projective, and $v\in\Hdg^p(X_\C)$, the $G_K$-orbit of $v\otimes1$ at $2$ is finite.
+\item[\textbf{(T)}] Let $R=\operatorname{Bl}_{Z}\PP^{2m}_{\Q}$ with $Z$ smooth projective of pure dimension $d<m$, possibly geometrically disconnected. For $u\in\Hdg^m(R_\C)$ with finite dyadic $G_\Q$-orbit, $\tr(u)$ comes from $a\in V^m(R_\C)$ such that
+\begin{equation}\label{trace}
+ c_R(a)\in D^m(R/\Q),\qquad
+ e_{R,\ell}(a)\in H^{2m}_{\et}(R_{\qb},\Q_\ell(m))^{G_\Q}\quad(\text{all }\ell).
+\end{equation}
+\end{itemize}
+There is no Hodge requirement on $a$ in this test. The test says nothing about the value of an individual conjugate.
+
+\begin{theorem}[Trace criterion]\label{crit}
+\textbf{(AH)} is equivalent to \textbf{(F)} and \textbf{(T)} together. In the reverse implication, for a fixed smooth projective complex variety, a single $R$ suffices for every $p$ and every rational Hodge class.
+\end{theorem}
+
+\begin{theorem}[Application of the comparison results]\label{app}
+Using the results of \cite{M,Archive} specified in Sections~\ref{secF}--\ref{secT}, every rational Hodge class satisfies \eqref{pair}. This gives the paired assertion over algebraically closed fields of finite transcendence degree, including finite ad\`eles and Hodge tensors.
+\end{theorem}
+
+\paragraph{Scope and prior work.}
+Fu's earlier research draft \cite[Theorem A]{Fu} already states \eqref{pair}. Goel \cite[Theorem 1.1]{Goel} treats de Rham and $2$ together. Barez \cite[Theorem C]{Barez} obtains simultaneous \'etale transport from an affine monodromy assertion, using rational components and a dyadic theorem for the Hodge comparison. The archive itself includes number-field conjugacy results. We claim no priority for the full conjecture. Our argument isolates the orbit average, recovers the specified action by disjoint supports and puts the test in a single middle degree on a rational variety. The use of a composite structure map to induce representations is classical, cf.\ \cite[p.~1]{Moonen}. The geometric reduction is indebted to Voisin and Zhang--Yang \cite{V,ZY}.
+
+Theorem~\ref{app} is a deduction from recent research results. It depends on their correctness, including the geometric content of internal source theorems. We spell out the use of these results, without claiming independent kernel replay, peer review or a Lean formalization of this paper.
+
+\section{Proof of the trace criterion}
+
+\subsection{Necessity}
+Suppose \textbf{(AH)}. Each element of $G_K$ extends to an automorphism of $\C$ fixing $K$ by adjoining a transcendence basis and extending over the algebraic closure. For a model over $K$, \eqref{pair} puts the entire dyadic orbit in a countable rational vector space. A compact group acting continuously on a Hausdorff space has no countably infinite orbit. Indeed such an orbit is compact, hence Baire, and if countable it has an isolated point. Transitivity and compactness then give finiteness. This proves \textbf{(F)}.
+
+Over $\Q$ each dyadic orbit point has a unique rational lift by \eqref{pair}. Every automorphism of $\C$ permutes these lifts in the sense of \eqref{pair}, by composition of pullbacks and injectivity at $2$. Their mean therefore has every \'etale realization fixed, and the coordinates of its de Rham image are fixed by $\Aut(\C)$, hence rational. This proves \textbf{(T)}.
+
+\subsection{A common source over a number field}
+\begin{lemma}\label{source}
+Assume \textbf{(F)}. For $X/\C$ smooth projective and connected there exist a number field $E\subset\C$, a smooth projective $Y/E$ and a morphism $j:X\to Y_\C$ such that all the maps
+\[
+ j^*:\Hdg^p(Y_\C)\longrightarrow\Hdg^p(X)
+\]
+are onto. We can require $G_E$ to fix every class in the source at $2$.
+\end{lemma}
+\begin{proof}
+Take a finitely generated field of definition $K\subset\C$. Spread the variety over a smooth integral quasi-projective $S/\qb$ with function field $K\qb$, shrinking to obtain a smooth projective family $f:\mathcal X\to S$ with geometrically connected fibres. The given embedding is a geometric generic point $x$ with fibre $X$. The map from the absolute Galois group of the function field to $\pi_1^\et(S,x)$ is onto by normality. This Galois group is a subgroup of $G_K$. Smooth proper base change, geometric invariance of the fundamental group in characteristic zero and Betti--\'etale comparison identify the continuous extension of topological monodromy to the profinite completion of $\pi_1(S_\C^{\rm an},x)$ on the $2$-adic lattice with the action through this fundamental group. Thus \textbf{(F)} gives finite topological orbits of our rational Hodge classes. This uses injectivity of scalar extension, without assuming that any transported class stays Hodge.
+
+For each $p$ take the free $2$-adic cohomology lattice modulo torsion, twisted by $p$. Take a component through a choice of frames in the simultaneous frame cover modulo $4$ of these finitely many lisse lattices. This is finite \'etale over $S$ and defined over $\qb$. It fixes every finite-orbit vector. Indeed the span of an orbit meets the lattice in a saturated sublattice on which the group has finite image. An element trivial modulo $4$ acts trivially modulo $4$ there by saturation. The principal congruence kernel modulo $4$ is torsion-free: squaring $I+2^a B$ with $a\ge2$ and $B$ nonzero modulo $2$ increases the exact divisibility of the difference from $I$ by one power of $2$, and odd powers leave it unchanged.
+
+Choose a lift of $x$ and a smooth projective compactification $Y_0/\qb$ of the pulled-back total space by resolution. The global invariant cycle theorem \cite[Th.~4.1.1(ii)]{D} identifies the image of restriction from $Y_{0,\C}$ to $X$ with the monodromy invariants. The restriction is a morphism of polarizable pure rational Hodge structures after the twist. The orthogonal complement to its kernel for a polarization maps isomorphically onto the image, since a sub-Hodge structure is nondegenerate. This gives Hodge lifts. Descend $Y_0$ to a number field, retaining the complex fibre inclusion as $j$. Apply \textbf{(F)} to a rational basis of each Hodge space of this model and enlarge the number field to fix all those vectors. The stabilizers are open since the finite orbits are Hausdorff and the actions continuous.
+\end{proof}
+
+\subsection{Recovering the individual conjugates}
+Regard $Y/E$ from Lemma~\ref{source} as a scheme $Z/\Q$ by composing structure maps. It is smooth projective since $E/\Q$ is finite separable. This is the scheme with
+\[
+ Z_\C=\coprod_{\lambda:E\hookrightarrow\C}Y_\lambda .
+\]
+Write $\iota$ for the given inclusion. For $b\in\Hdg^p(Y_\iota)$ let $u$ be $b$ in the $\iota$ summand of $V^p(Z_\C)$ and zero elsewhere. For $\gamma\in G_\Q$, the vector $\gamma u_2$ is supported on the $\gamma\iota$ summand. This direction follows from the map $a\otimes z\mapsto a\otimes\gamma z$ on $E\otimes_\Q\qb$: it sends the idempotent for $\lambda$ to that for $\gamma\lambda$. The coefficients of the twist travel with the class.
+
+If $b\ne0$, two translates coincide precisely when the embeddings coincide. Indeed different supports separate nonzero vectors, and $G_E$ fixes $b_2$. Hence with $n=[E:\Q]$,
+\begin{equation}\label{read}
+ \operatorname{pr}_{\gamma\iota}\big(n\tr(u)\big)=\gamma b_2 .
+\end{equation}
+This also holds for zero. Only the projection at $\iota$ will be needed.
+
+\paragraph{Putting every degree in the middle.}
+Embed $Z$ in $\PP^{2m}_\Q$ with $m>d=\dim Z$, increasing $m$ if necessary. Put $r=2m-d$. For $0\le p\le d$, $s=m-p$ satisfies $1\le s\le r-1$. On the blow-up $R$ let $i:D\hookrightarrow R$ be the exceptional divisor, $q:D\to Z$ its projection and $\xi=c_1(\mathcal O_D(1))$ the relative hyperplane class. Simultaneously in all realizations put
+\[
+ A_p(z)=i_*(\xi^{s-1}q^*z),\qquad
+ B_p(w)=-q_*(\xi^{r-1-s}i^*w).
+\]
+These maps go from degree $2p$, twist $p$, to degree $2m$, twist $m$, and back. Indeed $i^*i_*=-\xi$ by the normal bundle formula and $q_*\xi^{r-1}=1$, so $B_p A_p=1$. All operations are defined over $\Q$, compatible with comparison and Galois action, and preserve Hodge type in the indicated twists. The blow-up is smooth, projective, geometrically connected and $\Q$-rational.
+
+Apply \textbf{(T)} to $A_pu$ and take $w=n B_p a$ for the resulting $a$. Averaging commutes with $A_p$ by equivariance and injectivity. Thus $w$ is rational Betti, is fixed at all primes, has rational de Rham image, and restricts at $\iota$ to $b$ by \eqref{read} and injectivity at $2$. For $\sigma\in\Aut(\C)$ set $b^\sigma=\operatorname{pr}_{\sigma\iota}w$. The rational de Rham image of $w$ and its invariant \'etale images give
+\[
+ c_{Y_{\sigma\iota}}(b^\sigma)=\sigma_{\dR}c_{Y_\iota}(b),\qquad
+ e_{Y_{\sigma\iota},\ell}(b^\sigma)=\sigma_\ell e_{Y_\iota,\ell}(b).
+\]
+Here we use base change of the inclusions of the open and closed summands. Rationality and the algebraic Hodge filtration give $b^\sigma\in\Hdg^p$. In particular the whole $w$ is Hodge, although the test did not require this.
+
+For $v=j^*b$ set $v^\sigma=(j^\sigma)^*b^\sigma$. Naturality gives the two equations
+\begin{align*}
+ c_{X^\sigma}(v^\sigma)
+ &= (j^\sigma)^*\sigma_{\dR}c_{Y_\iota}(b)
+  =\sigma_{\dR}j^*c_{Y_\iota}(b)=\sigma_{\dR}c_X(v),\\
+ e_{X^\sigma,\ell}(v^\sigma)
+ &= (j^\sigma)^*\sigma_\ell e_{Y_\iota,\ell}(b)
+  =\sigma_\ell j^* e_{Y_\iota,\ell}(b)=\sigma_\ell e_{X,\ell}(v).
+\end{align*}
+The de Rham comparison is injective on rational classes, giving uniqueness and independence of every choice. For several components take the disjoint union of their sources after a common field extension, first multiplying the sources of smaller dimension by projective spaces with a chosen rational point to equalize dimensions. The projections and sections retain the lifts, and one may again enlarge $E$ by \textbf{(F)}. Thus the same $R$ works in every degree and for every component. The empty scheme and degrees outside the cohomological range give zero. This proves Theorem~\ref{crit}.\hfill$\square$
+
+\section{The finite-orbit input}\label{secF}
+
+We use the finite-orbit argument in the proof of Zhang--Yang \cite[Cor.~4.3]{ZY} at $2$. We give the hypothesis check because their paper explicitly lists arithmetic inputs (A1)--(A3). Only the first two enter here. Our external inputs on this side are the fine-sheet construction and results of \cite[\S\S4--7]{M}. In this section $\qb$ is the ground field of the parameter spaces.
+
+\paragraph{The specialization data (A1).}
+In the notation of \cite[\S4.1]{M}, let $K_0$ be their large dyadic scale, $\kappa,\eta_{\rm app}$ the two savings and take
+\[
+ \max(1-\kappa,1-\eta_{\rm app})<\lambda<1,\qquad
+ k=\lceil K_0^\lambda\rceil,\qquad
+ (1-\kappa)/\lambda<\gamma_0<\gamma<1 .
+\]
+The scale called $K$ in \cite{ZY} is $k$ here. Include the chosen transcendental coordinate first. On the fine sheet it is submersive and the uniform distance to the given generic point is $o(e^{-ck})$ for every fixed $c>0$. Lemma 4.1 of \cite{M} gives the $e^{-k^\gamma}$ gap for nonzero roots and polynomial values with the specified subpower bounds. The coarse sheet and the joining path there lift in one local chart through a fixed further spreading. As in \cite[\S4.2]{M} take the geometric component through these lifts, including its field of definition. The added degree is bounded for a fixed cover. Heights of the lifted coordinates cost $O(1+h)$ by finiteness, including inverses on principal opens.
+
+For a subsequent connected marking cover of degree $D'$ and any fixed $(1-\eta_{\rm app})/\lambda<\alpha_0<1$, \cite[Lemma 4.2]{M} gives a single closed point with a packet for each lift. On the fine sheet the least absolute packet mass $\delta$ and height $h$ on the fixed spread satisfy
+\[
+ (1+h+\log k)/\delta\le D' k^{\alpha_0}.
+\]
+Taking all extensions of embeddings on enlarging the data field preserves absolute mass. This supplies the returns in (A1).
+
+\paragraph{The compatible systems (A2).}
+For a smooth projective family $f$ of relative dimension $d$ use
+\[
+ U=R^{2d-2p}f_*\Q(d-p)\oplus\Q(0)
+   \simeq (R^{2p}f_*\Q(p))^\vee\oplus\Q(0).
+\]
+Relative duality, cup product and trace respect the three realizations. Work componentwise and discard lattice torsion. The row $e=(Nv,1)$ is integral after a fixed clearing of denominators. These pure systems, the dual and their twists are among the compatible presentations of \cite[\S\S5.3,8.1]{M}. For \cite[Lemma 3.3]{ZY}, choose a local flat Betti marking and an algebraic de Rham frame on a smooth affine open of the $\qb$-closure of the base point. Take the $\qb$-closure of the pair consisting of the point and its comparison matrix, adjoining an independent transcendental coordinate in the algebraic base point case as in \cite[\S3.2]{ZY}. The resulting point is generic in this closure, so we may work on a smooth affine open containing it. If the point is transcendental, the submersive coordinate is taken from the base. In the de Rham frame the matrix coordinate $C$ defines the flag with steps $U_{\dR},C\ker e,0$ in degrees $0,1,2$. It is algebraic and Griffiths transversality is automatic. At the marked point the row kills both first steps, using the Hodge condition for the ordinary flag.
+
+Use \cite[Th.~5.5]{M} on one fixed list including this flag on $U$ and the Hodge flag on $U(-M)$, $M\ge d$. The latter has nonnegative indices and is precisely the twisted dual needed for \cite[Th.~6.1]{M} on $U^\vee$. Take the common fixed spreading, with the required lift, original defining data and $\sqrt{-1}$ in the fixed field, \emph{before} forming the arithmetic image $\Gamma_k$ of the lifted component. The simultaneous action may be used, since a cyclotomic unit does not change the generated $2$-adic module. In the marking argument $\Gamma_k$ denotes the projection to the action on $U$. Theorem 6.1 gives a rational, subpower-height row space $D_k$ spanning the dyadic orbit after extension and subpower index of the orbit module in its saturation. By minors the annihilator $B_k=D_k^\perp\subset\ker e$ also has subpower height.
+
+\paragraph{Order of the finite tests.}
+We detail why the comparison above suffices for the orbit argument of \cite[Lemmas 3.2--3.3]{ZY}. Write $q=\dim D_k$ and $r=\operatorname{rank}U$. If fixation fails on a subsequence, the last coordinate gives $q\ge2$. Pass to constant $q$ and a real limit of the kernels, and take limiting sizes along a nonprincipal ultrafilter on this subsequence. Choose $q$ rows $eg_i$ forming a basis of the orbit module by reduction modulo $2$ in that module. Choose $\epsilon>0$ with
+\[
+ \alpha_0+\epsilon r^2<\alpha<1,\quad
+ \max(7/10,(1+\alpha)/2)<\beta_-<\beta_+<1 .
+\]
+The cover marking the action modulo $2^m$ for $m=\lfloor\epsilon\log_2 k\rfloor$ has degree at most $2^{mr^2}$. This cover is used for returns only. The preceding packet bound gives (5.4) of \cite{M}.
+
+First quotient the finite group on a large band $[-R,R]$ by the saturated kernel lattice. Its completion is stable, so the quotient transports at full depth. Then grade to a bounded number of intervals of at most $m$ digits. On such an interval the $g_i$-marking takes $eg_i$ to $e$ by inverse row transport. The joint kernel on both real copies has order at most the square of the saturation index, hence $k^{o(1)}$, by elementary divisors. All quotient, grading and row-image instructions are given before selection in \emph{one} application of Theorem 5.5. The allowed finite group operations in \cite[\S5.1]{M} include these quotient residues and pushforwards. This gives the same original embedding for all the estimates. The fine-sheet errors permit replacement by the limiting flags by Theorem 5.2(2).
+
+For clarity, write $|\cdot|$ for the limiting size of a state and $f_!$ for pushforward. Let $X_Q$ denote the quotient state and $J$ a graded interval. With packet $0$ the original marking and packet $i$ the translate, (5.1)--(5.2) of \cite{M} give in limiting sizes
+\[
+ |X_{Q,0}|\le\sum_{i,J}|(eg_i)_!X_{Q,0,J}|
+ =\sum_{i,J}|e_!X_{Q,i,J}|\le\sum_i |e_!X_{Q,i}|\le 2Rq .
+\]
+The last bound uses the arrow from the original state to a weight-zero line with both indices zero. The pushed row factors through the quotient. This uses the quotient procedure in the proof of \cite[Th.~7.3]{M}. We do not apply Proposition 7.1 to the kernel, which need not be a Hodge substructure.
+
+For the reverse inequality, the ordinary flag $G$ on $U$ induces a flag $D$ on the limiting real quotient after complexifying. Since $D^j+\overline{D^{1-j}}$ fills the quotient, summing dimensions in opposite degrees gives $\sum j\dim\operatorname{gr}^j_D\ge0$. Lift an adapted basis, shrink the ordinary steps to the spans of the corresponding lifts above the lowest index and keep the whole space at the lowest index. The lifts with orthonormal bases of the varying kernels have bounded matrices and inverses by convergence. The active flag has a separate orthonormal adapted frame since $B_k\subset\ker e$. Thus Theorem 5.2(1),(3),(4) and monotonicity give a lower bound $2Rq+2\eta_0(q-1)$ with $\eta_0>0$. The smaller flag occurs only in this local bound. There is no second choice of embeddings. The contradiction proves the fixation used by Zhang--Yang.
+
+\paragraph{Conclusion.}
+At a constant fibre the representation factors through the constants since the system was defined over the original number field. Geometric connectedness gives a surjection onto the absolute Galois group of the component's number field, yielding \cite[Cor.~4.1]{ZY}. In a family the fixed-part argument and transverse slicing in \cite[Th.~3.1]{ZY} give descent of projected Hodge loci. In brief, at a putative isolated transcendental point the squared Hodge norm of the components of nonzero first index is constant on each lifted connected component by the fixed-part theorem \cite[Cor.~4.1.2]{D}. Its values tend to zero on the sheet. The positive-dimensional image must exit a small closed coordinate ball, since a bounded constructible affine image is finite. At first exit the same local row has a strictly positive lower bound, a contradiction. On a branch of higher dimension, slicing at regular projection points by algebraic values of independent coordinates gives dense algebraic points, hence descent. Here one uses the finite algebraic locus of pairs of bounded norm \cite[Th.~1.1]{CDK}.
+
+First separate geometric components over a finite extension of $K$, which does not affect finiteness of orbits. Use a spread as in Lemma~\ref{source} over this enlarged field, still denoted $K$. The projected branch through the marked generic point fills the base. Local flat continuation stays Hodge by finiteness and analytic continuation. The monodromy orbit is finite by bounded denominator and the positive definite polarization on type $(0,0)$. The invariant cycle construction of Lemma~\ref{source} now works using just this geometric finiteness, as in \cite[Cor.~4.2]{ZY}. The chosen fibre inclusion descends to a finite extension of $K$: the function field before the finite cover is $K\qb$, algebraic over $K$, and the data are finite. Apply the constant-fibre result to the Hodge lift and pull back over a common finite extension. This proves \textbf{(F)} without using \textbf{(AH)} or (A3).
+
+\section{Averages from two comparisons over the rationals}\label{secT}
+
+We use two results from \cite{Archive} in the following precise form. For a smooth projective $R/\Q$ use $V=V^m(R_\C)$ and its usual twisted \'etale representations $\rho_\ell$ in one rational Betti basis.
+\begin{enumerate}
+\item[\textbf{(E)}] For the field embeddings $s_\ell:\Q_\ell\hookrightarrow\C$ of the archive, the full Zariski closures of $s_\ell\rho_\ell(G_\Q)$ in $\mathrm{GL}(V_\C)$ are the same group $H$, defined over $\Q$.
+\item[\textbf{(B)}] If $a\in V$ and $a\otimes1$ is fixed by $\rho_2(G_\Q)$, then $c_R(a)\in D^m(R/\Q)$.
+\end{enumerate}
+The embeddings $s_\ell$ serve only for algebraic equations. They need no continuity.
+
+\begin{lemma}\label{mean}
+For any $u\in V$ with finite dyadic orbit, \textbf{(E)} and \textbf{(B)} give \eqref{trace} for the dyadic mean. This applies without any Hodge assumption on $u$.
+\end{lemma}
+\begin{proof}
+View the finite orbit in $V_\C$ through $s_2$. Its preimage under $h\mapsto hu$ is Zariski closed in $H$ and contains a dense subset. Hence
+\[
+ H u=s_2\big(\rho_2(G_\Q)u\big).
+\]
+Every automorphism of $\C$ preserves this finite set because $H$ is defined over $\Q$ and $u$ is rational. Its mean $a$ has rational coordinates. Injectivity of $s_2$ identifies $a\otimes 1$ with the original dyadic mean. The group $H$ permutes the set, so it fixes $a$. Pull back along every $s_\ell$ to get invariance at every prime. Now \textbf{(B)} gives the de Rham assertion.
+\end{proof}
+
+This argument uses the rationality of a sum, without descending the individual points of a finite orbit. Equality of identity components alone would lose the permutations. The passage from a rational fixed vector to all primes and rational periods also occurs in \mt{G/Core}{G.Core}, in the proof of \texttt{Inputs.invariant}.
+
+\subsection{Identification of the source theorems}
+Here are details allowing the two citations to be checked independently of the stronger absolute-transport interface. Links in this section point to the fixed revision in \cite{Archive}.
+
+\paragraph{Systems and coefficients.}
+Take the singleton cell of $R$ over the embedded $\Q$ (the bottom intermediate field), degree $2m$, and choose rational Betti and de Rham bases. The \mt{Realization/Frames}{Frames} existence statement and \mt{Realization/Actual}{ActualSystems.cell} give a geometric system. In \texttt{ActualCell.comparison} the matrix of the period map from de Rham to Betti is $P^{-1}$. Thus $P$ is the matrix used here. Indeed \oai{Geo/Betti/Basic}{Betti.Basic} uses singular cochains, and \oai{Geo/Deligne/Period}{Deligne.Period} compares algebraic forms to holomorphic forms and constants to both holomorphic forms and singular cochains. The smooth-case quasi-isomorphisms of \oai{Geo/Deligne/Comparison}{Deligne.Comparison} and the identity \texttt{period\_eq\_iff} in \oai{Geo/Deligne/PeriodOps}{PeriodOps} identify this map with ordinary comparison.
+
+For \'etale cohomology, \oai{Deep/Et/Site}{Et.Site}, \oai{Deep/Et/Cohom}{Et.Cohom} and \oai{Deep/Et/Adic}{Et.Adic} take cohomology on the small \'etale site, inverse limits with coefficient reduction and rationalization. In \oai{Deep/Artin/BET}{Artin.BET} the comparison from integral singular classes is characterized at every finite level by inverse Artin comparison on their reductions. The \texttt{ArtinKit} theorem supplies finite-level bijectivity and characterizes the integral map. Comparison becomes an isomorphism after extension from $\Z$ to $\Z_\ell$, respectively from $\Q$ to $\Q_\ell$. The basis in \mt{Realization/EtTrans}{geomEtLift} is obtained by base change and this comparison. The columns specified by \texttt{ActualCell.action} are the pullbacks of that basis along the geometric Galois maps. In \mt{Realization/Basic}{Realization.Basic}, \texttt{Etale.map\_rhoAdic} identifies the embedded matrix with \texttt{rho}, resolving the inverse-function convention. See also \mt{Realization/Sys}{sys\_rhoAdic} and \cite[\S2]{Barez}.
+
+Take the $m$-th Tate twist by tensor closure, using \oai{Groups/RSys/Tate}{TensorClosed.tateTwist}. The line in \mt{Realization/TateSys}{TateSys} has $P=2\pi i$ and action $\chi_\ell$ with the positive loop and the compatible roots of unity. The dual of degree one of $\mathbb G_m$ with the loop and $d\log$ is this system by \texttt{ActualSystems.gm}. The identities in \oai{Groups/RSys/TateDefs}{TateDefs} and \mt{G/BaseDefs}{G.BaseDefs} multiply $P$ and $\rho$ by precisely the factors in Section~1. Thus one uses the usual twist on both sides. The Hodge flags of an auxiliary formal system need no identification here, since Lemma~\ref{mean} is a statement about all rational vectors of finite orbit.
+
+\paragraph{Discharging the source hypotheses.}
+Set $pp=\texttt{comparisonPP}$. The following are named theorems with suffix \texttt{.assembled}, not additional comparison hypotheses on $R$.
+\begin{itemize}
+\raggedright\item The theorem \texttt{Deep.AbsoluteComparison} in \oai{Proofs/GeometricPeriodFields}{GeometricPeriodFields} gives the required period-ring model for $pp$. The class \oai{Deep/Absolute/PPModel}{PP.Model} includes the specification. Apply \texttt{G.ModelReady} to this model. The chain in \mt{G/Ready}{Ready}, \mt{G/Established}{Established}, \mt{G/ConcreteDefs}{RealGeo}, \mt{G/InputDefs}{Numerical} and \mt{G/CoreDefs}{Basic} gives geometric closure, the Tate system, the \'etale property and the measurements via \texttt{Established.measures}. The same assembly file supplies the comparison and Artin results above.
+\item In \oai{Proofs/PeriodComparison}{PeriodComparison}, \texttt{ActualSystems.Theorem} applies to this $pp$ with its supplied specification. Its \texttt{frames} and \texttt{cell} fields are the ones used above.
+\item Apply \mt{E/CommonDefs}{E.CommonTheorem}, assembled in \oai{Proofs/GeometricPeriodFields}{GeometricPeriodFields}, to this geometric class, Tate system, closure and measurements. The output \texttt{CommonEtAll} in \mt{G/BaseDefs}{G.BaseDefs} says exactly that the complex Zariski subgroup closures of the actual images agree and are defined over $\Q$. The images are groups, so these are their full Zariski closures. This gives \textbf{(E)}.
+\item Apply \mt{B/InvariantVector}{B.InvariantVectorComparison}, assembled in \oai{Proofs/PeriodComparison}{PeriodComparison}, to this geometric system at $2$. The first equality of its conclusion says that the product of $P$ with the rational fixed column is a rational column, which gives \textbf{(B)}.
+\end{itemize}
+This route stops before the archive's \texttt{G.ComparisonTheorem}. Neither the general absolute-transport assertion nor a mixed Mumford--Tate conjecture is taken as a premise. The \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md}{family 382 scope statement} does not list the above internal theorems as Comparator targets. The accompanying source audit checks textual dependencies only. Theorem~\ref{crit} now gives \eqref{pair} with the indicated research inputs.
+
+\section{The paired formulation and descent}\label{descent}
+
+Let $k$ be algebraically closed of characteristic zero and finite transcendence degree over $\Q$. Fix $\iota:k\hookrightarrow\C$ and identify $k$ with its image for the moment. If $X/k$ is smooth projective and $v\in\Hdg^p(X_\iota)$, let $s_\ell$ denote the unique preimage of $e_{X_\iota,\ell}(v)$ over $k$ under invariance of geometric \'etale cohomology by algebraically closed extension. This isomorphism includes the twists, since the roots of unity are already in $k$.
+
+For $\sigma\in\Aut(\C/k)$ the pullback on the complex fibre fixes the image of every $s_\ell$ by functoriality over $k$. Thus \eqref{pair}, already at $2$, forces $v^\sigma=v$. The coordinates of $c_{X_\iota}(v)$ in a $k$-basis are fixed by all such $\sigma$. The fixed field is $k$: any element outside $k$ is transcendental and can be moved by translating it in a transcendence basis and extending to the algebraic closure. Consequently $c_{X_\iota}(v)$ descends to a unique $s_{\dR}\in D^p(X/k)$.
+
+For another embedding $\tau$, extend $\tau\iota^{-1}$ to $\sigma\in\Aut(\C)$. The complementary transcendence bases have the same cardinality since both embedded fields are countable and $\C$ is uncountable. Match the bases, then extend the resulting isomorphism to algebraic closures. Now \eqref{pair} represents the scalar extension of $s_{\dR}$ along $\tau$ and the base changes of all $s_\ell$ by the same $v^\sigma$. This depends only on $\tau$, by uniqueness. Conversely, given the paired assertion in the two-embedding formulation, take a finitely generated field of definition of the complex variety, its algebraic closure in $\C$, and the inclusion and the restriction of $\sigma$. The canonical identifications under base change recover \eqref{pair}.
+
+For the finite ad\`eles use the lattice in Betti cohomology modulo torsion. Integral comparison follows by passing to limits at finite levels. A fixed integer clears the denominator of $v$ simultaneously at every prime, and transport preserves the local lattices. Hence the tuple lies in the restricted product, equivalently in the product of integral cohomologies tensored over $\Z$ with $\Q$ (there is torsion at only finitely many primes). Equality of the tuples is equivalent to componentwise equality. A different rational class for each prime would not prove this assertion.
+
+Finally, by Poincar\'e duality each dual factor of degree $i$ on a component of dimension $d$ can be replaced by $H^{2d-i}(d)$. K\"unneth realizes a tensor word as a summand on a product and weight zero forces total degree twice the resulting twist. These isomorphisms and projections commute with algebraic base change and comparison. The transported class remains in the corresponding rational summand, as can already be checked after scalar extension at $2$. This proves the tensor version of \cite[Conj.~5.4.2]{Lin} and completes Theorem~\ref{app}.
+
+\clearpage\section{An integral consequence for all powers}
+
+The following consequence uses only \textbf{(AH)} and classical comparison. It illustrates why the common rational vector matters. Call an integral class Hodge when its rationalization is Hodge, including all torsion classes. Compare \cite{K} for the torsion-free quotient under the rational Hodge conjecture.
+
+\begin{prop}\label{int}
+Assume \textbf{(AH)}. Integral Hodge classes have unique integral conjugates with the prescribed rational and integral \'etale images. For a smooth projective $X/F$, with $F\subset\C$ finitely generated over $\Q$, a single finite extension $L/F$ fixes the integral \'etale realizations of all integral Hodge classes on every $X^n$, in every codimension and at every prime.
+\end{prop}
+\begin{proof}
+For a finitely generated abelian group $A$, compatible elements of $A\otimes\Q$ and $\prod_\ell(A\otimes\Z_\ell)$ agreeing in $\prod_\ell(A\otimes\Q_\ell)$ come from a unique element of $A$. This follows on a free summand by intersecting the local lattices in the rational space and on torsion by primary decomposition. Apply this to integral Betti cohomology of the conjugate using the common rational conjugate and the integral \'etale images. The resulting conjugation respects composition by uniqueness.
+
+Let $\ell^{a_\ell}$ be the exponent of the torsion in $H^*_\et(X_{\bar F},\Z_\ell)$, with $a_\ell=0$ when there is none. Take the joint kernel field of the actions on
+\[
+ (H^*_\et(X_{\bar F},\Z_2)/\mathrm{tors})/4,\quad\mu_4,\quad
+ H^*_\et(X_{\bar F},\Z/\ell^b),\quad\mu_{\ell^b}\quad(1\le b\le a_\ell).
+\]
+There are only finitely many finite modules by comparison with a finite CW complex. The rational K\"unneth decomposition at $2$ has the lattice built out of the free factors and the twist. On that lattice $G_L$ acts trivially modulo $4$. Apply \textbf{(F)} and the saturated-lattice argument of Lemma~\ref{source} to each rational Hodge class of each power. Its dyadic image is fixed over $L$. By \eqref{pair} its rational conjugate is itself and all rational realizations are fixed.
+
+Fix $\ell$ and write $A=\Z_\ell$. The cellular cochain complex over $A$ is a bounded finite free complex. By elementary divisors it splits up to contractible summands into shifts of one-term free modules and two-term complexes $[A\xrightarrow{\ell^b} A]$ with $1\le b\le a_\ell$. Indeed split off successively the diagonal nonzero entries of a differential, using that the adjacent maps vanish on the corresponding target or into the corresponding source. The tensor power computes the product via cellular external products. Words with only one-term factors contribute free summands generated by external products. In any other word take the least exponent $b$ among its two-term factors. Multiplication by $\ell^b$ is null-homotopic on that factor and hence on the tensor word. Modulo $\ell^b$ all differentials in the word vanish. The coefficient exact sequence therefore generates its integral cohomology by connecting images
+\[
+ \beta_b(x_1\times\cdots\times x_n),\qquad
+ x_j\in H^*(X(\C),A/\ell^b),\quad
+ \beta_b:H^{i-1}(X^n,A/\ell^b)\to H^i(X^n,A).
+\]
+Here $\beta_b$ uses $0\to A\xrightarrow{\ell^b}A\to A/\ell^b\to0$. In particular all torsion has exponent dividing $\ell^{a_\ell}$. The splitting is only used to prove generation. Products and connecting maps are natural and compatible with comparison, so no equivariant splitting is required.
+
+For $a_\ell>0$, $G_L$ fixes all these torsion generators, also with twists. It fixes the reductions of all free product generators modulo $\ell^{a_\ell}$ by the listed finite levels. Thus the displacement of an integral Hodge class is torsion by rational invariance and lies in $\ell^{a_\ell}H^{2p}_\et(X^n_{\bar F},A(p))$ by the coefficient exact sequence. The two subgroups intersect trivially. If $a_\ell=0$ all the powers are torsion-free at $\ell$ by the same calculation.
+\end{proof}
+
+\paragraph{Related results.}
+For a common field of definition for rational Hodge tensors see Goel \cite[Th.~8.1]{GM}, with its stated prime coverage. The uniform torsion exponent by a chain homotopy also occurs in Ercan \cite{Ercan}. Here the connecting images give explicit generators on which the listed finite levels control the Galois action.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex developed and wrote this argument and performed separate automated reviews of the deductions. No independent human verification is represented. This paper uses the external results as cited, including preprints and internal source declarations. A static source audit is provided separately.
+
+\begin{thebibliography}{99}
+\bibitem{Barez} S. Barez, \href{https://hexagonmath.org/2612.04513v1}{Mixed Mumford--Tate comparison at every prime from affine monodromy over $\Q$}, 2026.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \href{https://arxiv.org/abs/alg-geom/9402009}{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{D} P. Deligne, \href{https://doi.org/10.1007/BF02684692}{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{Ercan} E. Ercan, \href{https://hexagonmath.org/2612.08338v1}{Integral Hodge and Tate classes on arbitrary powers}, 2026.
+\bibitem{Fu} Y. Fu, \href{https://hexagonmath.org/2612.01938v1}{Absolute Hodge classes and the Mumford--Tate conjecture}, research draft, 2026, Hexagon record 2612.01938v1.
+\bibitem{Goel} D. Goel, \href{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/b0c706f1fcc0ee64f82f31828de2fc7b57bd26f6}{Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties}, v3, 2026.
+\bibitem{GM} D. Goel, \href{https://hexagonmath.org/2612.04102v1}{The Mumford--Tate conjecture holds at the prime $2$ for mixed motives}, 2026.
+\bibitem{K} R. Keast, \href{https://arxiv.org/abs/1810.10706}{Integral and absolute Hodge classes}, 2018.
+\bibitem{Lin} A. Lin, \href{https://arxiv.org/abs/2510.10403}{Finiteness of heights in isogeny classes of motives with semistable reduction}, Conjecture 5.4.2.
+\bibitem{Moonen} B. Moonen, \href{https://arxiv.org/abs/1709.04489v2}{A remark on the Tate conjecture}, 2018.
+\bibitem{M} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods}, December 2026, revision of \cite{Archive}.
+\bibitem{Archive} OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence}{Arithmetic tensor geometry, periods and transcendence}, Lean source archive, revision \texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}. See Section~\ref{secT} for the individual declarations.
+\bibitem{V} C. Voisin, \href{https://arxiv.org/abs/math/0605766}{Hodge loci and absolute Hodge classes}, Compos. Math. 143 (2007), 945--958.
+\bibitem{ZY} Y. Zhang and Y. Yang, \href{https://hexagonmath.org/2612.01726v1}{Period loci, Hodge classes and dyadic monodromy}, 2026, especially Section 2, Lemmas 3.2--3.3 and Corollaries 4.1--4.3.
+\end{thebibliography}
+\end{document}

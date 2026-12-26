@@ -1,0 +1,29 @@
+OAI source modules in the import scan 4594
+Source token hits including prose, inspect manually
+OAI.NumberTheory.Transcendence.Arith.Local.SenBootstrap 22 /-- A filtration in which mod-`p` characters admit lifts. Here `L` controls
+OAI.NumberTheory.Transcendence.Curves.RCost.Bridges 17 The arithmetic matrices admit scalar parameters; coefficients are Gaussian
+OAI.NumberTheory.Transcendence.Deep.Relative.Aura 193 they admit local representation at every precision. -/
+OAI.NumberTheory.Transcendence.Geo.Betti.Spaces 11 semialgebraic spaces. Not the separation axiom.
+OAI.NumberTheory.Transcendence.Geo.Deligne.Comparison 20 we often require that base fields admit an embedding into ℂ by including
+OAI.NumberTheory.Transcendence.Geo.QC.Comparison 16   For hypercohomology use `h.terms` (bounded; terms admit compatible
+OAI.NumberTheory.Transcendence.Geo.QC.Comparison 18   these admit such actions), or `h.cut` (for stupid truncations). Note
+OAI.NumberTheory.Transcendence.Geo.Resolution.Contact 13 Simple problems admit a contact section; we allow an exceptional set of
+OAI.NumberTheory.Transcendence.Geo.SA.FramePerf 12 * Cone triangle: if two objects admit such replacements then so does
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weighted 10 of 2πi, so they admit the arithmetic Lambert series expansions.
+OAI.NumberTheory.Transcendence.MumfordTate.A.CodecGeometry 168 /-- All Cells admit display data; Cells and bases always admit codes.
+OAI.NumberTheory.Transcendence.MumfordTate.B.PacketLift 13 We only require that the Galois defects admit an identity operator
+OAI.NumberTheory.Transcendence.MumfordTate.EffAG.Validity 22 axiom (e.g. for any x, invert x or 1-x). This branches; on each branch
+OAI.NumberTheory.Transcendence.MumfordTate.EffAG.Validity 40 In the algebraically closed case, there are two axiom schemes:
+OAI.NumberTheory.Transcendence.MumfordTate.H.CIAlgCounts 9 degrees 2,3,4. Weighted multiset counts admit a simple marked-letter
+OAI.NumberTheory.Transcendence.MumfordTate.KZ.Cert 14 The conditions in these certificates are chosen to admit decision
+OAI.NumberTheory.Transcendence.MumfordTate.L.Engine 340 when samples admit thin approximants. -/
+OAI.NumberTheory.Transcendence.MumfordTate.Realization.WeightReduction 12 Suppose geometric systems admit proper sources, and the Hodge action
+OAI.NumberTheory.Transcendence.Tensor.Price.Width 14 "intercept + j * slope". This by itself would admit inconsistent choices of
+OAI.NumberTheory.Transcendence.Tensor.SensorTwo.FlatSpec 48      This axiom also builds in compatibility with grouping and trivial
+Explicit assembly roots and dependencies including each root
+OAI.NumberTheory.Transcendence.MumfordTate.E.CommonTheorem 39
+OAI.NumberTheory.Transcendence.MumfordTate.B.InvariantVectorComparison 239
+OAI.NumberTheory.Transcendence.MumfordTate.G.ComparisonTheorem 275
+Union of common group and invariant vector dependencies 244
+Assembly targets from G and Spec in this union
+OAI.NumberTheory.Transcendence.MumfordTate.G.ModelReady
