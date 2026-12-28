@@ -2,7 +2,7 @@
 
 [Paper (PDF)](paper/absolute-hodge.pdf) · [LaTeX](paper/absolute-hodge.tex) · [Sources and contributions](paper/SOURCES.md) · [Lean proof and checks](lean/README.md)
 
-The [Lean entry point](lean/Bridge/ReadingSolution.lean) proves the ground-field and complex versions. See the [statement correspondence](lean/Solution.md), [source archive](lean/dist/JSP001047-Lean-4.34.1.zip), [reproduction steps](lean/README.md), and [axiom reports](lean/evidence/period/SolutionAudit.log).
+The [MathDB submission](Submission.lean) exposes `Submission.solution` for the complex statement and `Submission.ground_field` for the general ground-field statement. Both use [ReadingSolution](lean/Bridge/ReadingSolution.lean). See the [statement correspondence](lean/Solution.md), [source archive](lean/dist/JSP001047-Lean-4.34.1.zip), [reproduction steps](lean/README.md), and [axiom reports](lean/evidence/period/SolutionAudit.log).
 
 A proposed mathematical solution for [Deligne's absolute Hodge conjecture on MathDB](https://mathdb.com/p/u360e46bfca6/deligne-s-absolute-hodge-conjecture), JSP-001047. The target requires one rational Hodge class for the de Rham and all finite étale realizations under each embedding.
 

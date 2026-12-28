@@ -4,6 +4,10 @@
 
 `AbsoluteHodge.deligne : JSP001047` proves the ground-field version. For every embedding the same rational Hodge class realizes the de Rham component and the entire finite tuple. `AbsoluteHodge.deligne_complex` gives the automorphism version for arbitrary smooth projective complex schemes and their conjugates.
 
+## MathDB entry point
+
+[Submission.lean](../Submission.lean) gives `Submission.solution` for MathDB 370916, with arbitrary codimension and all complex field automorphisms. The definition of [Absolute](Bridge/OpenComplexCase.lean) uses one rational class for the de Rham equality and all finite primes. `Submission.ground_field` gives the ground-field version. The entry point was compiled and [replayed separately](evidence/period/Submission.log) after checking the project chain. These are project statements supplied for review. The MathDB page does not currently offer a linked target for automatic verification.
+
 ## Verification
 
 With Lean 4.34.1 both statements compiled and their axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. The [joint check](reproduction/ReplayChain.lean) starts from the external imports at trust level zero and replays the [ordered project chain](reproduction/chain) into a common kernel environment. Its 1,650 modules include 1,637 project modules, an extracted prefix of Crew and 12 OAI modules importing project code transitively. It verifies that both endpoints are present as theorem declarations. As in LeanChecker, replay excludes partial and unsafe declarations.
@@ -24,6 +28,12 @@ cd "$STAGE"
 python3 -B replicate.py --sources-only
 lake exe cache get
 lake env python3 -B replicate.py > build.log 2>&1
+```
+
+After either build, run the following from the unpacked or staged source directory, setting `REPO` to the absolute path of the repository root.
+
+```sh
+lake env bash -c 'export LEAN_PATH="$PWD/build:$LEAN_PATH" && bash "$1/check.sh"' check "$REPO"
 ```
 
 [Build details](reproduction/README.md) give the clean build and replay procedures. A separate clean rebuild of every external dependency in the delivered package has not been run. Formal checks do not establish external acceptance, originality or prize priority.
