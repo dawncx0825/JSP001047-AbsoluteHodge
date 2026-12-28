@@ -1,0 +1,491 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Incremental local checks. Imported modules reused. Each SHA256 covers one source file.
+
+SHA256 b643feaecf30d6b937e8f1e6321fc08b66222aec75806f3edf12b401dc008cfb Bridge/ReadingWedge.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingWedge
+replayed Bridge.ReadingWedge
+
+SHA256 5b6f5b217ee1819b9dc0aba15d454eb1fdf0c18b8cb347fd9f3b04c015b366c9 Bridge/ReadingProduct.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingProduct
+replayed Bridge.ReadingProduct
+
+SHA256 7b4f0e3d73cc2d7609dacce3112749e7ce48da839c6b009262c76bca4feb961f Bridge/ReadingStokes.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.diff_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingStokes
+replayed Bridge.ReadingStokes
+
+SHA256 5aa12619f79ab8f955a8ee616ca00145b8f3131216fda866317bd56d8918f9fd Bridge/OpenNeighborhood.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.defect_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenNeighborhood
+replayed Bridge.OpenNeighborhood
+
+SHA256 11a5647112a25652c9451a6290490faa90c76529662c94b32af2a414e25e452d Bridge/ReadingTruncation.lean
+Bridge/ReadingTruncation.lean:19:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Weights.faces_congr`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReadingTruncation.lean:26:21: warning: This simp argument is unused:
+  unop_op
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [trunc, ite_eq_left e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Bridge/ReadingTruncation.lean:31:21: warning: This simp argument is unused:
+  unop_op
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [trunc, ite_eq_right e, smul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Bridge/ReadingTruncation.lean:54:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Bridge/ReadingTruncation.lean:57:41: warning: This simp argument is unused:
+  unop_op
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_eq_left lt.le, trunc, ite_eq_left lt, ite_eq_right lt.ne, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.truncate_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingTruncation
+replayed Bridge.ReadingTruncation
+
+SHA256 1eb073e6ef8f980f07d75b16bf073cb61a32e7b0923d0cec2c9bd7e61d76b988 Bridge/ReadingDegree.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.faces_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.layer_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.mix_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingDegree
+replayed Bridge.ReadingDegree
+
+SHA256 524b8741486b0b06da83978ca1ffd128ce7cdf301691c9d00850567e73cf5bdc Bridge/OffRadius.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.outer_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.inner_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.outside_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffRadius
+replayed Bridge.OffRadius
+
+SHA256 5590a4e260d22258f6e346d118d47d8da5daa783cf4b4dca93e02b86c7629290 Bridge/OffCoeff.lean
+Bridge/OffCoeff.lean:31:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Bridge/OffCoeff.lean:50:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffCoeff
+replayed Bridge.OffCoeff
+
+SHA256 4cf72977812ddab607efe6eddc0772b8c9f75f285e414e19d2cf7dc802d49526 Bridge/OffDefect.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffDefect
+replayed Bridge.OffDefect
+
+SHA256 f6cad9353b4ca7b218a60f2d5fe47a7d0d5b30b33dff7e11c3db189877b79f17 Bridge/ReadingDecay.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.corrected_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.absorb_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.shrinking' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingDecay
+replayed Bridge.ReadingDecay
+
+SHA256 327de989df82bd0582e342a8ca06628d2d2bd34054a79ea1c43070e335a2e0c1 Bridge/OpenDepth.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.weight_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenDepth
+replayed Bridge.OpenDepth
+
+SHA256 ccad9471a465123238beac2fb0442584d91797299b673b1edb6199c0a5d31f41 Bridge/OpenDeepForms.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.primitive_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenDeepForms
+replayed Bridge.OpenDeepForms
+
+SHA256 e84e8a52c3850da7ad547805a29c716b5c7c20e287a5cdcbd3efebd48fa14297 Bridge/OpenTower.lean
+Bridge/OpenTower.lean:85:72: warning: This simp argument is unused:
+  Cube.empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.equations_of_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenTower
+replayed Bridge.OpenTower
+
+SHA256 3c89e601d4e923493f1e13be26af509666973356799cf15854889a66d2835b48 Bridge/OpenDeep.lean
+Bridge/OpenDeep.lean:53:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.base_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenDeep
+replayed Bridge.OpenDeep
+
+SHA256 0f20f5f5ca3dcf2265675018c4ef8fd1567c2c13bcfba9fe1d026ff43e626f34 Bridge/OpenAmbient.lean
+Bridge/OpenAmbient.lean:23:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.leg_empty`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/OpenAmbient.lean:31:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.leg_comp`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/OpenAmbient.lean:55:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.restrict_defect`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.extend_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.restrict_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenAmbient
+replayed Bridge.OpenAmbient
+
+SHA256 c629b0f1b5e631d13f220144d48b6be766b94a58d312b49f5eccce7ec22f9e7c Bridge/OpenPress.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.press_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenPress
+replayed Bridge.OpenPress
+
+SHA256 4ace84263b3b2e85d0e5cf2a718c7a801da44801a4c366757e5b7e6582637d2c Bridge/OpenCrush.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.press_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenCrush
+replayed Bridge.OpenCrush
+
+SHA256 aa043316f87a4c4688518a353b6d6df02bd73f030ba266c27f058753a6b1c5e2 Bridge/OpenCompress.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.pull_zero_near_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.Preserves.fixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenCompress
+replayed Bridge.OpenCompress
+
+SHA256 d681ceb18439184084a1906a875eef0fe298c1d5eba08378ec08886864a01f54 Bridge/OpenExterior.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.extend_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenExterior
+replayed Bridge.OpenExterior
+
+SHA256 805473e703218388560dde53019fa731ba7a43726d0672478c53b6a76be886f9 Bridge/OffEquations.lean
+'AbsoluteHodge.Bridge.Affine.Reading.inverse_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.descend_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffEquations
+replayed Bridge.OffEquations
+
+SHA256 dc75480e88b92db932d732442517757de239dbf7c09fa2b291eb1b6078afb838 Bridge/OpenDeepMark.lean
+Bridge/OpenDeepMark.lean:71:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Affine.Pencil.marked_deep_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenDeepMark
+replayed Bridge.OpenDeepMark
+
+SHA256 347cbd75be027b7f79418020d73a67aa695070259f47c03e51bf6f5305811da6 Bridge/OpenPrincipal.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Cartier.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenPrincipal
+replayed Bridge.OpenPrincipal
+
+SHA256 52948cd9e2677790b7c3866aac13ee1aa3e864f9d6124a2e585499aca4cc93d9 Bridge/OpenMetric.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Cartier.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenMetric
+replayed Bridge.OpenMetric
+
+SHA256 7eb9abf872a81bd95abd09103b7dc1c3510317e3f840b6f4f8bc9c8128c182e4 Bridge/OffLocalize.lean
+'AbsoluteHodge.Bridge.Disk.Shore.extend_local_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffLocalize
+replayed Bridge.OffLocalize
+
+SHA256 366e622426e8b7e4e2f875ec1d89edd54b7346fde13a5a41f217c06fbf424c09 Bridge/OffCurvature.lean
+'AbsoluteHodge.Bridge.Disk.Shore.curvature_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffCurvature
+replayed Bridge.OffCurvature
+
+SHA256 dd54b8b271b0f0d8fbac7ed630637895cff42f07fb082e237b9fa65248c93df8 Bridge/OpenPoles.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Cartier.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.all_component_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenPoles
+replayed Bridge.OpenPoles
+
+SHA256 a45f8e00f69df9159247e737c3ff1048eb8717817ddedb5b263d0aeb18539230 Bridge/OffCoordinates.lean
+Bridge/OffCoordinates.lean:58:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.component_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.components_cylinders' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffCoordinates
+replayed Bridge.OffCoordinates
+
+SHA256 0dbd4c4b46d3cf14864c72fa9bf1e981862792c5462d1bbfb43ebbb7181827e8 Bridge/OffProduct.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.finite_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffProduct
+replayed Bridge.OffProduct
+
+SHA256 656cb57e2ee3f6f7a3c11c1a8c631fbef6d2cd8143265f5f099bbca820122761 Bridge/OffPigeon.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.small_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffPigeon
+replayed Bridge.OffPigeon
+
+SHA256 5574f5968ebf955480dd65eab2ac11d1bc61ab4ddafe52232498089d0b631996 Bridge/OffExpNet.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.exp_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.exp_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffExpNet
+replayed Bridge.OffExpNet
+
+SHA256 2e2af36c11404a9dcdcd5da3d1114c3370ce11549e5ccb479944fe2f0da48d23 Bridge/OffExpPole.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.off_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffExpPole
+replayed Bridge.OffExpPole
+
+SHA256 d665b15387bd3a6ffe131c73a38e68a095ea76f3590c93bd8fb40059155d57de Bridge/OffComponents.lean
+Bridge/OffComponents.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.component_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffComponents
+replayed Bridge.OffComponents
+
+SHA256 ff5ddb42c9e59b2a29aa4266b123e609abad2d269d8f44f51b7e5d0f570ce14d Bridge/OffProfile.lean
+'AbsoluteHodge.Bridge.Disk.Shore.profile_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffProfile
+replayed Bridge.OffProfile
+
+SHA256 b557f357d29a50fed13339bffbd067dc177e0974068dc971bc27de7466e193e9 Bridge/OffProfileOne.lean
+'AbsoluteHodge.Bridge.Disk.Shore.profile_exponential_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffProfileOne
+replayed Bridge.OffProfileOne
+
+SHA256 5641c294f43ed28a3882e51f220a16bc785510a442e3a1e7cfe690a742916f83 Bridge/OffCorrection.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.mix_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge/OffCorrection.lean:47:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.exact_mix`:
+  [CManifold (AlgebraicGeometry.SFT.pt F.total F.s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold (AlgebraicGeometry.SFT.pt F.total F.s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.corrected_mix_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffCorrection
+replayed Bridge.OffCorrection
+
+SHA256 54a5e8d172fd95a1a5db8b8acb05c6729804c85ea483f48464344045b7ce4bc7 Bridge/OffReady.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.component_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OffReady
+replayed Bridge.OffReady
+
+SHA256 82b258254332311f57f5c247813028eb9c2481818b6599369631b3b6e6c35f56 Bridge/CuspMetricCurvature.lean
+'AbsoluteHodge.Bridge.Disk.Shore.curvature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricCurvature
+replayed Bridge.CuspMetricCurvature
+
+SHA256 5082e282d0e15231b4909aa0913f6108490dc49c7d2cc96da82885b221b0c608 Bridge/CuspMetricBudget.lean
+'AbsoluteHodge.Bridge.Disk.Shore.absorb_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricBudget
+replayed Bridge.CuspMetricBudget
+
+SHA256 df90dd6de5a3fd35dc501b1978c0e56904802e8803d00a56316dea82f3261bd7 Bridge/CuspMetricPotential.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.shift_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricPotential
+replayed Bridge.CuspMetricPotential
+
+SHA256 527697308f71f805ec04f7deaea55123f455dd875302d2ccfa1af652bc7b73f7 Bridge/CuspMetricSquare.lean
+Bridge/CuspMetricSquare.lean:16:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.wedge_eval`:
+  [NormedSpace ℂ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℂ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.square_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricSquare
+replayed Bridge.CuspMetricSquare
+
+SHA256 aa1f0803715df97382efd4e6c9ed5523be7ad5726354b9e8bbb16e50ae5ec8be Bridge/CuspMetricForce.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.force_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricForce
+replayed Bridge.CuspMetricForce
+
+SHA256 6da6b3239408e688fca70c54af4045050d946a53e17bb62a92e7272c13b04430 Bridge/CuspMetricChange.lean
+'AbsoluteHodge.Bridge.Disk.Shore.modified_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.modified_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricChange
+replayed Bridge.CuspMetricChange
+
+SHA256 ddaedf6cd6d5267698e5e82e89262ff6c4bb597e2511e70a45439f397fcb53f8 Bridge/CuspMetricFamily.lean
+'AbsoluteHodge.Bridge.Disk.Shore.metric_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricFamily
+replayed Bridge.CuspMetricFamily
+
+SHA256 4aa964c094a148e12d8a2ca0de47801976aac7ecc82da3ae2bd585e223f16e28 Bridge/CuspMetricWedge.lean
+Bridge/CuspMetricWedge.lean:18:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.chain_degree`:
+  [CManifold Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.slope_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricWedge
+replayed Bridge.CuspMetricWedge
+
+SHA256 f201c0dccc6e9d2944230095033d6ce73f5bc3e21bf29f10f004fdbd4920080d Bridge/CuspMetricGain.lean
+'AbsoluteHodge.Bridge.Disk.Shore.gain_in_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricGain
+replayed Bridge.CuspMetricGain
+
+SHA256 f0a0dfb53848050ea3a64bd5f613da42d9dd5e424b7fd67a030ab77602450d9f Bridge/CuspMetricSum.lean
+'AbsoluteHodge.Bridge.Disk.Shore.density_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.density_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricSum
+replayed Bridge.CuspMetricSum
+
+SHA256 8161a4b001cd88d77c565c7b5dc39826839a88f8f87359676bb372a0b8eab6d2 Bridge/CuspMetricTerm.lean
+'AbsoluteHodge.Bridge.Disk.Shore.chain_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricTerm
+replayed Bridge.CuspMetricTerm
+
+SHA256 241e75226de244a764ac71dfdcd5d26425fecc7e88f4607c4d62cf2f6d646b53 Bridge/CuspMetricChain.lean
+Bridge/CuspMetricChain.lean:24:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.cutoffSum_degree`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.cutoffSum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.cutoffSum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricChain
+replayed Bridge.CuspMetricChain
+
+SHA256 215fa46cd2a557dec380394809d1ea6e2bf96f69806244160dc3ac8081a8b167 Bridge/CuspMetricPull.lean
+Bridge/CuspMetricPull.lean:19:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.curv_pull`:
+  [Fintype I]
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.metric_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricPull
+replayed Bridge.CuspMetricPull
+
+SHA256 03af908d050e26a10cb8582c682a29e9109351b4262623166ad024b36567d9ca Bridge/CuspMetricIteration.lean
+'AbsoluteHodge.Bridge.Disk.Shore.uniform_chain_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricIteration
+replayed Bridge.CuspMetricIteration
+
+SHA256 32c050f1d7a7e510cc9e8eb36ef189a69a0aa2ce4e15c7c02f2241eb9b44fbad Bridge/CuspMetricCoeff.lean
+Bridge/CuspMetricCoeff.lean:38:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Bridge/CuspMetricCoeff.lean:45:14: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+Bridge/CuspMetricCoeff.lean:46:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'AbsoluteHodge.Bridge.Disk.Shore.Weights.coeff_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricCoeff
+replayed Bridge.CuspMetricCoeff
+
+SHA256 465763161636060f67ebdd6fbb1e7e68346cd247ceae93c412601c4a775e5496 Bridge/CuspMetricSpread.lean
+Bridge/CuspMetricSpread.lean:27:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Bridge/CuspMetricSpread.lean:27:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Bridge/CuspMetricSpread.lean:28:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Bridge/CuspMetricSpread.lean:28:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Bridge/CuspMetricSpread.lean:19:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.coeff_pull`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.spread_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricSpread
+replayed Bridge.CuspMetricSpread
+
+SHA256 04556b392e841aa4c65d0e1b7b48e9ec44377885d9ec990df4f4bdd61114e9ce Bridge/CuspMetricLayer.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.uniform_layer_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricLayer
+replayed Bridge.CuspMetricLayer
+
+SHA256 5055cd24044b6f0f0902ce2222bcd1075a8adf079f30dec02090b1ee62d1aeeb Bridge/CuspMetricMarked.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.actual_length_modified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.CuspMetricMarked
+replayed Bridge.CuspMetricMarked
+
+SHA256 a264e18f87fac5ed235a86815913e592e2dce87c4607c9ff2a10531f282d7880 Bridge/ReadingFull.lean
+Bridge/ReadingFull.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.deep_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.unconditional_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.absolute_hodge_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingFull
+replayed Bridge.ReadingFull
+
+SHA256 5b63e32519a81567ebe3e2ce73c673af34c6f9be7ef357d77953e24aa23fe500 Bridge/OpenComplexCaseModel.lean
+'AbsoluteHodge.Bridge.ComplexCase.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenComplexCaseModel
+replayed Bridge.OpenComplexCaseModel
+
+SHA256 4350079b508b699ccc217fdee0fb66041badecabf37862075c0785e41f5b8a9b Bridge/OpenComplexCaseTransfer.lean
+'AbsoluteHodge.Bridge.ComplexCase.hodge_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.ComplexCase.paired_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenComplexCaseTransfer
+replayed Bridge.OpenComplexCaseTransfer
+
+SHA256 70cce54c0b704138c6c07f48b443d7c7d6804b63021566efdc2fae1989952d86 Bridge/OpenComplexCase.lean
+'AbsoluteHodge.Bridge.ComplexCase.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.ComplexCase.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.OpenComplexCase
+replayed Bridge.OpenComplexCase
+
+SHA256 5a58cea7549c1942b634a202ab4c41f9f3f89ec6e77cdc6d8f4de192dd33b10e Bridge/ReadingSolution.lean
+'AbsoluteHodge.deligne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.deligne_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M7000 -s65536 --run CheckNew.lean Bridge.ReadingSolution
+replayed Bridge.ReadingSolution

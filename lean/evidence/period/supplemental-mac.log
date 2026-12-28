@@ -1,0 +1,56 @@
+Additional replay of existing modules
+SHA256 8a0349232d58c4e44a55c931fc8411a24d6be94849850066826a4a690a2a0723 Bridge/OrbitRealShoreLift.lean
+replayed Bridge.OrbitRealShoreLift
+SHA256 b63c7ac81358d0ab40440966d2d76d09777505d05a1720d208aa01f75ddb320c Bridge/OrbitRealShoreLisse.lean
+replayed Bridge.OrbitRealShoreLisse
+SHA256 1dcdc4b8174faac59c9a8e049e0f7706e2834fbb77ae765d6c617b7695ff13df AbsoluteHodge/Embeddings.lean
+replayed AbsoluteHodge.Embeddings
+SHA256 b247fe8950cc9638103d532d7ccc44e81a74e8200f51b8bbaf2dcb08190e4ea9 AbsoluteHodge/Trace.lean
+replayed AbsoluteHodge.Trace
+SHA256 04aa6109a818b2b71dcdd920b11d56c240c00203f54816bb567df7e317573678 AbsoluteHodge/Descent.lean
+replayed AbsoluteHodge.Descent
+SHA256 62903c348b974f4ae0e88dab9edb3797c27ba7730324ac4c4677cf0215c5ed53 AbsoluteHodge/Fixed.lean
+replayed AbsoluteHodge.Fixed
+SHA256 d974d602404e6d1d7f30fa5e413a192593d8e682a0fd3f5bdf877a67cd523574 AbsoluteHodge/Closed.lean
+replayed AbsoluteHodge.Closed
+SHA256 a7d05370cd88a905ff9758b05afa3ef89bea11f8fc903fc243d10aef02412e89 AbsoluteHodge/Recovery.lean
+replayed AbsoluteHodge.Recovery
+
+A stale K1ArcPayout object caused an unknown constant in K1TurnSupply. Recompiled these six modules from source before the joint check.
+SHA256 01406817854b111963892071628feb2e8f50236f0b472d32de4f843173b2d7ec Bridge/K1ArcPayout.lean
+replayed Bridge.K1ArcPayout
+SHA256 99a9b7c2c2b8ec0e1236fe4fd361a0a81409b816a024ca5fc3932c6adf37b102 Bridge/K1PacketRadial.lean
+replayed Bridge.K1PacketRadial
+SHA256 5cb537b7d500e1d0d458db7b6c45b42a2ae7b5e551d5caa878d464f53c03c714 Bridge/K1Cheap.lean
+replayed Bridge.K1Cheap
+SHA256 5f5e4263a4b0410a931fb603cb62444fc9203478f2b2a9af8f1a5f98ba0413ba Bridge/K1Origin.lean
+replayed Bridge.K1Origin
+SHA256 9e5b07434d91092b1faaa2fc2b533bf9800273738c4d8a4875ab2fd2d8f309a0 Bridge/K1Turns.lean
+replayed Bridge.K1Turns
+SHA256 01c7ecc2ec8e2cc86b683d9ca2c894a0ee1405f6e8ca9ed4f5ec78dd5d74ffcb Bridge/K1TurnSupply.lean
+replayed Bridge.K1TurnSupply
+
+Final independent rebuild on the repaired import path
+SHA256 a264e18f87fac5ed235a86815913e592e2dce87c4607c9ff2a10531f282d7880 Bridge/ReadingFull.lean
+Bridge/ReadingFull.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.deep_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.unconditional_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.absolute_hodge_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replayed Bridge.ReadingFull
+SHA256 5a58cea7549c1942b634a202ab4c41f9f3f89ec6e77cdc6d8f4de192dd33b10e Bridge/ReadingSolution.lean
+'AbsoluteHodge.deligne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.deligne_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+replayed Bridge.ReadingSolution

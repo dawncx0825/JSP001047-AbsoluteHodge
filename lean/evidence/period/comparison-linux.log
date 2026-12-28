@@ -1,0 +1,2368 @@
+Linux Lean 4.34.1 5045d0056413266e57c625dcd7c365b10e377c52
+Checked locally authored declarations only. Imported libraries reused.
+
+SHA256 9980bb07f86e9966dc39d98f9967155e987ca1a85bb466c3f4874982f5ecd836 Bridge/ReadingAction.lean
+lean -j1 --setup=ReadingAction.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingAction.olean Bridge/ReadingAction.lean
+'AbsoluteHodge.Bridge.Affine.Reading.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingAction
+replayed Bridge.ReadingAction
+
+SHA256 b41f6e4c31422c0e34c688ff605ac45d5d604dd1deccbb00d3ed3eeeb4550eb3 Bridge/ReadingLift.lean
+lean -j1 --setup=ReadingLift.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingLift.olean Bridge/ReadingLift.lean
+Bridge/ReadingLift.lean:54:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Reading.Carries.test`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReadingLift.lean:68:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Reading.Carries.unique`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Reading.Carries.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.Carries.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.Carries.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge/ReadingLift.lean:85:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Reading.before`:
+  [ArtinKit]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ArtinKit] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReadingLift.lean:90:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Reading.afterPt`:
+  [ArtinKit]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ArtinKit] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingLift
+replayed Bridge.ReadingLift
+
+SHA256 82ba23addd30fe8016a74f18d2c483b44668c278ae63db0ea403b5ad09e24a70 Bridge/ReadingCart.lean
+lean -j1 --setup=ReadingCart.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingCart.olean Bridge/ReadingCart.lean
+'AbsoluteHodge.Bridge.Affine.Reading.holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.pair_cart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingCart
+replayed Bridge.ReadingCart
+
+SHA256 d44478a831dac02fb691a4044f543af3cb0a3b32d0940d5d402525155d80aa80 Bridge/BundleGate.lean
+lean -j1 --setup=BundleGate.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/BundleGate.olean Bridge/BundleGate.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.gate_decorated' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.BundleGate
+replayed Bridge.BundleGate
+
+SHA256 dc8116e6730a2e6fcba7aceb45e082e118e4e9fd5338607b358075111d078a24 Bridge/KernelSlope.lean
+lean -j1 --setup=KernelSlope.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelSlope.olean Bridge/KernelSlope.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.slope_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelSlope
+replayed Bridge.KernelSlope
+
+SHA256 461986a7d4e4994a007b60483dba50765afeb57488d37fed374d3eb254544165 Bridge/CuspPDFiltered.lean
+lean -j1 --setup=CuspPDFiltered.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPDFiltered.olean Bridge/CuspPDFiltered.lean
+Bridge/CuspPDFiltered.lean:22:0: warning: Overlapping instance parameters in `_aux_Bridge_CuspPDFiltered___unexpand_AlgebraicGeometry_Sp_pt_1`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:22:0: warning: Overlapping instance parameters in `_aux_Bridge_CuspPDFiltered___macroRules__private_Bridge_CuspPDFiltered_0_AbsoluteHodge_Bridge_Disk_Shore_Compact_termS₀_1`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:22:0: warning: Overlapping instance parameters in `termS₀`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:24:4: warning: Overlapping instance parameters in `contraction`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:29:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.contraction_evaluation`:
+  [HBFinite]
+  [ArchTateTheory]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HBFinite] [ArchTateTheory] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspPDFiltered.lean:29:8: warning: Overlapping instance parameters in `contraction_evaluation`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:39:4: warning: Overlapping instance parameters in `pdMatrix`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:42:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.pdMap`:
+  [ArchTateTheory]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ArchTateTheory] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspPDFiltered.lean:42:8: warning: Overlapping instance parameters in `pdMap`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:47:8: warning: Overlapping instance parameters in `pdFiltered`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+Bridge/CuspPDFiltered.lean:54:8: warning: Overlapping instance parameters in `pdWeight`:
+
+⚠️ `[HBFinite]` and `[ArchTateTheory]` each imply `[HBFinite]`.
+💡️ Of these, `[HBFinite]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.contraction_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pdMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pdFiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pdWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPDFiltered
+replayed Bridge.CuspPDFiltered
+
+SHA256 d93fc1a196a3d0817433a943f8e8550f5b79694d303be05260f738cf3fe66811 Bridge/DyadicPair.lean
+lean -j1 --setup=DyadicPair.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicPair.olean Bridge/DyadicPair.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.lift_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicPair
+replayed Bridge.DyadicPair
+
+SHA256 87af18c3261bdb2a088c1a403671ed5e19bc1b719d53ee03b83f36efa6b297f8 Bridge/CuspPairHol.lean
+lean -j1 --setup=CuspPairHol.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPairHol.olean Bridge/CuspPairHol.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pair_filtered_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPairHol
+replayed Bridge.CuspPairHol
+
+SHA256 7505472524ce2d2c60b57439195898b982a75c497c1401b7778af21ef4e77a51 Bridge/BundleMap.lean
+lean -j1 --setup=BundleMap.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/BundleMap.olean Bridge/BundleMap.lean
+'AbsoluteHodge.Bridge.Affine.spread_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.test_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.BundleMap
+replayed Bridge.BundleMap
+
+SHA256 de4f4c93723431e13a8803f947de3ef14ab7deaa4da425dfaf9d9e674abbb474 Bridge/BundleFinal.lean
+lean -j1 --setup=BundleFinal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/BundleFinal.olean Bridge/BundleFinal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.connected_seed_of_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.absolute_of_connected_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.BundleFinal
+replayed Bridge.BundleFinal
+
+SHA256 971929394c78f0c32d3dab9206379362f05db8f2f1f82eac6e9a814d6351fb5c Bridge/CuspFixedHomotopy.lean
+lean -j1 --setup=CuspFixedHomotopy.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspFixedHomotopy.olean Bridge/CuspFixedHomotopy.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.fixed_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.zero_K_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspFixedHomotopy
+replayed Bridge.CuspFixedHomotopy
+
+SHA256 a3246b1c0754fe4f8d0c53507c42e0b6bedf58118786fe3ee7e5461118ebeb09 Bridge/ReadingKummer.lean
+lean -j1 --setup=ReadingKummer.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingKummer.olean Bridge/ReadingKummer.lean
+'AbsoluteHodge.Bridge.Affine.Reading.kummer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingKummer
+replayed Bridge.ReadingKummer
+
+SHA256 213213a18c76d1f9b9545d9271693cb8412d54c1e69336c3f9db1018865227f7 Bridge/CornerScheme.lean
+lean -j1 --setup=CornerScheme.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CornerScheme.olean Bridge/CornerScheme.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.corner_cell_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.corner_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.bdry_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CornerScheme
+replayed Bridge.CornerScheme
+
+SHA256 64ea2d3d8b50690b748efbcc366f8a60e6123a7e6a53aeeca94d026b20c52b16 Bridge/BundleDecorated.lean
+lean -j1 --setup=BundleDecorated.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/BundleDecorated.olean Bridge/BundleDecorated.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.connected_decorated' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.BundleDecorated
+replayed Bridge.BundleDecorated
+
+SHA256 db064fbed7b282740d1eef073d96a87fb2aca88cc6ed5b669ab534a8af8ceab3 Bridge/KernelCentral.lean
+lean -j1 --setup=KernelCentral.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelCentral.olean Bridge/KernelCentral.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.central_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelCentral
+replayed Bridge.KernelCentral
+
+SHA256 ae67fc54d14a874f42012a72829bce744598f5f4b9026a80489b096346c880bb Bridge/DyadicTensor.lean
+lean -j1 --setup=DyadicTensor.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicTensor.olean Bridge/DyadicTensor.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicTensor
+replayed Bridge.DyadicTensor
+
+SHA256 a7d5609c891ec994244340cd8e615ad4141c9b8eaccf2b7d0ec0cbb9599cbb67 Bridge/DyadicClock.lean
+lean -j1 --setup=DyadicClock.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicClock.olean Bridge/DyadicClock.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Ramified.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicClock
+replayed Bridge.DyadicClock
+
+SHA256 b07680561dbeae82b27c5e9ef19890299dc16e030a62deab5881316acf10aa0a Bridge/KernelPatch.lean
+lean -j1 --setup=KernelPatch.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelPatch.olean Bridge/KernelPatch.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.smooth_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.affine_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelPatch
+replayed Bridge.KernelPatch
+
+SHA256 1993d2dcacf938080a4c631d926eac1df7ed409ebd08902f53336295c071f9ec Bridge/CuspMetric.lean
+lean -j1 --setup=CuspMetric.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetric.olean Bridge/CuspMetric.lean
+'AbsoluteHodge.Bridge.Disk.Shore.negative_of_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.approaches_of_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetric
+replayed Bridge.CuspMetric
+
+SHA256 dfaee2b14891ad4a6e0a7ecd606d4e9fbdd3e1389f45a1baaa22f6badb044141 Bridge/KernelCompact.lean
+lean -j1 --setup=KernelCompact.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelCompact.olean Bridge/KernelCompact.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.compactify' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelCompact
+replayed Bridge.KernelCompact
+
+SHA256 1be4dc5844c819a63adcd898951e1823c043ff6eabe51f1239dae2bfee21df2d Bridge/CuspMetricLow.lean
+lean -j1 --setup=CuspMetricLow.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetricLow.olean Bridge/CuspMetricLow.lean
+'AbsoluteHodge.Bridge.Disk.Shore.skew_range_of_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.negative_of_weak_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetricLow
+replayed Bridge.CuspMetricLow
+
+SHA256 a05c5f0702d52aa90f5f0586993c42aa07ac39fcd0b99220b0bdf4684acf79e9 Bridge/KernelGlobal.lean
+lean -j1 --setup=KernelGlobal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelGlobal.olean Bridge/KernelGlobal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelGlobal
+replayed Bridge.KernelGlobal
+
+SHA256 2a0a601171403e10761d3d648d054707e29d2b011acbfb1dce37d17ed4e419f4 Bridge/KernelMove.lean
+lean -j1 --setup=KernelMove.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelMove.olean Bridge/KernelMove.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.move_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.cap_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelMove
+replayed Bridge.KernelMove
+
+SHA256 7c7d64946a95f2b36096bdbc53540344289baba039aa5b30cda00a467e094612 Bridge/KernelLog.lean
+lean -j1 --setup=KernelLog.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelLog.olean Bridge/KernelLog.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.lift_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelLog
+replayed Bridge.KernelLog
+
+SHA256 1237f15b7cf31235ab559984f89c7d69923e511e31d3a860bbb92df741dd286e Bridge/KernelClock.lean
+lean -j1 --setup=KernelClock.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelClock.olean Bridge/KernelClock.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.clock_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelClock
+replayed Bridge.KernelClock
+
+SHA256 ce10c573b253bf9e26f4d6270023f70bd6dd65aefcfab24c071ac3eae4f2b4b2 Bridge/DyadicWalk.lean
+lean -j1 --setup=DyadicWalk.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicWalk.olean Bridge/DyadicWalk.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.return_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicWalk
+replayed Bridge.DyadicWalk
+
+SHA256 620909afa2bd478046105e09e342d3e64659ed40797ceaaea3c3f14f716507b5 Bridge/KernelBoundary.lean
+lean -j1 --setup=KernelBoundary.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelBoundary.olean Bridge/KernelBoundary.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelBoundary
+replayed Bridge.KernelBoundary
+
+SHA256 105281424ed64c8b29947eed3edba5777390d9e3a99ffd19ac5897f932e8a1bc Bridge/KernelClockCap.lean
+lean -j1 --setup=KernelClockCap.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelClockCap.olean Bridge/KernelClockCap.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelClockCap
+replayed Bridge.KernelClockCap
+
+SHA256 4bc2f2327b32f45e61ab99d5a2c49a3860105044ff1dc948e8bc3ebf5a085c02 Bridge/DyadicPencil.lean
+lean -j1 --setup=DyadicPencil.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicPencil.olean Bridge/DyadicPencil.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Ramified.transport_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicPencil
+replayed Bridge.DyadicPencil
+
+SHA256 b526dd23cc13c16a6c0dbd168535c617215b03503221ca1c09003b495b74144b Bridge/KernelFiber.lean
+lean -j1 --setup=KernelFiber.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelFiber.olean Bridge/KernelFiber.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.fiber_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelFiber
+replayed Bridge.KernelFiber
+
+SHA256 553a1efa83892f1b2a36dd895d3ffb9cecaeed4a9c196900c88481a4dbf29b0d Bridge/KernelSeam.lean
+lean -j1 --setup=KernelSeam.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelSeam.olean Bridge/KernelSeam.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.seam_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelSeam
+replayed Bridge.KernelSeam
+
+SHA256 9d0b3b8c2e9e0d3667aac905eff4c7b1430d60071af3120ce664a9c211878b60 Bridge/DyadicNearby.lean
+lean -j1 --setup=DyadicNearby.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicNearby.olean Bridge/DyadicNearby.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.compare_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicNearby
+replayed Bridge.DyadicNearby
+
+SHA256 b18fe0830196124a5d16d658397de0cf39ef4e1ac0d77db1edfc407c846ecb0f Bridge/KernelLow.lean
+lean -j1 --setup=KernelLow.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelLow.olean Bridge/KernelLow.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelLow
+replayed Bridge.KernelLow
+
+SHA256 96d099beeff0e03e5a020327665dbcfcc401493477b5726cc977f9f3168656b0 Bridge/KernelDetect.lean
+lean -j1 --setup=KernelDetect.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelDetect.olean Bridge/KernelDetect.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelDetect
+replayed Bridge.KernelDetect
+
+SHA256 7a1038e4d6f36e8a333c3bdc14e6d0a41323ccafee35f44a57e8d780cd3193cd Bridge/DyadicRead.lean
+lean -j1 --setup=DyadicRead.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicRead.olean Bridge/DyadicRead.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.moving_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.center_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.chart_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicRead
+replayed Bridge.DyadicRead
+
+SHA256 32933f5d195c48fba5252e97d73f9602ebd6c0d4819baf80595f9d3f5d3a135e Bridge/DyadicDescent.lean
+lean -j1 --setup=DyadicDescent.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicDescent.olean Bridge/DyadicDescent.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Paired.compare_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicDescent
+replayed Bridge.DyadicDescent
+
+SHA256 25dca8e6fa3cbd8b84c0200e2780eecd2348b0629c8a701f7b8293fd0903800f Bridge/KernelRead.lean
+lean -j1 --setup=KernelRead.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelRead.olean Bridge/KernelRead.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.from_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelRead
+replayed Bridge.KernelRead
+
+SHA256 1dd7d3acdd5dd7817ea6673d67d210eab5ea85064099744096dd1290cd83f52e Bridge/KernelBig.lean
+lean -j1 --setup=KernelBig.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelBig.olean Bridge/KernelBig.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelBig
+replayed Bridge.KernelBig
+
+SHA256 083f2b4107c0fac0cc3bf20a0ef1983326f4ae7d8518049198d84f6828a14616 Bridge/KernelChange.lean
+lean -j1 --setup=KernelChange.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelChange.olean Bridge/KernelChange.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.changed_eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelChange
+replayed Bridge.KernelChange
+
+SHA256 d7eb97e6390bb3550d52fde5b6444c69f7ccb6a815bc7a68795f395924eaf3e1 Bridge/KernelTunnel.lean
+lean -j1 --setup=KernelTunnel.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelTunnel.olean Bridge/KernelTunnel.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.tunnel' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelTunnel
+replayed Bridge.KernelTunnel
+
+SHA256 ee310107e7bfbae2f28c7faa3b7da54bd0767c9f9df65f205d0240ed0dc95ad5 Bridge/KernelDescend.lean
+lean -j1 --setup=KernelDescend.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelDescend.olean Bridge/KernelDescend.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelDescend
+replayed Bridge.KernelDescend
+
+SHA256 5b66ae1e0eea61eb5cc7d13582d67a3ea9d7038bf41c37d26704a01bba51cfb9 Bridge/KernelRelative.lean
+lean -j1 --setup=KernelRelative.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelRelative.olean Bridge/KernelRelative.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelRelative
+replayed Bridge.KernelRelative
+
+SHA256 b2b1614a9e14c38429164bbf98edd589a7bea08eda4b7b8488d6a934c6c8d3b3 Bridge/KernelTarget.lean
+lean -j1 --setup=KernelTarget.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelTarget.olean Bridge/KernelTarget.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.endLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelTarget
+replayed Bridge.KernelTarget
+
+SHA256 99a78ab59e855ad637be72c2fb1d4b16542fe0be7906427f95808f7371b4aee6 Bridge/KernelModel.lean
+lean -j1 --setup=KernelModel.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelModel.olean Bridge/KernelModel.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.decorated_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelModel
+replayed Bridge.KernelModel
+
+SHA256 48b3b91e27e3949967859dacb15335fc918896d83916606bfedf26117b257bd3 Bridge/KernelFlat.lean
+lean -j1 --setup=KernelFlat.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelFlat.olean Bridge/KernelFlat.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelFlat
+replayed Bridge.KernelFlat
+
+SHA256 03dea85de2397c400e9d70ed38340d269a4aabd701a8609119bef891f3fa973a Bridge/KernelInjective.lean
+lean -j1 --setup=KernelInjective.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelInjective.olean Bridge/KernelInjective.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.inj_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelInjective
+replayed Bridge.KernelInjective
+
+SHA256 c24e02b1fe4e04a3517ac5422ffbf456186bb1cede9028012b75e1d91e78509a Bridge/KernelFinish.lean
+lean -j1 --setup=KernelFinish.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelFinish.olean Bridge/KernelFinish.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.some_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.injective_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.remaining_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelFinish
+replayed Bridge.KernelFinish
+
+SHA256 8d33d9199d128dd5beecedf434528f0485a041674f0c9cf2f39f55e26136f9ef Bridge/ReadingTwist.lean
+lean -j1 --setup=ReadingTwist.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingTwist.olean Bridge/ReadingTwist.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.pointed_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.twist_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingTwist
+replayed Bridge.ReadingTwist
+
+SHA256 3fceb1a16a51626d845a2a009c75172e11abfb5df2c8cd718ac1b7149415e4d6 Bridge/DyadicCenter.lean
+lean -j1 --setup=DyadicCenter.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicCenter.olean Bridge/DyadicCenter.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.centralET' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicCenter
+replayed Bridge.DyadicCenter
+
+SHA256 d45f11230cd75455b0049640807d7ef29c9f1429a9b90974594d82265488c26e Bridge/ReadingMatrix.lean
+lean -j1 --setup=ReadingMatrix.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingMatrix.olean Bridge/ReadingMatrix.lean
+'AbsoluteHodge.Bridge.Affine.Reading.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingMatrix
+replayed Bridge.ReadingMatrix
+
+SHA256 6f980e56bd62c9e0c246f491fddf4e58b6a9323edbd930e3d85a525219c6e5ae Bridge/ReadingEdge.lean
+lean -j1 --setup=ReadingEdge.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingEdge.olean Bridge/ReadingEdge.lean
+Bridge/ReadingEdge.lean:53:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.central_read`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.marked_open_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.edge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.to_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingEdge
+replayed Bridge.ReadingEdge
+
+SHA256 ffa1ebf5bf34894c5d947613295693ed3ed9ccd2206e6575151605a97ca8d93f Bridge/CuspHarmonic.lean
+lean -j1 --setup=CuspHarmonic.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspHarmonic.olean Bridge/CuspHarmonic.lean
+'AbsoluteHodge.Bridge.Disk.Shore.project_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.exact_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.project_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.project_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspHarmonic
+replayed Bridge.CuspHarmonic
+
+SHA256 1a1dfe4c122605c3a4ed08e702a600f2b4f6d2e1885a40d47c214ec68e726606 Bridge/CuspMetricMap.lean
+lean -j1 --setup=CuspMetricMap.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetricMap.olean Bridge/CuspMetricMap.lean
+'AbsoluteHodge.Bridge.Disk.Shore.metric_of_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.metric_of_weil_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetricMap
+replayed Bridge.CuspMetricMap
+
+SHA256 b55cfe38acf7427aed3b5eb43acddf33fa9eb8f25c1a5aa3f26d698cd720bf86 Bridge/CuspMetricChecks.lean
+lean -j1 --setup=CuspMetricChecks.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetricChecks.olean Bridge/CuspMetricChecks.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.limitChecks_of_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.limitChecks_of_weak_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetricChecks
+replayed Bridge.CuspMetricChecks
+
+SHA256 dc683b89f45dcd009e163e63281e30de0e130f0b6302f82dee4ad39d4686cdbf Bridge/CuspHarmonicFlag.lean
+lean -j1 --setup=CuspHarmonicFlag.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspHarmonicFlag.olean Bridge/CuspHarmonicFlag.lean
+'AbsoluteHodge.Bridge.Disk.Shore.projected_betti_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspHarmonicFlag
+replayed Bridge.CuspHarmonicFlag
+
+SHA256 77d61dd905f0bbb8faab9c201e578dc1ed5365172a08fcde1df0fd8ad53adf5e Bridge/CuspMetricUniform.lean
+lean -j1 --setup=CuspMetricUniform.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetricUniform.olean Bridge/CuspMetricUniform.lean
+'AbsoluteHodge.Bridge.Disk.Shore.intertwine_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.uniform_hodge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetricUniform
+replayed Bridge.CuspMetricUniform
+
+SHA256 9e16334e58e9b57d26919223ac3a1b19f2a7b96577de01a4d635a11a9f0dfe19 Bridge/CuspMetricPair.lean
+lean -j1 --setup=CuspMetricPair.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetricPair.olean Bridge/CuspMetricPair.lean
+Bridge/CuspMetricPair.lean:43:13: warning: Variable name `pos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AbsoluteHodge.Bridge.Affine.Pencil.limitChecks_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.limitChecks_of_torus_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetricPair
+replayed Bridge.CuspMetricPair
+
+SHA256 74646163b77c21e4eb22a76269e35bb38dc1756b9f26a265e63fa57ce807cddc Bridge/CuspMetricPencil.lean
+lean -j1 --setup=CuspMetricPencil.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspMetricPencil.olean Bridge/CuspMetricPencil.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.pencil_metric_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspMetricPencil
+replayed Bridge.CuspMetricPencil
+
+SHA256 a1475a978967f50893ff22a56865528e8bcf0f6bd4a6f86fa281024b2f015e20 Bridge/CornerCentral.lean
+lean -j1 --setup=CornerCentral.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CornerCentral.olean Bridge/CornerCentral.lean
+Bridge/CornerCentral.lean:111:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.testing_homeo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.testClosed_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.testClosed_ET' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.testClosed_centralHB_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.testClosed_centralHB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CornerCentral
+replayed Bridge.CornerCentral
+
+SHA256 6213383eb67224078f004c652e91caea302b182228d86032fe21886d6eff40aa Bridge/CuspRelativeCut.lean
+lean -j1 --setup=CuspRelativeCut.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspRelativeCut.olean Bridge/CuspRelativeCut.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.cut_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.cut_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.cut_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspRelativeCut
+replayed Bridge.CuspRelativeCut
+
+SHA256 060608a134bba5c72208327c0d698ea2599ef596b8a57736c38e924059d22872 Bridge/KernelEndpoint.lean
+lean -j1 --setup=KernelEndpoint.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelEndpoint.olean Bridge/KernelEndpoint.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.connected_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.absolute_of_ar_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelEndpoint
+replayed Bridge.KernelEndpoint
+
+SHA256 928302d1392da1ff43f856a9e422157fb3405c832a2aa4b1fce672dd1cbe91c5 Bridge/ReadingPD.lean
+lean -j1 --setup=ReadingPD.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingPD.olean Bridge/ReadingPD.lean
+Bridge/ReadingPD.lean:44:66: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, u]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AbsoluteHodge.Bridge.Affine.Reading.field_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.marked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingPD
+replayed Bridge.ReadingPD
+
+SHA256 7a037bebd841bc7e648596cb540332987f1a4d5e57109d7191c30327e79dc274 Bridge/CuspHarmonicTrace.lean
+lean -j1 --setup=CuspHarmonicTrace.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspHarmonicTrace.olean Bridge/CuspHarmonicTrace.lean
+Bridge/CuspHarmonicTrace.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Bridge/CuspHarmonicTrace.lean:43:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Disk.Shore.harm_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.betti_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspHarmonicTrace
+replayed Bridge.CuspHarmonicTrace
+
+SHA256 c8831a5199532c9ec17a4c762a9b7caa4c72828260a81edc86fdf9f4f46badcb Bridge/CuspHarmonicEstimate.lean
+lean -j1 --setup=CuspHarmonicEstimate.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspHarmonicEstimate.olean Bridge/CuspHarmonicEstimate.lean
+'AbsoluteHodge.Bridge.Disk.Shore.project_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.energy_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.projected_lefschetz_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspHarmonicEstimate
+replayed Bridge.CuspHarmonicEstimate
+
+SHA256 c3424a9328b2d3caa0ec271a67a682791b46c73c8f797f515e9fc6b6d91f909e Bridge/CuspRetraction.lean
+lean -j1 --setup=CuspRetraction.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspRetraction.olean Bridge/CuspRetraction.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.exists_an_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspRetraction
+replayed Bridge.CuspRetraction
+
+SHA256 a66b1c70a26f403f8d30496cdc5046ac125434ccbdb5de3afb8f9e907d61ceeb Bridge/CuspWeightForms.lean
+lean -j1 --setup=CuspWeightForms.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspWeightForms.olean Bridge/CuspWeightForms.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pair_weight_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspWeightForms
+replayed Bridge.CuspWeightForms
+
+SHA256 1677d8c37602fed0dc478967659106cc73d60cf6387c87305e10baa6035af37e Bridge/CuspCompactSupport.lean
+lean -j1 --setup=CuspCompactSupport.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspCompactSupport.olean Bridge/CuspCompactSupport.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.compact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspCompactSupport
+replayed Bridge.CuspCompactSupport
+
+SHA256 a1bf1908030b3f98a59515a5a4d0104a9cc72150ed87d25fc15f5dad37a54712 Bridge/ReadingMarked.lean
+lean -j1 --setup=ReadingMarked.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingMarked.olean Bridge/ReadingMarked.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.open_carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.marked_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingMarked
+replayed Bridge.ReadingMarked
+
+SHA256 a3c259b82e709584f27b30cc93ef18720d8b28a8a5cb7b7d07192ce696e2b569 Bridge/CuspDualTwist.lean
+lean -j1 --setup=CuspDualTwist.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspDualTwist.olean Bridge/CuspDualTwist.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.middle_pd_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.middle_pd_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspDualTwist
+replayed Bridge.CuspDualTwist
+
+SHA256 9fb6ad76fd9767f5da3bbe0d84a57b1e6004a8d5082286805dcc2efe3651ef41 Bridge/ReadingSource.lean
+lean -j1 --setup=ReadingSource.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingSource.olean Bridge/ReadingSource.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.CenterArithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingSource
+replayed Bridge.ReadingSource
+
+SHA256 7de03a796e050141dacebcddc0b0fd04573731e947ede4914b82e65723e2c6f0 Bridge/CuspSmoothDiagram.lean
+lean -j1 --setup=CuspSmoothDiagram.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSmoothDiagram.olean Bridge/CuspSmoothDiagram.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.filteredComparison_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.smoothLift_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.filteredInto_qiso' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M11800 -s65536 --run CheckMarked.lean Bridge.CuspSmoothDiagram
+replayed Bridge.CuspSmoothDiagram
+
+SHA256 c0acd091298813a914da265b14e7440d0f26593bd50151e7d53ae6048ab6cfb8 Bridge/CuspLocalPrimitive.lean
+lean -j1 --setup=CuspLocalPrimitive.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLocalPrimitive.olean Bridge/CuspLocalPrimitive.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Retraction.primitive_d' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Retraction.primitive_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Retraction.primitive_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLocalPrimitive
+replayed Bridge.CuspLocalPrimitive
+
+SHA256 90add635072c5433aa186e05640781f93a8c513167448bd7be5728ea04d55ddc Bridge/CornerCarries.lean
+lean -j1 --setup=CornerCarries.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CornerCarries.olean Bridge/CornerCarries.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.testClosed_etLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.centralAction_etLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.carries_central' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CornerCarries
+replayed Bridge.CornerCarries
+
+SHA256 569e77ac22c9647429d496b62194db90b3d74031c7ab917766ef306e4b1caef9 Bridge/CuspLocalPatch.lean
+lean -j1 --setup=CuspLocalPatch.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLocalPatch.olean Bridge/CuspLocalPatch.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Retraction.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLocalPatch
+replayed Bridge.CuspLocalPatch
+
+SHA256 a6979dfebf4d977f6692d42d3c13a70e6d232db7c499c1ea097d22ca4e430a0b Bridge/ReadingCenter.lean
+lean -j1 --setup=ReadingCenter.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingCenter.olean Bridge/ReadingCenter.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.central_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingCenter
+replayed Bridge.ReadingCenter
+
+SHA256 0f8fa223ca97cad05dd0811b49c44de6f4852ba13fb4671420ef142eb204dfa1 Bridge/DyadicPortion.lean
+lean -j1 --setup=DyadicPortion.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicPortion.olean Bridge/DyadicPortion.lean
+Bridge/DyadicPortion.lean:35:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.probe_read`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.sector_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicPortion
+replayed Bridge.DyadicPortion
+
+SHA256 87d5fbb08e4683369058221febab61e748d0712672ad1e2d24559c3b2de43c8c Bridge/KernelActions.lean
+lean -j1 --setup=KernelActions.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/KernelActions.olean Bridge/KernelActions.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.project_ar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Kernel.ar_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.KernelActions
+replayed Bridge.KernelActions
+
+SHA256 31def2e802d1bb20bafb4a725dfbc68759faad5f949f1f68c21f686626682d0f Bridge/CuspPatchInduction.lean
+lean -j1 --setup=CuspPatchInduction.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPatchInduction.olean Bridge/CuspPatchInduction.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.CanClear.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.CanClear.finite_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPatchInduction
+replayed Bridge.CuspPatchInduction
+
+SHA256 9c7dc8c98ed3db71d70310e9b4c8941f98aac7d23824ee511d2db85c3967bf2b Bridge/DyadicAxis.lean
+lean -j1 --setup=DyadicAxis.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicAxis.olean Bridge/DyadicAxis.lean
+Bridge/DyadicAxis.lean:111:28: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.axis_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicAxis
+replayed Bridge.DyadicAxis
+
+SHA256 331198c04674bacfeab116674d1b80bbd77babd0a2e7e8caee1ee283469d74fd Bridge/DyadicStrip.lean
+lean -j1 --setup=DyadicStrip.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicStrip.olean Bridge/DyadicStrip.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.cover_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.tube_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicStrip
+replayed Bridge.DyadicStrip
+
+SHA256 cf49c764365a0eff9bba117fe683cde4d816a8eb7e1b413d0cdcc2bc7c7ed4f5 Bridge/DyadicGerm.lean
+lean -j1 --setup=DyadicGerm.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicGerm.olean Bridge/DyadicGerm.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.sprout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.Patch.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicGerm
+replayed Bridge.DyadicGerm
+
+SHA256 9eebcbc174736c6ea890fb672966721eeb9140f1c71129a5900eafe4952c29e1 Bridge/CornerTube.lean
+lean -j1 --setup=CornerTube.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CornerTube.olean Bridge/CornerTube.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Tube.read_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.extend_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CornerTube
+replayed Bridge.CornerTube
+
+SHA256 1bfae7d3e59277db9399f17da615833cb749dfe9e3d18235c42d95d0c08c81ab Bridge/CornerShrink.lean
+lean -j1 --setup=CornerShrink.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CornerShrink.olean Bridge/CornerShrink.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Tube.shrink_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CornerShrink
+replayed Bridge.CornerShrink
+
+SHA256 6fffc975084f9b24757fe05fbc65a94ebb038a84f64a944d1e0977dfd508ddb9 Bridge/CuspTubeIntegration.lean
+lean -j1 --setup=CuspTubeIntegration.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspTubeIntegration.olean Bridge/CuspTubeIntegration.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.tube_integration' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspTubeIntegration
+replayed Bridge.CuspTubeIntegration
+
+SHA256 c3e4fbfa1086abb04ad658c12519a02ee9a8e2b9e528b5d2812fc1bc8a2b52d4 Bridge/CuspSmoothFiltered.lean
+lean -j1 --setup=CuspSmoothFiltered.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSmoothFiltered.olean Bridge/CuspSmoothFiltered.lean
+Bridge/CuspSmoothFiltered.lean:26:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pair_smooth_filtered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSmoothFiltered
+replayed Bridge.CuspSmoothFiltered
+
+SHA256 637a57c4654510dc03241f073ffa5dde66e0de8c5ca38881f0874ddfa8b7be92 Bridge/CuspBoundaryPrimitive.lean
+lean -j1 --setup=CuspBoundaryPrimitive.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspBoundaryPrimitive.olean Bridge/CuspBoundaryPrimitive.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.clear_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.boundary_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspBoundaryPrimitive
+replayed Bridge.CuspBoundaryPrimitive
+
+SHA256 94f77fcdf5a1658c292e11b0d50aa5fb8ee3bb316d4a9c797396c44b5ec838cb Bridge/DyadicMove.lean
+lean -j1 --setup=DyadicMove.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicMove.olean Bridge/DyadicMove.lean
+Bridge/DyadicMove.lean:90:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.readHere_eq`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/DyadicMove.lean:99:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.read_post`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.ordinary_post' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.moves_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.moves_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicMove
+replayed Bridge.DyadicMove
+
+SHA256 d21b4524f426581e4fd3bce8df3673447904595bd3b249ae9a389bc434b9bf52 Bridge/DyadicTower.lean
+lean -j1 --setup=DyadicTower.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicTower.olean Bridge/DyadicTower.lean
+Bridge/DyadicTower.lean:38:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.patchOf_origin`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.specTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.spec_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicTower
+replayed Bridge.DyadicTower
+
+SHA256 b1439339aaa0d16f541559460b1a34232d44d9bc01045f78af3279391c0ff476 Bridge/CuspRelativeForms.lean
+lean -j1 --setup=CuspRelativeForms.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspRelativeForms.olean Bridge/CuspRelativeForms.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.liftForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.pair_filtered_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspRelativeForms
+replayed Bridge.CuspRelativeForms
+
+SHA256 b195f96f71a660c6112fef0eee8f31273610059dbeaf15cc74f4d9ca66efc767 Bridge/CuspTubeForms.lean
+lean -j1 --setup=CuspTubeForms.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspTubeForms.olean Bridge/CuspTubeForms.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.cutoff_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspTubeForms
+replayed Bridge.CuspTubeForms
+
+SHA256 4a2be6cb2bc5ea69ca185036dfd41740dbf09555e648fa143140d0c35a2a4297 Bridge/ReadingHodge.lean
+lean -j1 --setup=ReadingHodge.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingHodge.olean Bridge/ReadingHodge.lean
+Bridge/ReadingHodge.lean:40:10: warning: This simp argument is unused:
+  Basis.dualBasis_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.identity_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.dual_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingHodge
+replayed Bridge.ReadingHodge
+
+SHA256 ded24723fe7ba182a39906d02589d170e3d937808ebbdb02736aefde8c952ed1 Bridge/CuspFlagRepresentative.lean
+lean -j1 --setup=CuspFlagRepresentative.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspFlagRepresentative.olean Bridge/CuspFlagRepresentative.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.flag_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspFlagRepresentative
+replayed Bridge.CuspFlagRepresentative
+
+SHA256 dcb967a798f6f0d518d7d6ddfbe384b401c9907ae2039004d4febc03591b34c7 Bridge/CuspWeightRepresentative.lean
+lean -j1 --setup=CuspWeightRepresentative.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspWeightRepresentative.olean Bridge/CuspWeightRepresentative.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.weight_representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspWeightRepresentative
+replayed Bridge.CuspWeightRepresentative
+
+SHA256 8f17b57a4f9c15610235335785cf6ee39080e6a72a0a85f5206458ac0576f134 Bridge/DyadicMatch.lean
+lean -j1 --setup=DyadicMatch.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicMatch.olean Bridge/DyadicMatch.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.near_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicMatch
+replayed Bridge.DyadicMatch
+
+SHA256 67230718150df6e51ce9cbb57f31c6557181596b34135bc508e49522b74df5c9 Bridge/ReadingFiber.lean
+lean -j1 --setup=ReadingFiber.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingFiber.olean Bridge/ReadingFiber.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.support_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.support_filtrations' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingFiber
+replayed Bridge.ReadingFiber
+
+SHA256 9274640160bc85b4c9c0f36aa5eed5291fe109795d2f7dea74eb15bae6043a0e Bridge/CuspTubeRead.lean
+lean -j1 --setup=CuspTubeRead.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspTubeRead.olean Bridge/CuspTubeRead.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.read_open_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspTubeRead
+replayed Bridge.CuspTubeRead
+
+SHA256 5f9fd4c8b953f81823ec43ce2a2626f643356bb743eaa11725ed97de20f3b12b Bridge/DyadicIntegral.lean
+lean -j1 --setup=DyadicIntegral.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicIntegral.olean Bridge/DyadicIntegral.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.integral_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicIntegral
+replayed Bridge.DyadicIntegral
+
+SHA256 b54cdad9449ee27996c08b26d8d49eb763872e8a92bcf22c1c8553ed4ec843bc Bridge/DyadicExchange.lean
+lean -j1 --setup=DyadicExchange.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicExchange.olean Bridge/DyadicExchange.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.spec_exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.et_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicExchange
+replayed Bridge.DyadicExchange
+
+SHA256 f90058cd3824032ad78c5b12b20cbb020e3114dfcbea0ab54c7b53a6ac453cda Bridge/DyadicRat.lean
+lean -j1 --setup=DyadicRat.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicRat.olean Bridge/DyadicRat.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.rational_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicRat
+replayed Bridge.DyadicRat
+
+SHA256 ad1e981e96ffbb269fd6d2d7c259ce7f3592ea8843b600a73f8a5945beb401aa Bridge/CuspTubeActual.lean
+lean -j1 --setup=CuspTubeActual.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspTubeActual.olean Bridge/CuspTubeActual.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.realize_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspTubeActual
+replayed Bridge.CuspTubeActual
+
+SHA256 47838b34a5109efff1b75e1d2c85bfbd4c4f51d2dad6170d36b4ec2feb570ca8 Bridge/PathExtension.lean
+lean -j1 --setup=PathExtension.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathExtension.olean Bridge/PathExtension.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.extend_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathExtension
+replayed Bridge.PathExtension
+
+SHA256 fde27cde3925b21b9ca9662f64706a946069011eb7f5bd5d8e1012cdc8b5bd95 Bridge/PathProbe.lean
+lean -j1 --setup=PathProbe.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathProbe.olean Bridge/PathProbe.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.run_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.takePair_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathProbe
+replayed Bridge.PathProbe
+
+SHA256 0e0dbe0327739de7a08f6ab1bc65139e08d541697e7a9f672539a91a2184e075 Bridge/PathCup.lean
+lean -j1 --setup=PathCup.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathCup.olean Bridge/PathCup.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.eval_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.near_bdry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.one_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathCup
+replayed Bridge.PathCup
+
+SHA256 3583b419560618d807b1bd596b52e7271d6ba65e506f6c7b767e4f12ac67f9d4 Bridge/PathTrace.lean
+lean -j1 --setup=PathTrace.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathTrace.olean Bridge/PathTrace.lean
+Bridge/PathTrace.lean:33:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Walk.one_at`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathTrace
+replayed Bridge.PathTrace
+
+SHA256 5cd6aca8a74d223455bf8dfdf77cc11ae0b2b736a208aca734e567e7f5052e29 Bridge/CuspEnergyContraction.lean
+lean -j1 --setup=CuspEnergyContraction.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyContraction.olean Bridge/CuspEnergyContraction.lean
+'AbsoluteHodge.Bridge.Disk.Shore.density_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.density_wedge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyContraction
+replayed Bridge.CuspEnergyContraction
+
+SHA256 da731ed09241c5d7354e60856b7e81386228f4dd7ad6b627d0ff8e5bc702e9d8 Bridge/CuspEnergyBound.lean
+lean -j1 --setup=CuspEnergyBound.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyBound.olean Bridge/CuspEnergyBound.lean
+Bridge/CuspEnergyBound.lean:84:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Bridge/CuspEnergyBound.lean:85:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Bridge/CuspEnergyBound.lean:88:57: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'AbsoluteHodge.Bridge.Disk.Shore.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyBound
+replayed Bridge.CuspEnergyBound
+
+SHA256 d60e7d8ce99de57229b0cce22ce2e58ef51d1c5a2ce83124bc100c98d7535a01 Bridge/DyadicTube.lean
+lean -j1 --setup=DyadicTube.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicTube.olean Bridge/DyadicTube.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.tube_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicTube
+replayed Bridge.DyadicTube
+
+SHA256 25a890152eef2c819d764499e4d034fb1189f0e255653a099b27b768e3581507 Bridge/ReadingSupport.lean
+lean -j1 --setup=ReadingSupport.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingSupport.olean Bridge/ReadingSupport.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.read_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.read_cart' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingSupport
+replayed Bridge.ReadingSupport
+
+SHA256 8d707cc6aa0ca228be9489b2d2f8de34d5da5dc749bb79d042d9a63d15ab0549 Bridge/DyadicMatrix.lean
+lean -j1 --setup=DyadicMatrix.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicMatrix.olean Bridge/DyadicMatrix.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicMatrix
+replayed Bridge.DyadicMatrix
+
+SHA256 622e5bce93e6d207414c60660a6f518e3a7f3497e0954fec9b30759ed52bc874 Bridge/DyadicFinal.lean
+lean -j1 --setup=DyadicFinal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/DyadicFinal.olean Bridge/DyadicFinal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.full_ar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.projected_ar' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.DyadicFinal
+replayed Bridge.DyadicFinal
+
+SHA256 c54988581932ea1b1eeeccc9e61161684876964be10612e879b8362ccf33bf6c Bridge/ReadingFinal.lean
+lean -j1 --setup=ReadingFinal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingFinal.olean Bridge/ReadingFinal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.absolute_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingFinal
+replayed Bridge.ReadingFinal
+
+SHA256 3c88a3af6bda429bd277da5e7f44911c8966cd7536186c6e7f85cfa365ff0b19 Bridge/ReadingInverse.lean
+lean -j1 --setup=ReadingInverse.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingInverse.olean Bridge/ReadingInverse.lean
+Bridge/ReadingInverse.lean:19:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Reading.inv_sq`:
+  [Plots X]
+  [Plots D]
+  [Plots Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Plots X] [Plots D] [Plots Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReadingInverse.lean:23:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Reading.inverse_class`:
+  [Plots E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Plots E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Reading.inverse_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.inverse_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingInverse
+replayed Bridge.ReadingInverse
+
+SHA256 29f249fc6249fe5a97fb61c2e284e18d42ee6a00867a2de3f8675b77b5350e5e Bridge/CuspEnergyPull.lean
+lean -j1 --setup=CuspEnergyPull.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyPull.olean Bridge/CuspEnergyPull.lean
+Bridge/CuspEnergyPull.lean:20:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.density_frame`:
+  hb
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hb in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.density_pull_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyPull
+replayed Bridge.CuspEnergyPull
+
+SHA256 a9c5e466c376d16ab09f03f962f9d80b4a8f3f740dcd7245d65c217d231b051d Bridge/PathProper.lean
+lean -j1 --setup=PathProper.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathProper.olean Bridge/PathProper.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.near_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathProper
+replayed Bridge.PathProper
+
+SHA256 7ace291dcb9c4090c9db65b6f42e60ea156ac6f136e329717562a1298ec393e3 Bridge/PathMoving.lean
+lean -j1 --setup=PathMoving.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathMoving.olean Bridge/PathMoving.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.inside_moving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.fiber_through' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathMoving
+replayed Bridge.PathMoving
+
+SHA256 286868c480142d95090253eb7ee85265f409c862abee5d81dc7d6401e05506ba Bridge/ReadingTransport.lean
+lean -j1 --setup=ReadingTransport.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingTransport.olean Bridge/ReadingTransport.lean
+'AbsoluteHodge.Bridge.Affine.Reading.return_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.transport_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.transport_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.transport_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Reading.return_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingTransport
+replayed Bridge.ReadingTransport
+
+SHA256 73f14e0571bc36134e2dba7bfd66937ce7165449242b5cabf55249d9edec32a1 Bridge/CuspEnergyCompact.lean
+lean -j1 --setup=CuspEnergyCompact.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyCompact.olean Bridge/CuspEnergyCompact.lean
+'AbsoluteHodge.Bridge.Disk.Shore.boundedAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.boundedAt_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyCompact
+replayed Bridge.CuspEnergyCompact
+
+SHA256 d903ea490b3f9dce13e652f872bd008523b224cba3d968edf66f2560ba2cc933 Bridge/CuspTubeUniversal.lean
+lean -j1 --setup=CuspTubeUniversal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspTubeUniversal.olean Bridge/CuspTubeUniversal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.mask_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspTubeUniversal
+replayed Bridge.CuspTubeUniversal
+
+SHA256 6f1d997d495f229c302cc3794a13bf7c81e9f2badfe8036210fc26bcd1fa5300 Bridge/ReadingDescent.lean
+lean -j1 --setup=ReadingDescent.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingDescent.olean Bridge/ReadingDescent.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.descend_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.descend_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingDescent
+replayed Bridge.ReadingDescent
+
+SHA256 0fa7e42e1e62787ffee1f9bb7ab2c4db46349bcaaa97c80eb1e35b73bb079774 Bridge/CuspEnergyAmbient.lean
+lean -j1 --setup=CuspEnergyAmbient.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyAmbient.olean Bridge/CuspEnergyAmbient.lean
+'AbsoluteHodge.Bridge.Disk.Shore.density_in_plot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.dominated_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyAmbient
+replayed Bridge.CuspEnergyAmbient
+
+SHA256 030afe28ed255d455ef6ba32b0fde6dd7f87cdc7b3daa3f9cf6fe88be12e231c Bridge/CuspTubeRealize.lean
+lean -j1 --setup=CuspTubeRealize.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspTubeRealize.olean Bridge/CuspTubeRealize.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspTubeRealize
+replayed Bridge.CuspTubeRealize
+
+SHA256 e6ec29f34afa4d31a7efaff81190efa0e1f09b43fbc483069322d64849e9ab3d Bridge/PathPatch.lean
+lean -j1 --setup=PathPatch.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathPatch.olean Bridge/PathPatch.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.regular_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.patch_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathPatch
+replayed Bridge.PathPatch
+
+SHA256 612a4c805d63a0447b86735919cb417fba18c293807c4cd040641918b952840d Bridge/ReadingReal.lean
+lean -j1 --setup=ReadingReal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingReal.olean Bridge/ReadingReal.lean
+Bridge/ReadingReal.lean:52:2: warning: Unused tactic linter: `change IsProjective (boundarySource M y).π` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'AbsoluteHodge.Bridge.Affine.Pencil.smooth_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.matches_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.Transcendence.Geo.Mixed.assembled : Mixed
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingReal
+replayed Bridge.ReadingReal
+
+SHA256 6dd35cbf67d7dd4ef1947357acf5ed3a4983cdb8687260e56e1b41c51b418e32 Bridge/CuspEnergyLower.lean
+lean -j1 --setup=CuspEnergyLower.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyLower.olean Bridge/CuspEnergyLower.lean
+'AbsoluteHodge.Bridge.Disk.Shore.density_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyLower
+replayed Bridge.CuspEnergyLower
+
+SHA256 2e3bfc49d241e727ada593f3505c7280e29cc13cb6401e5e3290ec46630c5b79 Bridge/PathPair.lean
+lean -j1 --setup=PathPair.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathPair.olean Bridge/PathPair.lean
+Bridge/PathPair.lean:19:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Walk.basis_flat`:
+  [Fintype I]
+  [DecidableEq I]
+  [Nonempty I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Nonempty I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.basis_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.pair_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathPair
+replayed Bridge.PathPair
+
+SHA256 063b92beb639805b19f6407dce7aaf0476be7533b2fcbdf4aea5f63cb284167d Bridge/PathCovered.lean
+lean -j1 --setup=PathCovered.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathCovered.olean Bridge/PathCovered.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.covered_along' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathCovered
+replayed Bridge.PathCovered
+
+SHA256 69129abc5a92bc2a180a9ea0c75ea8161083fa14cc43c1716fbb616e20030dda Bridge/PathMeet.lean
+lean -j1 --setup=PathMeet.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathMeet.olean Bridge/PathMeet.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.near_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.sends_gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.sends_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathMeet
+replayed Bridge.PathMeet
+
+SHA256 13009bf1e887debf9f021a91dcc63a3b4c1100b996d2eea40f6167f660ead830 Bridge/CuspEnergyLaplacian.lean
+lean -j1 --setup=CuspEnergyLaplacian.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyLaplacian.olean Bridge/CuspEnergyLaplacian.lean
+Bridge/CuspEnergyLaplacian.lean:46:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.trace_bound`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.delta_one_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyLaplacian
+replayed Bridge.CuspEnergyLaplacian
+
+SHA256 1890519157e892cad3c47c2c83a886509f33cda30e8b0f171c3de221803a56a4 Bridge/ReadingStreams.lean
+lean -j1 --setup=ReadingStreams.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingStreams.olean Bridge/ReadingStreams.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.from_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.from_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingStreams
+replayed Bridge.ReadingStreams
+
+SHA256 707b7456434e6b3f19b358b273063e53f78a10846886de6a77cbd68280edbd4f Bridge/CuspEnergyStokes.lean
+lean -j1 --setup=CuspEnergyStokes.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyStokes.olean Bridge/CuspEnergyStokes.lean
+Bridge/CuspEnergyStokes.lean:43:45: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AbsoluteHodge.Bridge.Disk.Shore.cutoff_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyStokes
+replayed Bridge.CuspEnergyStokes
+
+SHA256 73bf01d8d03ad6596e87c6a3ac0ca8a708f80e990ffa8d06988dbe65461a879f Bridge/PathSend.lean
+lean -j1 --setup=PathSend.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathSend.olean Bridge/PathSend.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.send_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathSend
+replayed Bridge.PathSend
+
+SHA256 a9e323b73ab3eece869e7fe41b382cc377a2b64b996a7d544ff18fba20e71eb4 Bridge/PathTransport.lean
+lean -j1 --setup=PathTransport.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathTransport.olean Bridge/PathTransport.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.Patch.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.Patch.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathTransport
+replayed Bridge.PathTransport
+
+SHA256 3187d28dfefc474a9416dca03bc3613b98361a8167436e4c566e0743ace51fc1 Bridge/SeedPassLoops.lean
+lean -j1 --setup=SeedPassLoops.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassLoops.olean Bridge/SeedPassLoops.lean
+Bridge/SeedPassLoops.lean:50:13: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Bridge/SeedPassLoops.lean:50:13: warning: Unused tactic linter: `exact .refl _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'AbsoluteHodge.Bridge.Disk.SeedPass.loop_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.SeedPass.shaft' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassLoops
+replayed Bridge.SeedPassLoops
+
+SHA256 2fa7498cddfe82eb8eb6061672a2153363c93d71e5e88db351c980b461058fcb Bridge/SeedPassGuards.lean
+lean -j1 --setup=SeedPassGuards.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassGuards.olean Bridge/SeedPassGuards.lean
+'AbsoluteHodge.Bridge.Disk.SeedPass.guard_slip' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassGuards
+replayed Bridge.SeedPassGuards
+
+SHA256 bf338c1552b5c04f435a3b0d4e224602b9667c1c9fd276ec8411275b633c7857 Bridge/ReadingMeet.lean
+lean -j1 --setup=ReadingMeet.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingMeet.olean Bridge/ReadingMeet.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.tube_columns_along' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.meet_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingMeet
+replayed Bridge.ReadingMeet
+
+SHA256 7eecdce5d4505ea2539ff446b8528517ee9fa1653eda8554c93dcb2e6a299a2b Bridge/SeedPassSpan.lean
+lean -j1 --setup=SeedPassSpan.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassSpan.olean Bridge/SeedPassSpan.lean
+'AbsoluteHodge.Bridge.Disk.SeedPass.orbit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.SeedPass.generates_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassSpan
+replayed Bridge.SeedPassSpan
+
+SHA256 be8503720f68469e4f3580b9f6d81d2dc658850a0525614fd86110a4138c3591 Bridge/CuspEnergyWedge.lean
+lean -j1 --setup=CuspEnergyWedge.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspEnergyWedge.olean Bridge/CuspEnergyWedge.lean
+Bridge/CuspEnergyWedge.lean:16:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.differential_real`:
+  [CManifold Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.differential_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.dominated_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspEnergyWedge
+replayed Bridge.CuspEnergyWedge
+
+SHA256 e5ce13410b796a3cca25aa52a92a03420042620e5ceeb4859777c5876256e9d2 Bridge/PathColumns.lean
+lean -j1 --setup=PathColumns.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathColumns.olean Bridge/PathColumns.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.compare_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.all_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathColumns
+replayed Bridge.PathColumns
+
+SHA256 0e39a0d26660cc2d7d006373c555286849c9df43adc4af062ac587541332e58b Bridge/PathOrigin.lean
+lean -j1 --setup=PathOrigin.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/PathOrigin.olean Bridge/PathOrigin.lean
+Bridge/PathOrigin.lean:24:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.sends_at_zero`:
+  [Fintype I]
+  [Nonempty I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Nonempty I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.sends_everywhere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.PathOrigin
+replayed Bridge.PathOrigin
+
+SHA256 9530288f6549ac04f57c89e37fa5b675a0616376432cd26c5552b0b901f187b8 Bridge/CuspProjectiveWeight.lean
+lean -j1 --setup=CuspProjectiveWeight.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspProjectiveWeight.olean Bridge/CuspProjectiveWeight.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Hyperplane.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspProjectiveWeight
+replayed Bridge.CuspProjectiveWeight
+
+SHA256 802cee8185c606decdf05a60b2def8188f919c2fa41d306b68e2a6fae7658661 Bridge/SeedPassEtale.lean
+lean -j1 --setup=SeedPassEtale.json -M11800 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassEtale.olean Bridge/SeedPassEtale.lean
+'AbsoluteHodge.Bridge.Disk.SeedPass.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.SeedPass.arc_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M11800 -s65536 --run CheckMarked.lean Bridge.SeedPassEtale
+replayed Bridge.SeedPassEtale
+
+SHA256 da5af649362db31dc8b5eecd2ea52fa4f49779fa3a0df8b5321bd4b4e199c0ad Bridge/CuspLogCurvature.lean
+lean -j1 --setup=CuspLogCurvature.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogCurvature.olean Bridge/CuspLogCurvature.lean
+'AbsoluteHodge.Bridge.Disk.Shore.logCurv_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.weil_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogCurvature
+replayed Bridge.CuspLogCurvature
+
+SHA256 2e6a359cd7f4688c986a558fb428342c9817afba0453ddee0d9182e311235aed Bridge/SeedPassSector.lean
+lean -j1 --setup=SeedPassSector.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassSector.olean Bridge/SeedPassSector.lean
+'AbsoluteHodge.Bridge.Disk.SeedPass.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.SeedPass.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassSector
+replayed Bridge.SeedPassSector
+
+SHA256 be426a0646997442f8f1681d4e0df8fb2a41ac35cfb3d5a128358367107eecc5 Bridge/ReadingMetric.lean
+lean -j1 --setup=ReadingMetric.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingMetric.olean Bridge/ReadingMetric.lean
+Bridge/ReadingMetric.lean:29:8: warning: automatically included section variable(s) unused in theorem `_private.Bridge.ReadingMetric.0.AbsoluteHodge.Bridge.Disk.Shore.fixed_trace`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.fixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingMetric
+replayed Bridge.ReadingMetric
+
+SHA256 7b8b0f6809518559d02969205f6d03e8f78e48f2cff7d04672886690db83670b Bridge/CuspLogPole.lean
+lean -j1 --setup=CuspLogPole.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogPole.olean Bridge/CuspLogPole.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogPole
+replayed Bridge.CuspLogPole
+
+SHA256 37f6e959b65dcc6e342a18dd02b1a42527552ee8582b318c53d4c27bfe325d8f Bridge/LefProbe.lean
+lean -j1 --setup=LefProbe.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/LefProbe.olean Bridge/LefProbe.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.lef_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Walk.time_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.LefProbe
+replayed Bridge.LefProbe
+
+SHA256 ea4a1b65d5d00870439220c84e412355c4a3b98ee29a0f609156e99cf1422a7f Bridge/CuspProjectiveCurvature.lean
+lean -j1 --setup=CuspProjectiveCurvature.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspProjectiveCurvature.olean Bridge/CuspProjectiveCurvature.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Hyperplane.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Hyperplane.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspProjectiveCurvature
+replayed Bridge.CuspProjectiveCurvature
+
+SHA256 6a4aade6b0a7d7262daacbecf9ade035a862294f33d70d4504b896a0a1428e33 Bridge/SeedPassReach.lean
+lean -j1 --setup=SeedPassReach.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassReach.olean Bridge/SeedPassReach.lean
+'AbsoluteHodge.Bridge.Disk.SeedPass.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.SeedPass.tuning' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassReach
+replayed Bridge.SeedPassReach
+
+SHA256 f057c0cb4608e4a465a376fb4ce4ec5cc508d66ac19165445d51f6831549b550 Bridge/SeedPassCore.lean
+lean -j1 --setup=SeedPassCore.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassCore.olean Bridge/SeedPassCore.lean
+'AbsoluteHodge.Bridge.Disk.SeedPass.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassCore
+replayed Bridge.SeedPassCore
+
+SHA256 bfb8f7d13468e516dc90b7bf06b7d6994c6b214cc1324133b68b885e7582b374 Bridge/SeedPassRows.lean
+lean -j1 --setup=SeedPassRows.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedPassRows.olean Bridge/SeedPassRows.lean
+'AbsoluteHodge.Bridge.RankTest.baseRow.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.RankTest.absolute_of_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedPassRows
+replayed Bridge.SeedPassRows
+
+SHA256 859e685ce0d8fed146d0dbeef47b593fab30526d25dabf2bba8ab4c5f7efd702 Bridge/LefAlong.lean
+lean -j1 --setup=LefAlong.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/LefAlong.olean Bridge/LefAlong.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.fixedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.along_lef' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.LefAlong
+replayed Bridge.LefAlong
+
+SHA256 c5a83fa3bfebf7c7d6e5105628fbefaf8fed5fd591b9da3f9e58e24d7a538bfc Bridge/LefMatrix.lean
+lean -j1 --setup=LefMatrix.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/LefMatrix.olean Bridge/LefMatrix.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.same_lef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.lef_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.LefMatrix
+replayed Bridge.LefMatrix
+
+SHA256 8513fc978d8200e7bb2fef8ae22ac95d56f2dd5a23dd4301f1ef38226cbffa01 Bridge/LefEmbedding.lean
+lean -j1 --setup=LefEmbedding.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/LefEmbedding.olean Bridge/LefEmbedding.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.fixedEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.LefEmbedding
+replayed Bridge.LefEmbedding
+
+SHA256 3593223010d10b4f97ab79dd7870366da93f55b50d40ebad173d00b87e3b5c4e Bridge/CuspLogRamp.lean
+lean -j1 --setup=CuspLogRamp.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogRamp.olean Bridge/CuspLogRamp.lean
+'AbsoluteHodge.Bridge.Disk.Shore.slow_ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogRamp
+replayed Bridge.CuspLogRamp
+
+SHA256 f1b554099829efdce7750237ee61df11aa242e9dc5b8071ca6374e164713e27a Bridge/CuspLogProfile.lean
+lean -j1 --setup=CuspLogProfile.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogProfile.olean Bridge/CuspLogProfile.lean
+'AbsoluteHodge.Bridge.Disk.Shore.profile_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogProfile
+replayed Bridge.CuspLogProfile
+
+SHA256 578f23c349bc665837270372986af53454d3baa44e7349d5fd4acf0717747df5 Bridge/SeedCompactLine.lean
+lean -j1 --setup=SeedCompactLine.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedCompactLine.olean Bridge/SeedCompactLine.lean
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.projective_ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedCompactLine
+replayed Bridge.SeedCompactLine
+
+SHA256 6e746498484cb439604051777b3eb3b41971256dfa65b8086ade062dbf37208d Bridge/SeedCompactRow.lean
+lean -j1 --setup=SeedCompactRow.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedCompactRow.olean Bridge/SeedCompactRow.lean
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedCompactRow
+replayed Bridge.SeedCompactRow
+
+SHA256 42017bfc4fd608633b4fde6a0dd56d767df219d0aa4d2e0951e3411fbb6c92e6 Bridge/ReadingWeil.lean
+lean -j1 --setup=ReadingWeil.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingWeil.olean Bridge/ReadingWeil.lean
+'AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.on_harm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingWeil
+replayed Bridge.ReadingWeil
+
+SHA256 1544ebd90c647c10f1a98160df2ea7b0a103d230a08efacd0d97ab80e8ae13b7 Bridge/CuspLogChain.lean
+lean -j1 --setup=CuspLogChain.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogChain.olean Bridge/CuspLogChain.lean
+'AbsoluteHodge.Bridge.Disk.Shore.log_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogChain
+replayed Bridge.CuspLogChain
+
+SHA256 82d1bed3a935a14a5b599b7072ead6fb0ba532c114d926776207ba45fb503ac7 Bridge/SeedCompactBase.lean
+lean -j1 --setup=SeedCompactBase.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedCompactBase.olean Bridge/SeedCompactBase.lean
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedCompactBase
+replayed Bridge.SeedCompactBase
+
+SHA256 7868bf8bcf139528ce57ddb516c7a00512daee80de70eb4be424f0206241916e Bridge/SeedCompactTarget.lean
+lean -j1 --setup=SeedCompactTarget.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedCompactTarget.olean Bridge/SeedCompactTarget.lean
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.absolute_of_projective_twists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedCompactTarget
+replayed Bridge.SeedCompactTarget
+
+SHA256 120e1a3623a210e8edf557b44cc535fedf6e837ce7b4311e3a07644578a9610a Bridge/SeedCylinders.lean
+lean -j1 --setup=SeedCylinders.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedCylinders.olean Bridge/SeedCylinders.lean
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.torus_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedCylinders
+replayed Bridge.SeedCylinders
+
+SHA256 c989508c17e99fde8908b465bcd11fb8083016c448ecd4b4c29e612f4ebb03f2 Bridge/CuspFiberPole.lean
+lean -j1 --setup=CuspFiberPole.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspFiberPole.olean Bridge/CuspFiberPole.lean
+Bridge/CuspFiberPole.lean:18:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Bridge/CuspFiberPole.lean:26:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.down_hol`:
+  [CManifold (F.X.pt F.s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold (F.X.pt F.s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspFiberPole.lean:34:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.spread_wedge`:
+  [CManifold (F.X.pt F.s)]
+  [CManifold (SFT.pt F.total F.s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold (F.X.pt F.s)] [CManifold (SFT.pt F.total F.s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.pole_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.spread_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspFiberPole
+replayed Bridge.CuspFiberPole
+
+SHA256 6ccfe426b0522e782e52a9384bd4c120b4fe17ef315ff363c8e27bf9ca19dd1a Bridge/SeedCylinderTarget.lean
+lean -j1 --setup=SeedCylinderTarget.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedCylinderTarget.olean Bridge/SeedCylinderTarget.lean
+'AbsoluteHodge.Bridge.RankTest.Tate.CompactRow.absolute_of_cylinders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedCylinderTarget
+replayed Bridge.SeedCylinderTarget
+
+SHA256 c439a4d0437681a48e7401adcb8cdec4b8c229cd8f7e13749f93ba84eadcb50a Bridge/ReadingPositive.lean
+lean -j1 --setup=ReadingPositive.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingPositive.olean Bridge/ReadingPositive.lean
+Bridge/ReadingPositive.lean:20:8: warning: automatically included section variable(s) unused in theorem `_private.Bridge.ReadingPositive.0.AbsoluteHodge.Bridge.Disk.Shore.posDef_dot`:
+  [DrCmp]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DrCmp] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReadingPositive.lean:43:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.matrix_val`:
+  [Plots X]
+  [CManifold X]
+  [CompactSpace X]
+  [MetrizableSpace X]
+  [DrCmp]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Plots X] [CManifold X] [CompactSpace X] [MetrizableSpace X] [DrCmp] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.matrix_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingPositive
+replayed Bridge.ReadingPositive
+
+SHA256 d8ad5e400cadccfbfe3c83de9435e5447db00a3d1102c4fe869ae5fc0380b359 Bridge/ReadingLength.lean
+lean -j1 --setup=ReadingLength.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingLength.olean Bridge/ReadingLength.lean
+Bridge/ReadingLength.lean:24:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.length_control`:
+  [DrCmp]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DrCmp] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.FiberMetric.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingLength
+replayed Bridge.ReadingLength
+
+SHA256 8ef7942973b9a9b7f5d975104ab447cd58e0c3c6b10432d662c9045a7d4c18dc Bridge/SeedSingleFrame.lean
+lean -j1 --setup=SeedSingleFrame.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleFrame.olean Bridge/SeedSingleFrame.lean
+'AbsoluteHodge.Bridge.Affine.Single.Framed.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.Framed.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleFrame
+replayed Bridge.SeedSingleFrame
+
+SHA256 749ea95ac419204f4c10b51f4d4c76619b2d2def1b9713c8ab750565b20ce705 Bridge/SeedSingleFixed.lean
+lean -j1 --setup=SeedSingleFixed.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleFixed.olean Bridge/SeedSingleFixed.lean
+'AbsoluteHodge.Bridge.Affine.Single.fixed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleFixed
+replayed Bridge.SeedSingleFixed
+
+SHA256 7ad6e069fc3461eaa7feef19710476956dedb03a645ce2ea0bbb44da96968036 Bridge/OpenMatch.lean
+lean -j1 --setup=OpenMatch.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenMatch.olean Bridge/OpenMatch.lean
+Bridge/OpenMatch.lean:20:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.sidePull_trans`:
+  [Plots X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Plots X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.OpenMatch.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenMatch
+replayed Bridge.OpenMatch
+
+SHA256 1e3b6f55c57bb5ef07e9b280df14073039f38eee8b1d954659d99bc202d12275 Bridge/OpenLocal.lean
+lean -j1 --setup=OpenLocal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenLocal.olean Bridge/OpenLocal.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.near_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.global_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenLocal
+replayed Bridge.OpenLocal
+
+SHA256 eacb2a01fdb4eded9431db97fe21e2e8bffa5025661361d490b7b2c9861356a9 Bridge/SeedSingleSpread.lean
+lean -j1 --setup=SeedSingleSpread.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleSpread.olean Bridge/SeedSingleSpread.lean
+'AbsoluteHodge.Bridge.Affine.Single.single_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleSpread
+replayed Bridge.SeedSingleSpread
+
+SHA256 39921bd2955d5ab01933a345d6e91d4567d17afb517ee8d3654c0c5bf22867c0 Bridge/CuspLogCut.lean
+lean -j1 --setup=CuspLogCut.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogCut.olean Bridge/CuspLogCut.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.curvature_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogCut
+replayed Bridge.CuspLogCut
+
+SHA256 35cc7bbe9f5e39ee4a0ee6cc04b967153a5a677ff380cd17aaefb4c398c69c13 Bridge/CuspLogSupport.lean
+lean -j1 --setup=CuspLogSupport.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogSupport.olean Bridge/CuspLogSupport.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.outer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.LogPole.one_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogSupport
+replayed Bridge.CuspLogSupport
+
+SHA256 c94b0729b53c3216e5ea0590c3d2a108165fd8f7f1730bc2872e004708a6d197 Bridge/OpenWeight.lean
+lean -j1 --setup=OpenWeight.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenWeight.olean Bridge/OpenWeight.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.weight_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenWeight
+replayed Bridge.OpenWeight
+
+SHA256 84cbafec171f94a7f8b841ad64337d267060ed1d9f3e0537f617b1d49a71ff89 Bridge/OpenTube.lean
+lean -j1 --setup=OpenTube.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenTube.olean Bridge/OpenTube.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.OpenMatch.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenTube
+replayed Bridge.OpenTube
+
+SHA256 b3f3876229a17bb7eaa0609e5b66af92cc8d70edfda7f0dc219a6ca320dac054 Bridge/OpenRealize.lean
+lean -j1 --setup=OpenRealize.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenRealize.olean Bridge/OpenRealize.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.realizeOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenRealize
+replayed Bridge.OpenRealize
+
+SHA256 1d79cfcff51e321bee1d6661fdee55892c0f0feddaeeb24b3f9f4b310c71bfc2 Bridge/CuspLogEstimate.lean
+lean -j1 --setup=CuspLogEstimate.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLogEstimate.olean Bridge/CuspLogEstimate.lean
+Bridge/CuspLogEstimate.lean:23:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.cutoff_pull`:
+  [CompactSpace X]
+  [CompactSpace Y]
+  [MetrizableSpace Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] [CompactSpace Y] [MetrizableSpace Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.log_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.uniform_log_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLogEstimate
+replayed Bridge.CuspLogEstimate
+
+SHA256 cf83ab6dba24a54da4c767a29a43e039b9f022b5444f8bd1d48c3295747d9755 Bridge/CuspFiberEnergy.lean
+lean -j1 --setup=CuspFiberEnergy.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspFiberEnergy.olean Bridge/CuspFiberEnergy.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.fiber_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspFiberEnergy
+replayed Bridge.CuspFiberEnergy
+
+SHA256 3f5fbedf928a80ff3163b58d8702930a30986a78482983b2b9e94e1a0526a0f3 Bridge/CuspDiskPower.lean
+lean -j1 --setup=CuspDiskPower.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspDiskPower.olean Bridge/CuspDiskPower.lean
+'AbsoluteHodge.Bridge.Disk.Shore.annulus_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.disk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspDiskPower
+replayed Bridge.CuspDiskPower
+
+SHA256 e3c4bc357325e48c2df4939c83861db5b36b965045a4b2144e390149b9cd092f Bridge/OpenMarked.lean
+lean -j1 --setup=OpenMarked.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenMarked.olean Bridge/OpenMarked.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.marked_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.marked_weight_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenMarked
+replayed Bridge.OpenMarked
+
+SHA256 28ea4f3af2870d6fc6bdf03167079291b513cca638e2d44ef96ec34c4ae461a8 Bridge/SeedSingleMinor.lean
+lean -j1 --setup=SeedSingleMinor.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleMinor.olean Bridge/SeedSingleMinor.lean
+'AbsoluteHodge.Bridge.Affine.Single.general_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleMinor
+replayed Bridge.SeedSingleMinor
+
+SHA256 c1ce840fdab161a077030fa5dc1d441f8051bfcce271e6bf6e36926766335ed2 Bridge/CuspLocalPower.lean
+lean -j1 --setup=CuspLocalPower.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspLocalPower.olean Bridge/CuspLocalPower.lean
+'AbsoluteHodge.Bridge.Disk.Shore.local_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspLocalPower
+replayed Bridge.CuspLocalPower
+
+SHA256 53b8f9d03701525cde60e52c4355bd2135a746118f99685f355575ff4f4fcd24 Bridge/CuspPowerDetector.lean
+lean -j1 --setup=CuspPowerDetector.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPowerDetector.olean Bridge/CuspPowerDetector.lean
+Bridge/CuspPowerDetector.lean:19:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.HasEquation.comp`:
+  [CManifold X]
+  [CManifold Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold X] [CManifold Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspPowerDetector.lean:56:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.pole_equation_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPowerDetector
+replayed Bridge.CuspPowerDetector
+
+SHA256 2b59812dcc82704f5e83526492074d3f3c27b8f09e97a4793c52339755646d6c Bridge/OpenCube.lean
+lean -j1 --setup=OpenCube.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenCube.olean Bridge/OpenCube.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.closed_pair_filtered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenCube
+replayed Bridge.OpenCube
+
+SHA256 76a2aea2e15b755f524ac2be792f60fefd2112d327db8ec8efb8d16013e6a16f Bridge/CuspPowerLipschitz.lean
+lean -j1 --setup=CuspPowerLipschitz.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPowerLipschitz.olean Bridge/CuspPowerLipschitz.lean
+'AbsoluteHodge.Bridge.Disk.Shore.power_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPowerLipschitz
+replayed Bridge.CuspPowerLipschitz
+
+SHA256 9335cceab52af6b2fe1a79262ed30cc33eedae22a812a8251bbd10b0ebc90376 Bridge/CuspPowerDensity.lean
+lean -j1 --setup=CuspPowerDensity.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPowerDensity.olean Bridge/CuspPowerDensity.lean
+'AbsoluteHodge.Bridge.Disk.Shore.density_power_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPowerDensity
+replayed Bridge.CuspPowerDensity
+
+SHA256 8708ef052dd4ed54cbaed979bb06bdd144a48350d0b8fcbb4714300dc5eecb3b Bridge/SeedSingleAugment.lean
+lean -j1 --setup=SeedSingleAugment.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleAugment.olean Bridge/SeedSingleAugment.lean
+Bridge/SeedSingleAugment.lean:14:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Single.augment_mono`:
+  [Finite ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Single.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleAugment
+replayed Bridge.SeedSingleAugment
+
+SHA256 c3acb821d4ad892ab50912e599e2aa7d74b2a2ae9ec116f0a828e09c5c955693 Bridge/SeedSingleSegre.lean
+lean -j1 --setup=SeedSingleSegre.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleSegre.olean Bridge/SeedSingleSegre.lean
+'AbsoluteHodge.Bridge.Affine.Single.segre_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.right_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.pairing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleSegre
+replayed Bridge.SeedSingleSegre
+
+SHA256 d2a0c851f47e25ea390e1429b5c20794d6a966da39ab23f9c8c05a818b44a383 Bridge/SeedSingleBertini.lean
+lean -j1 --setup=SeedSingleBertini.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleBertini.olean Bridge/SeedSingleBertini.lean
+Bridge/SeedSingleBertini.lean:20:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Single.bertini_section`:
+  [Infinite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Infinite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Single.bertini_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleBertini
+replayed Bridge.SeedSingleBertini
+
+SHA256 2c1833101b846bf579147ac196268f8870190d0714693c877eaef5100039dc58 Bridge/CuspPowerUniform.lean
+lean -j1 --setup=CuspPowerUniform.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPowerUniform.olean Bridge/CuspPowerUniform.lean
+'AbsoluteHodge.Bridge.Disk.Shore.density_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPowerUniform
+replayed Bridge.CuspPowerUniform
+
+SHA256 5432d228e81089f1e688285ce3466139dab00c6252dd1d8c47095ba841628a10 Bridge/CuspPowerEnergy.lean
+lean -j1 --setup=CuspPowerEnergy.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspPowerEnergy.olean Bridge/CuspPowerEnergy.lean
+Bridge/CuspPowerEnergy.lean:22:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.LogPole.d_outer`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.power_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspPowerEnergy
+replayed Bridge.CuspPowerEnergy
+
+SHA256 7f1696fce62b5984f7b1f5054ab9fc44693ca927a59832f08a7a6b52d0d182bf Bridge/CuspProfileScale.lean
+lean -j1 --setup=CuspProfileScale.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspProfileScale.olean Bridge/CuspProfileScale.lean
+'AbsoluteHodge.Bridge.Disk.Shore.LogProfile.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspProfileScale
+replayed Bridge.CuspProfileScale
+
+SHA256 fc6d2b9de3b51a85d2249cbad488858a1d7dd67c2ebfdc0b552f477efec39e8c Bridge/CuspVariableCut.lean
+lean -j1 --setup=CuspVariableCut.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspVariableCut.olean Bridge/CuspVariableCut.lean
+Bridge/CuspVariableCut.lean:28:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.exact_correction`:
+  [CManifold (AlgebraicGeometry.SFT.pt F.total F.s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold (AlgebraicGeometry.SFT.pt F.total F.s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspVariableCut.lean:61:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.pole_defect`:
+  [CManifold (AlgebraicGeometry.SFT.pt F.total F.s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CManifold (AlgebraicGeometry.SFT.pt F.total F.s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.corrected_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.pole_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspVariableCut
+replayed Bridge.CuspVariableCut
+
+SHA256 9eb3ad698bb11c25b0e66ae9ffff48319c85cb5e4d8bbcb925cd802868bfc7f6 Bridge/SeedSingleBundle.lean
+lean -j1 --setup=SeedSingleBundle.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleBundle.olean Bridge/SeedSingleBundle.lean
+'AbsoluteHodge.Bridge.Affine.Single.chart_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleBundle
+replayed Bridge.SeedSingleBundle
+
+SHA256 cf457417df0e6f79ebb33424d647eedec33f0c7bbf49670db857442395bda807 Bridge/SeedSingleChart.lean
+lean -j1 --setup=SeedSingleChart.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleChart.olean Bridge/SeedSingleChart.lean
+Bridge/SeedSingleChart.lean:16:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Single.chart_affine`:
+  [Finite ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Single.chart_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.chart_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleChart
+replayed Bridge.SeedSingleChart
+
+SHA256 429725b9bc880d3bd2ba424a5a74cede8bc8995083d9113d8eb6060e1173a39e Bridge/SeedSingleDevice.lean
+lean -j1 --setup=SeedSingleDevice.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleDevice.olean Bridge/SeedSingleDevice.lean
+'AbsoluteHodge.Bridge.Affine.Single.device' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleDevice
+replayed Bridge.SeedSingleDevice
+
+SHA256 3c5feae0569b185378162c7d4d7b092cf54192c9c0beb0a19cc7e7d72ff5d2d9 Bridge/CuspVariableEnergy.lean
+lean -j1 --setup=CuspVariableEnergy.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspVariableEnergy.olean Bridge/CuspVariableEnergy.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspVariableEnergy
+replayed Bridge.CuspVariableEnergy
+
+SHA256 90840d52ea0b362e8af2fc39f7447a0b1c1d0a8632644877fcbf810e8fdcb3a0 Bridge/CuspVariableFlag.lean
+lean -j1 --setup=CuspVariableFlag.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspVariableFlag.olean Bridge/CuspVariableFlag.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.variable_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspVariableFlag
+replayed Bridge.CuspVariableFlag
+
+SHA256 7b32560a62ed30dea008faac888319accaf717478495d1fb7614a5c97ca3eeef Bridge/OpenAxis.lean
+lean -j1 --setup=OpenAxis.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenAxis.olean Bridge/OpenAxis.lean
+Bridge/OpenAxis.lean:32:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.sign_more`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/OpenAxis.lean:39:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.other`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenAxis
+replayed Bridge.OpenAxis
+
+SHA256 c61f1ed58a80c1ab6b52b3551a5a00fad2449548cb70d8aa9b47a7dc29b34eb3 Bridge/OpenEliminate.lean
+lean -j1 --setup=OpenEliminate.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenEliminate.olean Bridge/OpenEliminate.lean
+Bridge/OpenEliminate.lean:17:20: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Bridge/OpenEliminate.lean:17:38: warning: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenEliminate
+replayed Bridge.OpenEliminate
+
+SHA256 c310233b94d27bfb713c6bae92bb7cbcb5de71be48220b020aa82c5a5c9a3aba Bridge/OpenCoord.lean
+lean -j1 --setup=OpenCoord.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenCoord.olean Bridge/OpenCoord.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.local_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenCoord
+replayed Bridge.OpenCoord
+
+SHA256 d855b74c5b27c4c39385355e7ce2b5c5fefd700226dd40852dec1f2dead763c2 Bridge/OffProper.lean
+lean -j1 --setup=OffProper.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffProper.olean Bridge/OffProper.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.eventually_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffProper
+replayed Bridge.OffProper
+
+SHA256 26fa818d46b2592464fb36b607935096333a1bbca995129e77824e36113408bc Bridge/OffPower.lean
+lean -j1 --setup=OffPower.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffPower.olean Bridge/OffPower.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.power_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffPower
+replayed Bridge.OffPower
+
+SHA256 ae5294322db5b12328052191c2adf0370acbeab8049e17cbc1f638f24f070324 Bridge/CuspSNCBlock.lean
+lean -j1 --setup=CuspSNCBlock.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCBlock.olean Bridge/CuspSNCBlock.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.blockMotion_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCBlock
+replayed Bridge.CuspSNCBlock
+
+SHA256 8d015b3ebe164ed0a947b5e48254f5e5087105e1b54606ffec70663ffd188264 Bridge/SeedSingleRestrict.lean
+lean -j1 --setup=SeedSingleRestrict.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleRestrict.olean Bridge/SeedSingleRestrict.lean
+'AbsoluteHodge.Bridge.Affine.Single.slice_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.slice_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleRestrict
+replayed Bridge.SeedSingleRestrict
+
+SHA256 c140a60147485026cb1790984cb7faffe282174aa80460ae4dfd1f2e3192e987 Bridge/SeedSingleSlice.lean
+lean -j1 --setup=SeedSingleSlice.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleSlice.olean Bridge/SeedSingleSlice.lean
+'AbsoluteHodge.Bridge.Affine.Single.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleSlice
+replayed Bridge.SeedSingleSlice
+
+SHA256 69b518f3a79f16b0f310092264de2de9c8ae9173847bf9ac748d34f742f8f742 Bridge/SeedSingleCut.lean
+lean -j1 --setup=SeedSingleCut.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/SeedSingleCut.olean Bridge/SeedSingleCut.lean
+'AbsoluteHodge.Bridge.Affine.Single.field_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.single_cut_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Single.absolute_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.SeedSingleCut
+replayed Bridge.SeedSingleCut
+
+SHA256 5615b53cd35ac6cf7a986665e52135fc26c62da9203ac07a53e2a3e3ebc309e3 Bridge/OpenArbitrary.lean
+lean -j1 --setup=OpenArbitrary.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenArbitrary.olean Bridge/OpenArbitrary.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.arbitrary_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenArbitrary
+replayed Bridge.OpenArbitrary
+
+SHA256 2c82ab3c37890d6d92626955da8eee37f02cb93e813f279414ec2d5c566d0d4d Bridge/CuspSNCMotion.lean
+lean -j1 --setup=CuspSNCMotion.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCMotion.olean Bridge/CuspSNCMotion.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Motion.move_deriv_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Motion.move_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.block_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCMotion
+replayed Bridge.CuspSNCMotion
+
+SHA256 4a3c17d13a1d8c01a7d4e5cf8c08fe5c6ee3b6ce338def71f8bd9a12a175742c Bridge/OffDecay.lean
+lean -j1 --setup=OffDecay.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffDecay.olean Bridge/OffDecay.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.clock_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.clock_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.zzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffDecay
+replayed Bridge.OffDecay
+
+SHA256 2e5328f6e6036833f5c69ff606a283eb54421b69123fd816426b50cd1dbbcfb6 Bridge/OpenFace.lean
+lean -j1 --setup=OpenFace.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenFace.olean Bridge/OpenFace.lean
+Bridge/OpenFace.lean:32:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.in_leg`:
+  [LinearOrder ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.retract_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenFace
+replayed Bridge.OpenFace
+
+SHA256 63f39e2a6f70c8ab1fc0eebc96cb767b956668009acf3e4651b957e62be93f42 Bridge/OpenFactors.lean
+lean -j1 --setup=OpenFactors.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenFactors.olean Bridge/OpenFactors.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.boundBC_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenFactors
+replayed Bridge.OpenFactors
+
+SHA256 001d0ecdf4d049b06d2b4d8f781f690b943a8282a50c06a11ad339caec87c5ff Bridge/CuspSNCNorm.lean
+lean -j1 --setup=CuspSNCNorm.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCNorm.olean Bridge/CuspSNCNorm.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCNorm
+replayed Bridge.CuspSNCNorm
+
+SHA256 b4ab2fe3ce57508cd275fb8f7c7f7a10aefb2754aa6b6f310ab751e361904bff Bridge/OffRate.lean
+lean -j1 --setup=OffRate.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffRate.olean Bridge/OffRate.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffRate
+replayed Bridge.OffRate
+
+SHA256 1c8e622c0b0ef60d3d84daa3a5c11fec7791fdf8bce4d10a691259c44b6e92b2 Bridge/CuspSNCWindow.lean
+lean -j1 --setup=CuspSNCWindow.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCWindow.olean Bridge/CuspSNCWindow.lean
+Bridge/CuspSNCWindow.lean:30:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.SNC.exists_window`:
+  [IsSmoothModel E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsSmoothModel E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspSNCWindow.lean:51:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.SNC.Window.hom`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/CuspSNCWindow.lean:61:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.SNC.Window.start`:
+  [FiniteDimensional ℝ E]
+  [IsSmoothModel E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsSmoothModel E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.exists_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Window.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCWindow
+replayed Bridge.CuspSNCWindow
+
+SHA256 f78d5191d0806ba8867d6b3ce343f9e21b057a9eef88c545605f06ebe1cafa07 Bridge/CuspSNCJacobian.lean
+lean -j1 --setup=CuspSNCJacobian.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCJacobian.olean Bridge/CuspSNCJacobian.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Motion.space_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Motion.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCJacobian
+replayed Bridge.CuspSNCJacobian
+
+SHA256 97420aaff7512e194c2786929911e626399ae91aa29677b8183e6fe6bd11064d Bridge/OpenGlue.lean
+lean -j1 --setup=OpenGlue.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenGlue.olean Bridge/OpenGlue.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.Patch.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenGlue
+replayed Bridge.OpenGlue
+
+SHA256 fef5481fab4a9a2fb0a5effd329c2619f833e69c1984c09880661aeb1c2c1e14 Bridge/OffCorner.lean
+lean -j1 --setup=OffCorner.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffCorner.olean Bridge/OffCorner.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffCorner
+replayed Bridge.OffCorner
+
+SHA256 ab2d094b1bf932e4a74edbd0e25160484ee9f921b70f00ce3fafa970fc56453d Bridge/OpenNormalize.lean
+lean -j1 --setup=OpenNormalize.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenNormalize.olean Bridge/OpenNormalize.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.normalize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.restrict_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenNormalize
+replayed Bridge.OpenNormalize
+
+SHA256 ae0ee584335b8dbd9f75946ac74a5e9cefe3aa1839ce90953ac71915370a94ae Bridge/OffLinear.lean
+lean -j1 --setup=OffLinear.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffLinear.olean Bridge/OffLinear.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.split_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.frame_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffLinear
+replayed Bridge.OffLinear
+
+SHA256 0e3e1d2b64c63419dcca6b5fe0362151693dceb99f8fb79b93e51fe463bb045d Bridge/CuspSNCAxis.lean
+lean -j1 --setup=CuspSNCAxis.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCAxis.olean Bridge/CuspSNCAxis.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.small_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCAxis
+replayed Bridge.CuspSNCAxis
+
+SHA256 2ab7daca057c005f6402765ab80db6061faf41995c2c3c1fce9f70b049a994d6 Bridge/OffTransfer.lean
+lean -j1 --setup=OffTransfer.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffTransfer.olean Bridge/OffTransfer.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.frame_function' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffTransfer
+replayed Bridge.OffTransfer
+
+SHA256 e952ed19a9110766f6dfb88d65560d0a1159f2b7560e68de808b5a4b8223dffb Bridge/OpenPull.lean
+lean -j1 --setup=OpenPull.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenPull.olean Bridge/OpenPull.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.Local.on_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenPull
+replayed Bridge.OpenPull
+
+SHA256 ef7c7da02a7f1a99ec0fd89bc0e048bc8f43c69bb708a5725659dd3fd68f5cb9 Bridge/OffMoving.lean
+lean -j1 --setup=OffMoving.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffMoving.olean Bridge/OffMoving.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.liftMoving_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.liftMoving_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.liftMoving_back' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.continuous_curvePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffMoving
+replayed Bridge.OffMoving
+
+SHA256 477e24e36f102cb8e08cebf7e11ffd7840c8f5527a88930f7f9caaec0d22605c Bridge/OpenLift.lean
+lean -j1 --setup=OpenLift.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenLift.olean Bridge/OpenLift.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.lift_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenLift
+replayed Bridge.OpenLift
+
+SHA256 de9f9497c2d9dec32ba7a96026c30f65be663811e18bfc8509e602477fe7d96c Bridge/OffSeat.lean
+lean -j1 --setup=OffSeat.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffSeat.olean Bridge/OffSeat.lean
+Bridge/OffSeat.lean:31:23: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.seat_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.ray_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.ray_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffSeat
+replayed Bridge.OffSeat
+
+SHA256 66cccd875a89df36dc6559223080ac3f70838d6f17cf59622429df09ecf16c75 Bridge/CuspSNCKBound.lean
+lean -j1 --setup=CuspSNCKBound.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCKBound.olean Bridge/CuspSNCKBound.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Window.K_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCKBound
+replayed Bridge.CuspSNCKBound
+
+SHA256 bd10d28f91e54e013fad7cbe684c6da8fde6ee02c728aa0f05f62702d5b3c95f Bridge/CuspSNCDisappear.lean
+lean -j1 --setup=CuspSNCDisappear.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCDisappear.olean Bridge/CuspSNCDisappear.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.finish_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.tangent_of_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCDisappear
+replayed Bridge.CuspSNCDisappear
+
+SHA256 c8df9f4bd5e87915ac7fa4909fd6a8211c88d86761d2db662cd9290f5d198952 Bridge/OffNet.lean
+lean -j1 --setup=OffNet.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffNet.olean Bridge/OffNet.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.ray_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffNet
+replayed Bridge.OffNet
+
+SHA256 e706e4c1a4d4a3f49b041dcd8d9fc1ac91a7847ad81bb82cacc55129bff4d826 Bridge/OpenCone.lean
+lean -j1 --setup=OpenCone.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenCone.olean Bridge/OpenCone.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.pull_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.pull_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenCone
+replayed Bridge.OpenCone
+
+SHA256 9b132ab02320cd9666fbeba12395f7892c12eb45a296e322d5c387ec514bea54 Bridge/OpenComplex.lean
+lean -j1 --setup=OpenComplex.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenComplex.olean Bridge/OpenComplex.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.lift_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.lift_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenComplex
+replayed Bridge.OpenComplex
+
+SHA256 c47d356bd940c4f57484741279dc8e06695a4f8a196e7bd4cffcd94f48e346b6 Bridge/CuspSNCSmall.lean
+lean -j1 --setup=CuspSNCSmall.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCSmall.olean Bridge/CuspSNCSmall.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Small.mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCSmall
+replayed Bridge.CuspSNCSmall
+
+SHA256 82c2d92a4f60b1751b7a9fc5f23bc68dc08ed1b17682a6eba16e1b0c6830df56 Bridge/OpenBase.lean
+lean -j1 --setup=OpenBase.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenBase.olean Bridge/OpenBase.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.OpenMatch.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.from_read_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.descend_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.read_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenBase
+replayed Bridge.OpenBase
+
+SHA256 615d2b23dbf4acdbe18f9cbb796af7b483ee41f5aab473dd1ddd6fbc90ab06ea Bridge/OffAdapted.lean
+lean -j1 --setup=OffAdapted.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffAdapted.olean Bridge/OffAdapted.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.adapted_of_snc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.tangent_of_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.adapted_of_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffAdapted
+replayed Bridge.OffAdapted
+
+SHA256 3ad24662a08012b73bfffa90a0da350c0bcc0225039719a1301205c1a9ef8c7c Bridge/CuspSNCDensity.lean
+lean -j1 --setup=CuspSNCDensity.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCDensity.olean Bridge/CuspSNCDensity.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.density_near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCDensity
+replayed Bridge.CuspSNCDensity
+
+SHA256 5f6cefc82e17eca644d3323e1ce29a9023172ae3b0a76396b0a12b2ba4494b83 Bridge/CuspSNCPartition.lean
+lean -j1 --setup=CuspSNCPartition.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCPartition.olean Bridge/CuspSNCPartition.lean
+Bridge/CuspSNCPartition.lean:40:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.SNC.finite_windows`:
+  [Plots X]
+  [T2Space X]
+  [HasBump X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Plots X] [T2Space X] [HasBump X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.subordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.finite_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCPartition
+replayed Bridge.CuspSNCPartition
+
+SHA256 7cabf75e57785a51f5ce91c17d3c0c9b26053b34590239293b3b7c06e26ac0db Bridge/CuspSNCUniform.lean
+lean -j1 --setup=CuspSNCUniform.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCUniform.olean Bridge/CuspSNCUniform.lean
+Bridge/CuspSNCUniform.lean:14:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Disk.Shore.SNC.Small.density_at`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.Small.density_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCUniform
+replayed Bridge.CuspSNCUniform
+
+SHA256 f230525fc9c75c99997b3d0936d3777dcad2efd8872fe32ee1bedafc9290fb88 Bridge/OpenNat.lean
+lean -j1 --setup=OpenNat.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenNat.olean Bridge/OpenNat.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.compare_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenNat
+replayed Bridge.OpenNat
+
+SHA256 9e3312e4a5e6a9b583a0b756aa341db699cb56f0e51f47ee17134bb8763387cd Bridge/OpenGamma.lean
+lean -j1 --setup=OpenGamma.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenGamma.olean Bridge/OpenGamma.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenGamma
+replayed Bridge.OpenGamma
+
+SHA256 303a912cc670cbb443a62c53ee837919388b2f2b11c439ebaccefdbf64720c24 Bridge/CuspSNCLocalDerivative.lean
+lean -j1 --setup=CuspSNCLocalDerivative.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCLocalDerivative.olean Bridge/CuspSNCLocalDerivative.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.local_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCLocalDerivative
+replayed Bridge.CuspSNCLocalDerivative
+
+SHA256 651677e1576e8085ae01db479462d592a7508f14d28d22b9add9b133d0fe4fc4 Bridge/CuspSNCPiece.lean
+lean -j1 --setup=CuspSNCPiece.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCPiece.olean Bridge/CuspSNCPiece.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCPiece
+replayed Bridge.CuspSNCPiece
+
+SHA256 4dcd3176096b5e3987fd6d8724060260598bba7d6648e5b8d0d4a08f3565dba2 Bridge/OffFiber.lean
+lean -j1 --setup=OffFiber.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffFiber.olean Bridge/OffFiber.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffFiber
+replayed Bridge.OffFiber
+
+SHA256 9e1a0fc4fb4656b9dbc7ed5ef618fa85ce6dc0c28763e771bf78f95d467245c5 Bridge/OffDescend.lean
+lean -j1 --setup=OffDescend.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffDescend.olean Bridge/OffDescend.lean
+'AbsoluteHodge.Bridge.Affine.Reading.return_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.descend_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffDescend
+replayed Bridge.OffDescend
+
+SHA256 f3c01621a155d63e3fa7a2feb27cd2ee977a0d781fd54e70887f442eeb4e1f66 Bridge/OpenCompare.lean
+lean -j1 --setup=OpenCompare.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenCompare.olean Bridge/OpenCompare.lean
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.OpenMatch.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.compare_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenCompare
+replayed Bridge.OpenCompare
+
+SHA256 2c6e6a92459642dde89dba8b19515e160910f2bb5bf6295f7189c232c69d53ca Bridge/OpenFlag.lean
+lean -j1 --setup=OpenFlag.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenFlag.olean Bridge/OpenFlag.lean
+Bridge/OpenFlag.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.axis_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Disk.Shore.Compact.Axis.base_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenFlag
+replayed Bridge.OpenFlag
+
+SHA256 6e8d476a4ef336075073883de20c8709b71d0ec0a4df5f90ea902084bcca7118 Bridge/CuspSNCGlobal.lean
+lean -j1 --setup=CuspSNCGlobal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCGlobal.olean Bridge/CuspSNCGlobal.lean
+'AbsoluteHodge.Bridge.Disk.Shore.SNC.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCGlobal
+replayed Bridge.CuspSNCGlobal
+
+SHA256 bbeb3bd9baf6ab1904fa558a576cdf7eb549d08ead32a30b8fe52d4a5bc81271 Bridge/OpenFinal.lean
+lean -j1 --setup=OpenFinal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OpenFinal.olean Bridge/OpenFinal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.marked_flag_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OpenFinal
+replayed Bridge.OpenFinal
+
+SHA256 fea98ca5c150300f84503be8a38d959fd53ca0f246f80a65e2efb1f85f26831a Bridge/CuspSNCPrepared.lean
+lean -j1 --setup=CuspSNCPrepared.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/CuspSNCPrepared.olean Bridge/CuspSNCPrepared.lean
+Bridge/CuspSNCPrepared.lean:23:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.small_spread`:
+  [CompactSpace (AlgebraicGeometry.SFT.pt F.total F.s)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace (AlgebraicGeometry.SFT.pt F.total F.s)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.Fiber.Mask.prepared_of_axes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.CuspSNCPrepared
+replayed Bridge.CuspSNCPrepared
+
+SHA256 c4dc9d8cb6325923913066b389044c1c71756254c52f48e3773cda25ebe1e6e8 Bridge/OffExpRate.lean
+lean -j1 --setup=OffExpRate.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffExpRate.olean Bridge/OffExpRate.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.clock_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.Off.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffExpRate
+replayed Bridge.OffExpRate
+
+SHA256 c6546cc5914353b6ed6175ec4ffaa9d9ed77dbd14652a713febcb2618dc18122 Bridge/ReadingExplicit.lean
+lean -j1 --setup=ReadingExplicit.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingExplicit.olean Bridge/ReadingExplicit.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.read_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingExplicit
+replayed Bridge.ReadingExplicit
+
+SHA256 e9b514e78bf523f9264cf2c426a61cbde89201d08e2cc6e2dc0628c25ddcec8a Bridge/ReadingCoordinates.lean
+lean -j1 --setup=ReadingCoordinates.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingCoordinates.olean Bridge/ReadingCoordinates.lean
+Bridge/ReadingCoordinates.lean:22:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.read_rat`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.read_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.read_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.origin_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingCoordinates
+replayed Bridge.ReadingCoordinates
+
+SHA256 fe9fc1c933671f2655f8f4320b44a113a48690d002d513ae2e75896437a60ee0 Bridge/ReadingBasis.lean
+lean -j1 --setup=ReadingBasis.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingBasis.olean Bridge/ReadingBasis.lean
+Bridge/ReadingBasis.lean:26:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.read_star`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Bridge/ReadingBasis.lean:32:0: warning: automatically included section variable(s) unused in theorem `AbsoluteHodge.Bridge.Affine.Pencil.read_bijective`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AbsoluteHodge.Bridge.Affine.Pencil.read_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.read_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingBasis
+replayed Bridge.ReadingBasis
+
+SHA256 6b645e4c72c1f8df49df1e54cb1fd8717030bd0aaf76779af2a3875e519aa1ca Bridge/ReadingFiltered.lean
+lean -j1 --setup=ReadingFiltered.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingFiltered.olean Bridge/ReadingFiltered.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.read_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingFiltered
+replayed Bridge.ReadingFiltered
+
+SHA256 887a62049c68035d9569e1006caa3bf609218171b2ded4a6162c89837c69a6a7 Bridge/ReadingFamily.lean
+lean -j1 --setup=ReadingFamily.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingFamily.olean Bridge/ReadingFamily.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.main_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.moving_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.chart_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.moving_lef' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingFamily
+replayed Bridge.ReadingFamily
+
+SHA256 0758050ec5a45a44312eba9ac6b65c15b314332cc8084e0e1c7b80c58ffd199d Bridge/ReadingOpen.lean
+lean -j1 --setup=ReadingOpen.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingOpen.olean Bridge/ReadingOpen.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.read_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingOpen
+replayed Bridge.ReadingOpen
+
+SHA256 e8b16dd5b729510e413c4efce2ed0ac8db3ca4a60e0803af251c3d4d52ac41cc Bridge/ReadingUniform.lean
+lean -j1 --setup=ReadingUniform.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingUniform.olean Bridge/ReadingUniform.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.read_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.actual_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingUniform
+replayed Bridge.ReadingUniform
+
+SHA256 90c636c97c72f3562baba27e6a006c9092d2ec2598df1a9bdfca5412acb559f8 Bridge/ReadingVolume.lean
+lean -j1 --setup=ReadingVolume.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingVolume.olean Bridge/ReadingVolume.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingVolume
+replayed Bridge.ReadingVolume
+
+SHA256 d38a01c72a4404e0d0cfbd5487d915f66fca3a615f98dc6d3a64d47d876a5d53 Bridge/ReadingNormal.lean
+lean -j1 --setup=ReadingNormal.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingNormal.olean Bridge/ReadingNormal.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.read_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingNormal
+replayed Bridge.ReadingNormal
+
+SHA256 e5287bda97704e9810c6ec26a3aaac24ce8cfa717de9b0d41a034467cc2a10be Bridge/ReadingWeight.lean
+lean -j1 --setup=ReadingWeight.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingWeight.olean Bridge/ReadingWeight.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.actual_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingWeight
+replayed Bridge.ReadingWeight
+
+SHA256 987d484df29c26b2118ab6d301b413cbb4fc60c53e63e4627aa93cfe746a085a Bridge/ReadingRates.lean
+lean -j1 --setup=ReadingRates.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingRates.olean Bridge/ReadingRates.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.along_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingRates
+replayed Bridge.ReadingRates
+
+SHA256 192aad3ffcab2ebcc69dd863f8368527d9001ed6afcd15f737469553bd6e3038 Bridge/ReadingFlag.lean
+lean -j1 --setup=ReadingFlag.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingFlag.olean Bridge/ReadingFlag.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.actual_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingFlag
+replayed Bridge.ReadingFlag
+
+SHA256 e4b36f5aa786db7823d59caf690a47ef8dfb35ca0ac4e02383a352e0b816d3b4 Bridge/ReadingDeep.lean
+lean -j1 --setup=ReadingDeep.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingDeep.olean Bridge/ReadingDeep.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.actual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingDeep
+replayed Bridge.ReadingDeep
+
+SHA256 c5a1d51054ee1b0cec07d3b848212a184bd66371b8bd4426238a1c8ab226dba0 Bridge/OffPole.lean
+lean -j1 --setup=OffPole.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/OffPole.olean Bridge/OffPole.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.rapid_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.OffPole
+replayed Bridge.OffPole
+
+SHA256 e65f2b708eae3ac3350894cd9692864dbe89aed7fb30cc918b18ada70f96d911 Bridge/ReadingSlope.lean
+lean -j1 --setup=ReadingSlope.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingSlope.olean Bridge/ReadingSlope.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.flags_of_prepared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.in_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingSlope
+replayed Bridge.ReadingSlope
+
+SHA256 ff91644bf0dc24d2d5ea5271e958dc60f94bae7380a4015c3b14afd9f832a034 Bridge/ReadingEquation.lean
+lean -j1 --setup=ReadingEquation.json -M5100 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingEquation.olean Bridge/ReadingEquation.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.flags_of_equation_ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.equation_sector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingEquation
+replayed Bridge.ReadingEquation
+
+SHA256 82e0ba631d5cc07955a022ba0283e8b74c21073dfa26ada5cb95b16961125a8f Bridge/ReadingResolution.lean
+lean -j1 --setup=ReadingResolution.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingResolution.olean Bridge/ReadingResolution.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.absolute_of_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingResolution
+replayed Bridge.ReadingResolution
+
+SHA256 2638ffb37d491c0097ba0ac946a3c2ce4314c2a8f3169a50cde88959eeca292c Bridge/ReadingHodgeLimit.lean
+lean -j1 --setup=ReadingHodgeLimit.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingHodgeLimit.olean Bridge/ReadingHodgeLimit.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.filtered_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.specialization_flags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingHodgeLimit
+replayed Bridge.ReadingHodgeLimit
+
+SHA256 7a66a4c266dc1d78acdec061b0fccbe0935691d8dd202bfd6e21c49b23b9ee5b Bridge/ReadingEndpoint.lean
+lean -j1 --setup=ReadingEndpoint.json -M7200 -s65536 -DautoImplicit=false -DElab.async=false -o lib/Bridge/ReadingEndpoint.olean Bridge/ReadingEndpoint.lean
+'AbsoluteHodge.Bridge.Affine.Pencil.PencilModel.absolute_of_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+lean -j1 -M5400 -s65536 --run CheckMarked.lean Bridge.ReadingEndpoint
+replayed Bridge.ReadingEndpoint

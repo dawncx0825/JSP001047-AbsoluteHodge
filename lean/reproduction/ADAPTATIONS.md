@@ -1,0 +1,56 @@
+# Source changes
+
+The following files adapt OpenAI/math declarations or assemble project-specific imports. They differ from the published modules. Paths correspond to the Lean module names in sources.tsv. The checker adapts LeanChecker for one-module replay.
+
+* `Polar.CrewPrefix`
+* `CommonBridge.Ready`
+* `PeriodBridge.Cut`
+* `PeriodBridge.CutAssembly`
+* `PeriodBridge.CutProof`
+* `EtaleBridge.Artin`
+* `FixedBridge.Ready`
+* `InfinityBridge.Relative`
+* `OAI.NumberTheory.Transcendence.Deep.Absolute.PPModel`
+* `OAI.NumberTheory.Transcendence.Deep.Absolute.PPBatch`
+* `OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction`
+* `OAI.NumberTheory.Transcendence.Deep.Absolute.ComparisonProof`
+* `OAI.NumberTheory.Transcendence.Deep.Absolute.UnitComparison`
+* `OAI.NumberTheory.Transcendence.Deep.Relative.ChartModel`
+* `OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective`
+* `OAI.NumberTheory.Transcendence.Deep.Relative.Reflect`
+* `OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog`
+* `OAI.NumberTheory.Transcendence.Geo.Katz.Fiber`
+* `OAI.NumberTheory.Transcendence.MumfordTate.M.MarkModelApprox`
+* `ComparisonBridge.Full`
+* `VariationBridge.RET`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.Etale.Realization`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.GeometricFamilies.ConnectingMapsProofs`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.GeometricFamilies.FunctorialityProofs`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.GaussManin.Variation`
+* `OAI.NumberTheory.Transcendence.MumfordTate.H.IVHSConn`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.GaussManin.Connection`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.GaussManin.ParallelTransport`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Relative.BettiMarking`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.HorizontalFrames`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Surface.Supplement.BaseChange`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.FiberFiltrations`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.FrameComparison`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.GeometricFamilies.Variation.PanelComparison`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.GaussManin.Weight`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Compactification.LocalComparison`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.GeometricFamilies.CohomologyProofs`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.GeometricFamilies.VariationProofs`
+* `OAI.NumberTheory.Transcendence.Schanuel.Proof`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.FieldComparison.InequalityProofs`
+* `OAI.NumberTheory.Transcendence.PeriodBounds.ThetaGates.LatticeHolesProofs`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Polarization.Graded`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Polarization.HodgePatches`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Polarization.Countability`
+* `Radiance.Foundation`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.GeometricSystemFacts`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.GeometricWeights`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Polarization.MixedLoci`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Polarization.AnalyticHodge`
+* `OAI.NumberTheory.Transcendence.PeriodRelations.Adelic.Polarization.Positivity`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.GeometricSystemDescent`
+* `OAI.NumberTheory.Transcendence.IteratedPeriods.EtaleFrameRule`

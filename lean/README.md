@@ -1,9 +1,29 @@
-# Formalization status
+# Deligne's absolute Hodge conjecture in Lean
 
-No Lean proof of JSP-001047 is supplied in this version.
+[Main theorems](Bridge/ReadingSolution.lean) · [Proof guide](Solution.md) · [Elaborated targets and axioms](evidence/period/SolutionAudit.log) · [Kernel replay](evidence/period/joint-kernel.log)
 
-The intended target quantifies over smooth projective varieties over algebraically closed fields of characteristic zero and finite transcendence degree over the rationals. Starting from a rational Hodge class at one embedding, it must construct a de Rham class over the original field and the finite adelic realization. At every embedding, a single rational Hodge class must give both. The comparison maps, twists and geometric cohomology must agree with those of the original problem.
+`AbsoluteHodge.deligne : JSP001047` proves the ground-field version. For every embedding the same rational Hodge class realizes the de Rham component and the entire finite tuple. `AbsoluteHodge.deligne_complex` gives the automorphism version for arbitrary smooth projective complex schemes and their conjugates.
 
-The [paper](../paper/absolute-hodge.pdf) separates the trace criterion from the geometric and arithmetic inputs. A formalization would need the actual comparison maps, spreading, invariant cycles, the finite-orbit argument and the proof of the trace condition. Treating these as assumptions would only give a conditional formal reduction.
+## Verification
 
-The [static audit](../paper/audit_upstream.py) concerns an external source tree. It does not compile Lean, establish an axiom list or check any theorem in this project.
+With Lean 4.34.1 both statements compiled and their axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. The [joint check](reproduction/ReplayChain.lean) starts from the external imports at trust level zero and replays the [ordered project chain](reproduction/chain) into a common kernel environment. Its 1,650 modules include 1,637 project modules, an extracted prefix of Crew and 12 OAI modules importing project code transitively. It verifies that both endpoints are present as theorem declarations. As in LeanChecker, replay excludes partial and unsafe declarations.
+
+The research build was incremental. It reused compiled libraries. The joint replay covers the project chain and assumes the other compiled imports. The [source manifest](reproduction/sources.tsv) records 10,834 files excluding mathlib and toolchain dependencies. The sources include 9,145 matching Git blobs from [OpenAI/math](https://github.com/openai/math) and [52 extracted, adapted or assembled modules](reproduction/ADAPTATIONS.md). The target, the comparison deductions and the new project code are described in the proof guide.
+
+An extra check exposed an old compiled object that lacked the current `radial_scope` declaration. Six modules were recompiled from source in isolation and replayed before the joint check. See the [supplement](evidence/period/supplemental-mac.log), [Linux checks](evidence/period/comparison-linux.log) and [final incremental checks](evidence/period/weights-mac.log).
+
+## Reproduction
+
+The [source archive](dist/JSP001047-Lean-4.34.1.zip) includes the full input graph apart from mathlib and toolchain dependencies. Compare its [SHA256](dist/JSP001047-Lean-4.34.1.zip.sha256), unpack it and follow the [build instructions](reproduction/README.md) from the unpacked directory.
+
+To assemble the same source tree from Git, use an OpenAI/math Git repository containing both revisions named in the manifest. From this directory run the following in a fresh location with enough space for the build.
+
+```sh
+python3 -B reproduction/stage.py "$OAI_REPO" "$STAGE"
+cd "$STAGE"
+python3 -B replicate.py --sources-only
+lake exe cache get
+lake env python3 -B replicate.py > build.log 2>&1
+```
+
+[Build details](reproduction/README.md) give the clean build and replay procedures. A separate clean rebuild of every external dependency in the delivered package has not been run. Formal checks do not establish external acceptance, originality or prize priority.
