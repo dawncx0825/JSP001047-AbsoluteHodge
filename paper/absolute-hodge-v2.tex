@@ -1,0 +1,589 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.08in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs,array}
+\definecolor{ink}{HTML}{174761}
+\definecolor{teal}{HTML}{00645E}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={Absolute Hodge classes via labelled orbits and specialization},pdfauthor={Xiru An}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Absolute Hodge classes via labelled orbits and specialization}}
+\fancyhead[R]{\small\textcolor{ink}{Version 2\quad\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=8000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\gitroot}{https://github.com/dawncx0825/JSP001047-AbsoluteHodge}
+\newcommand{\sha}{e091ca0dedfeca9d93d0c428fa5ecf4ac9a3c3f7}
+\newcommand{\file}[2]{\href{\gitroot/blob/\sha/#1}{#2}}
+\newcommand{\decl}[3]{\href{\gitroot/blob/\sha/#1\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\proofref}[1]{\par\smallskip\noindent{\raggedright\footnotesize\color{ink}\textsc{Lean}\enspace #1\par}\smallskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputth}[theorem]{Input}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{teal}\small\textsc{JSP-001047}\quad / \quad MathDB 370916\hfill Version 2\enspace$\cdot$\enspace 29 December 2026}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}Absolute Hodge classes via labelled orbits\\[4pt]and specialization\par}
+\bigskip
+\noindent\href{https://github.com/dawncx0825}{Xiru An}
+\medskip
+\begin{abstract}
+A field automorphism moves a complex variety without providing a continuous map between its complex points. We construct a single rational class on the conjugate variety that has the prescribed de Rham image and all the prescribed finite realizations. Over the algebraic numbers we pair a locally fixed vector with its complementary Lefschetz partner, then attach a permutation representation to a finite orbit. A fixed tensor retains each translate separately. For general fields we obtain a geometric lift by persistence and the fixed part theorem. The key boundary calculation represents a class of weight at most $-k$ by a form with $k$ differentiated cutoffs. Its squared norm is $O(y^{-k})$, which places its specialization in the image of the $k$th power of the monodromy logarithm. The proof uses comparison and period estimates from the accompanying Lean development and its cited dependencies.
+\end{abstract}
+\section{The transport problem}\label{statement}
+
+Let $v$ be a divisor class. Conjugating the equations of a divisor gives a divisor on the conjugate variety. Its cycle classes supply the required comparisons. The difficulty in higher codimension is that the input is a rational cohomology class satisfying a condition on periods. There may be no known equations for a cycle representing it. The proof below never chooses such a cycle for $v$.
+
+For a smooth projective scheme $Y/\C$ put $H_B(Y)=H^{2p}(Y(\C),\Q)$, with $p\geq0$ understood. Write $P_Y$ for the period isomorphism from algebraic de Rham to complex Betti cohomology and $E_{\ell,Y}$ for the untwisted Betti to \'etale comparison on rational vectors. Put $\lambda_p=(2\pi i)^p$. Thus $v\in H_B(Y)$ is Hodge if $v_\C\in F^p$. The other filtration condition follows by rationality and purity. We write twists in coordinates in which the compatible roots of unity are $\exp(2\pi i/\ell^r)$. Let $\chi_\ell$ denote the cyclotomic character in these coordinates.
+
+\begin{theorem}[Complex transport]\label{complex}
+Let $v$ be as above and Hodge. There is a de Rham class $d$ with $P_Yd=\lambda_p v$. For each $\sigma\in\Aut(\C)$ let $f_\sigma:Y^\sigma\to Y$ be the projection from base change along $\sigma$. There is a unique rational Hodge class $v^\sigma$ on $Y^\sigma$ with
+\begin{equation}\label{eqC}
+\begin{aligned}
+ P_{Y^\sigma}(f_\sigma^*d)&=\lambda_p v^\sigma,\\
+ E_{\ell,Y^\sigma}(v^\sigma)&=\chi_\ell(\sigma)^p f_\sigma^*E_{\ell,Y}(v)
+                      &&\text{for every prime }\ell .
+\end{aligned}
+\end{equation}
+One nonzero integer clears the denominators of $E_{\ell,Y}(v)$ in all the integral \'etale towers.
+\end{theorem}
+
+The pullback in the first line is semilinear over $\sigma$. The second line uses geometric pullback and displays the twist explicitly. There is no pullback of singular cochains along a possibly discontinuous field automorphism.
+
+\begin{theorem}[Ground field]\label{ground}
+Let $k$ be algebraically closed of characteristic zero and finite transcendence degree over $\Q$. Let $Y/k$ be smooth projective and $i:k\hookrightarrow\C$. Given $v\in\Hdg^p(Y_i)$, there is $d\in H^{2p}_{\dR}(Y/k)$ with $P_i(d)=\lambda_p v$. For every $t:k\hookrightarrow\C$ there is a unique $w_t\in\Hdg^p(Y_t)$ such that
+\begin{equation}\label{eqK}
+ P_t(d)=\lambda_p w_t,\qquad
+ E_{\ell,t}(w_t)=\chi_\ell(\sigma)^p E_{\ell,i}(v)
+ \quad(\sigma i=t,\ \ell\text{ prime}).
+\end{equation}
+Here $E_{\ell,t}$ takes values in the geometric cohomology over $k$. A single nonzero integer clears the initial denominators as in Theorem~\ref{complex}.
+\end{theorem}
+\proofref{\decl{lean/AbsoluteHodge/Statement.lean}{22}{JSP001047}, \decl{lean/AbsoluteHodge/GeometricDescent.lean}{47}{Paired}, \decl{lean/Bridge/OpenComplexCase.lean}{32}{Absolute}, \file{Submission.lean}{\texttt{Submission.lean}}.}
+
+The order of quantifiers matters. The vector $w_t$ is chosen once for the embedding $t$, before choosing either an extension $\sigma$ or a prime. It suffices to prove Theorem~\ref{ground}. We give the final base change in Section~\ref{end}.
+
+\subsection*{Structure and scope}
+Two independent arguments meet at a pullback. Sections~\ref{orbit}--\ref{transfer} prove the result over $\qb$. Sections~\ref{geolift}--\ref{decay} construct, for the specified $v$, a morphism to a variety over $\qb$ and a Hodge class there whose pullback is $v$. This second assertion does not include any arithmetic transport of $v$.
+
+The proof uses substantial results on periods, Hodge loci, and degenerating families. We state the inputs in the forms used here and link their formal derivations or assembly points at the fixed revision \cite{lean}. In particular, the period estimates used in Section~\ref{arithmetic} and the geometric constructions in Sections~\ref{pencil}--\ref{decay} are cited results. We spell out the deductions between them. Section~\ref{audit} describes the scope of the formal checks. Earlier work includes Fu's Theorem A \cite{fu}, the dyadic approach of Zhang and Yang \cite{zy}, and the comparison arguments of Goel and Barez \cite{goel,barez}. No priority for the conjecture is claimed.
+
+\section{The finite orbit of the specified vector}\label{orbit}
+Choose a number field of definition and an embedding in $\C$. First assume pure dimension $d$. If $p>d$ the group vanishes. Otherwise set $q=d-p$ and write
+\[
+ V=H^{2p}_B(Y,\Q)(p),\qquad W=H^{2q}_B(Y,\Q)(q),\qquad
+ B:V\times W\longrightarrow\Q
+\]
+for the two weight-zero realizations and their perfect Poincar\'e pairing. Here and below $H^m_B$ denotes ordinary Betti cohomology in degree $m$. The twists cancel the multiplier of the trace. On $Z=V\oplus W$ use the symmetric cross pairing
+\[
+ D((x,u),(y,z))=B(x,z)+B(y,u).
+\]
+Use a fixed field embedding $\Q_2\hookrightarrow\C$ to write the dyadic matrices on complex spaces. Statements about the matrices are algebraic. No continuity of this embedding is used. ``Locally'' means for every group element in some neighbourhood of the identity in the profinite group. Finite intersections of these neighbourhoods are allowed.
+
+\begin{inputth}[Contraction theorem in weight zero]\label{contract}
+For the geometric product $Z$ above and $x=(v,0)$ with $v$ rational Hodge, there is a rational subspace $P\subset Z$ such that
+\begin{align}
+ P_\C\subset S &\quad\Longleftrightarrow\quad gx-x\in S\text{ locally}
+                     &&(S\subset Z_\C\text{ a complex subspace}),\label{hull}\\
+ P_\C&\subset F^0 Z_\C .\nonumber
+\end{align}
+If $P\ne0$ and $P_\C\cap F^1Z_\C=0$, some nonzero $y\in P_\C$ is locally fixed.
+\end{inputth}
+This is the specialization of \texttt{P7.Box.carry} with \texttt{P6.PoGeo.workshop} in \cite{oai}. The twisted factors are eligible geometric realizations and eligibility is closed under products. The coevaluation of $D$ is locally invariant. Contract it with $D(x,-)$, which annihilates $F^1$ by the filtration rule for the pairing. The result of contraction is $x$ by perfectness. This explains why the hull in \eqref{hull} is attached to our prescribed vector. The rational structure on $P$ is part of the cited theorem.
+\proofref{\decl{lean/Polar/Family.lean}{16}{contractions_of_eligible}, \decl{lean/Polar/CrossOrbit.lean}{15}{cross_fixed}, \decl{lean/Polar/Orbit.lean}{17}{orbit_of_rule}.}
+
+\begin{lemma}[Complementary partner]\label{partner}
+If $0\ne y\in V_\C$ is of type $(0,0)$ and locally fixed, there is a locally fixed $z\in W_\C$ with $B(\bar y,z)\ne0$.
+\end{lemma}
+\begin{proof}
+Choose the K\"ahler class of a projective embedding and let $L$ be its Lefschetz operator. In untwisted coordinates locally $gL=\chi_2(g)^{-1}Lg$. The line generated by the hyperplane class has this multiplier, and cup product and restriction commute with the action. Use the harmonic Lefschetz Weyl operator from degree $2p$ to degree $2q$. On a summand $L^i u$ of a primitive decomposition, it sends $L^i u$ to a nonzero signed factorial multiple of $L^{d-2p+i}u$. The action preserves the primitive kernels. Moving the action across the two powers of $L$ therefore contributes $\chi_2^{-(d-2p)}$. The change of twist contributes $\chi_2^{q-p}$, cancelling this factor. This computation also works for $2p>d$, since the exponents on the actual summands are nonnegative.
+
+Take $z$ to be the Weyl image of $y$. It is locally fixed by this calculation. The Hodge--Riemann relations in the harmonic normalization identify $B(\bar y,z)$ up to a nonzero common factor with the positive squared length of $y$ on type $(0,0)$. The signed factors are essential on a sum of primitive pieces.
+\end{proof}
+\proofref{\decl{lean/Polar/AllDegree.lean}{31}{cross_witness}, \decl{lean/Polar/AllDegree.lean}{99}{all_degree_local}, \decl{lean/Polar/WeylShift.lean}{47}{harmonicWeyl_comm_shift}.}
+
+\begin{prop}\label{finite}
+Every specified rational Hodge vector at an algebraic point has finite orbit under the twisted dyadic action of the field of definition.
+\end{prop}
+\begin{proof}
+Apply \eqref{hull} to $V_\C\oplus0$. Hence $P_\C$ lies in the first summand. Since $P$ is rational, it is stable under complex conjugation after scalar extension. It is therefore contained in $F^0\cap\overline{F^0}$ and disjoint from $F^1$ by purity. If $P\ne0$, Input~\ref{contract} gives a nonzero locally fixed $y$ in its first summand. Take $z$ from Lemma~\ref{partner}. Locally,
+\[
+ D(gx-x,(0,z))=D(gx,g(0,z))-D(x,(0,z))=0.
+\]
+Use \eqref{hull} with the kernel of this functional. It contains $(\bar y,0)$, contradicting the choice of $z$. We used conjugation stability of the hull only. Commutation of the dyadic action with complex conjugation would be an unjustified extra assumption.
+
+Thus $P=0$ and \eqref{hull} with $S=0$ gives local fixation. Injectivity of scalar extension returns the result to $\Q_2$. An open stabilizer in a profinite group has finite index. For varying dimension, restrict to the finitely many open and closed dimension pieces. Their restrictions jointly detect cohomology, and the intersection of finitely many open stabilizers is open.
+\end{proof}
+\proofref{\decl{lean/Polar/Family.lean}{68}{hodge_orbit}, \decl{lean/Bridge/SchemeOrbit.lean}{15}{scheme_orbit}, \decl{lean/Bridge/DescendNFOrbit.lean}{146}{descended_columns}.}
+
+\section{Transport with a finite set of labels}\label{transfer}
+It is possible to know the sum of a finite orbit and lose track of a particular translate. The proof in this section records the translate at each embedding of a finite field. For an orbit of size two, the elementary model is
+\[
+        u\otimes e_1+u'\otimes e_2 .
+\]
+The simultaneous exchange of $u,u'$ and $e_1,e_2$ fixes this tensor. Applying the first coordinate functional still returns $u$. The point of the argument is to justify rationality of the two entries before using invariant tensor comparison.
+
+\subsection{The two period inputs}
+Work in rational frames for a geometric system $X$ over $\Q$. Write $P$ for its matrix from Betti to de Rham coordinates, so for cohomology twisted by $p$ this is $\lambda_p P_Y^{-1}$. Write $\rho_\ell$ for the arithmetic matrices, including the twist. In arguments over $\C$ we extend them along a fixed field embedding of $\Q_\ell$. Let $A$ be the Artin realization of a number field $L$, with Betti basis indexed by $S=\Hom(L,\C)$ and permutation matrices $\pi(g)$ for $g\in G_\Q$.
+
+\begin{inputth}[Comparison in rational frames]\label{periods}
+The comparison results apply to the following two systems.
+\begin{enumerate}
+\item On $X\oplus A$ the full complex Zariski closures of
+$g\mapsto(\rho_\ell(g),\pi(g))$ are the same for all $\ell$. This group is defined over $\Q$.
+\item On $X\otimes A$, if a rational column is fixed by the dyadic image, its period column is rational.
+\end{enumerate}
+\end{inputth}
+The first assertion uses the common group theorem on a direct sum, with geometric closure and the measurement theorem. For the second the construction supplies equivariant unfiltered local periods on the geometric generators and extends the property under tensor operations. The unfiltered fixed vector theorem gives the required rationality. The Artin factor comes from degree zero of $\operatorname{Spec} L$. The system with just its permutation and period data is used to read its matrices. The direct sum and tensor product themselves use the geometric Artin realization. These distinctions are made in \cite{oai,lean}.
+\proofref{\decl{lean/Bridge/BasicTransfer.lean}{37}{basic_comparison}, \decl{lean/Bridge/NumberTarget.lean}{10}{over_algebraic_numbers}, \decl{lean/Bridge/CommonTransfer.lean}{28}{transfer_finite}.}
+
+\begin{lemma}[A single value at each label]\label{slot}
+If $u$ is rational and $\rho_2(G_\Q)u$ is finite, there are rational columns $w_g$ such that $\rho_\ell(g)u=w_g$ for every $g$ and every $\ell$.
+\end{lemma}
+\begin{proof}
+The dyadic stabilizer is closed of finite index and hence open. Choose a finite Galois extension $L$ whose absolute Galois group fixes $u$ at $2$. In the common group $H$ of Input~\ref{periods}, we claim that
+\[
+              (x,1)\in H\quad\Longrightarrow\quad xu=u.
+\]
+In fact the dyadic image lies in the closed union
+\[
+ \{(x,a):xu=u\}\ \cup\
+ \{(x,a):a\in\pi(G_\Q)\setminus\{1\}\}.
+\]
+The second set is closed since the permutation image is finite. Taking the closure proves the claim. If $(x,a),(x',a)\in H$, their quotient gives $xu=x'u$. This proves independence of the prime for a given $g$. Applying any field automorphism of $\C$ fixes the permutation matrix and preserves $H$. It therefore fixes $xu$ since $u$ is rational. Thus $xu$ is rational, and injectivity of the chosen scalar embeddings gives the equations over each $\Q_\ell$.
+\end{proof}
+\proofref{\decl{lean/Bridge/KillOrbit.lean}{41}{kill_orbit}, \decl{lean/Bridge/Companion.lean}{30}{companion_kernel}, \decl{lean/Bridge/Companion.lean}{56}{companion_eq}, \decl{lean/Bridge/Companion.lean}{68}{companion_rational}.}
+
+\begin{prop}[Period transport]\label{jump}
+With the notation of Lemma~\ref{slot}, for every $\sigma\in\Aut(\C)$ and $g=\sigma|_{\qb}$ one has
+\[
+                     \sigma(Pu)=P w_g .
+\]
+\end{prop}
+\begin{proof}
+For $s\in S$ choose an extension $g_s$ of $s$ and let $v_s=w_{g_s}$. This is well defined since two extensions differ on the right by an element fixing $L$. Form $b=\sum_{s\in S}v_s\otimes e_s$. We have $\rho_2(h)v_s=v_{hs}$ after extension of scalars, so $b$ is fixed at $2$. By Input~\ref{periods}, $(P\otimes P_A)b$ is rational. Put $J_P(\sigma)=P^{-1}\sigma(P)$. Rationality gives
+\[
+             (J_P(\sigma)\otimes J_{P_A}(\sigma))b=b.
+\]
+In these frames $J_{P_A}(\sigma)=\pi(g)$ by the evaluation matrix of $L$. Read the coordinate at $\sigma|_L$. On the left it is $J_P(\sigma)u$, and on the right it is $w_g$. Multiplication by $P$ proves the formula.
+\end{proof}
+\proofref{\decl{lean/Bridge/ArtinTensor.lean}{44}{indexed_orbit}, \decl{lean/Bridge/ArtinTensor.lean}{71}{invariant_tensor}, \decl{lean/Bridge/ArtinTensor.lean}{113}{tensor_transport}, \decl{lean/Bridge/ArtinTensor.lean}{132}{artin_transport}.}
+
+\subsection{The algebraic case}
+\begin{prop}\label{algcase}
+Theorem~\ref{ground} holds for $k=\qb$.
+\end{prop}
+\begin{proof}
+Descend the scheme to a smooth projective $Y_0/K$ over a number field. Read $Y_0$ as a scheme over $\Q$ by composing structure morphisms. Its geometric fibre is the disjoint union indexed by embeddings of $K$. Put the initial rational class on the chosen summand and zero on the others. The orbit under $G_K$ of this vector $u$ is finite by Proposition~\ref{finite} and base change in the chosen frame. Passing to $G_\Q$ adds only finitely many cosets. No Hodge condition has been imposed on a conjugate of the initial class.
+
+Apply Lemma~\ref{slot} and Proposition~\ref{jump}. The entries of $Pu$ belong to $i(\qb)$ because automorphisms fixing $i(\qb)$ fix $Pu$. Pull the resulting de Rham vector back to $Y$. For $t=\sigma i$ pull the column $w_{\sigma|_{\qb}}$ back along the corresponding sheet. The period equation gives $P_t(d)=\lambda_p w_t$ after this pullback. The initial filtration condition puts $d$ in $F^p$ by filtered base change, so the rational vector $w_t$ is Hodge. The common column identities of Lemma~\ref{slot}, read through the Cartesian comparison squares, give the second equation of \eqref{eqK} with its positive cyclotomic power. Two choices of extension agree on the algebraic numbers, and one prime already detects equality of rational Betti vectors.
+
+For the denominator, multiply the original rational vector into the image of integral singular cohomology. Its reductions modulo $\ell^r$ form a compatible sequence for every $\ell$. Comparison at finite level gives the desired integral tower with the same multiplier. This argument applies over the general ground field as well.
+\end{proof}
+\proofref{\decl{lean/Bridge/AlgebraicTransfer.lean}{14}{algebraic_transfer}, \decl{lean/Bridge/PullTransfer.lean}{42}{paired_of_pullQ_finite}, \decl{lean/Bridge/BasicTransfer.lean}{54}{basic_algebraic}.}
+
+\paragraph{Relation to the first version.}
+Averaging a vector supported on a single sheet recovers that vector after projection and rescaling when the stabilizer of that sheet fixes the vector. In the present proof the field $L$ supplies labels fine enough to achieve this. The block argument proves rationality of the entries first. The tensor then encodes all of them at once. The blow-up criterion and the assertion on integral classes on powers in \cite{v1} are separate from the two formal targets.
+
+\section{Geometric lifting by persistence}\label{geolift}
+
+\begin{prop}[Geometric lift]\label{lift}
+For the data of Theorem~\ref{ground} there exist an embedding $u:\qb\to k$, a smooth projective $X/\qb$, a morphism $g:Y\to X$ over $u$, and $w\in\Hdg^p(X_{iu})$ with $g_i^*w=v$.
+\end{prop}
+We first reduce the proposition to a statement about isolated points. The proof of that statement occupies Sections~\ref{arithmetic}--\ref{decay}.
+
+\subsection{A persistence criterion}
+Consider a smooth projective family on a principal open subset of affine space over $\Q$. Mark a rational Betti vector in degree $2p$. At a point reached by a path, test whether the transported vector lies in $F^p$. On a small simply connected chart this is the vanishing of its projection modulo $F^p$. Call a Hodge vector persistent if it passes the test along every path starting at the given point.
+
+\begin{definition}\label{isotest}
+The isolated-point test is the following assertion on the marked slices of these families. On a finite \'etale chart over a principal open, a marked rational Hodge vector whose Hodge condition holds only at the distinguished point in a neighbourhood has algebraic values for the chart coordinates under test. In particular on a slice defined over $\qb$ the isolated parameter is algebraic.
+\end{definition}
+The charts carry a chosen point, integral Betti markings and a period frame. One may refine a chart by a map preserving the chosen point. The formal test uses these charts only for the smooth projective equidimensional pieces. We retain the restriction to marked slices throughout.
+
+\begin{lemma}[Persistence at the given point]\label{persist}
+Assume the isolated-point test. At a tuple algebraically independent over $\Q$, each rational Hodge vector of the family is persistent.
+\end{lemma}
+\begin{proof}
+Here are the two results about Hodge loci used in the argument. In a polarized chart, let $E_b$ be the locus carrying a nonpersistent integral Hodge vector of polarization length squared at most $b$, allowing all paths. The bounded-level interpolation theorem gives a nonzero complex polynomial vanishing on $E_b$. Its hypotheses are thinness of the nonpersistent locus and the local Hodge locus theorem at a bounded level \cite{cdk,oai}. The marked slice density theorem says that, under the isolated-point test, a point of $E_b$ with coordinates algebraically independent over the dense field $\qb$ would force every polynomial vanishing on $E_b$ to vanish identically. Here is the descent argument for the second implication.
+
+In any open neighbourhood meeting $E_b$, maximize the number of coordinates in $\qb$ at a point of $E_b$. Freeze those coordinates. On a neighbourhood of this point the chosen branch is cut out by analytic equations for a single marked vector, with its norm bound unchanged by transport. An isolated point of this cut has all coordinates in $\qb$ by the isolated-point test. If there is no isolated point, the local analytic arc theorem gives a nonconstant holomorphic arc in the cut. Some unfrozen coordinate varies. Its image contains an open set, so it takes a value in the dense field $\qb$. This contradicts maximality. The algebraic tuples of $E_b$ are therefore dense in $E_b$.
+
+Given a nonzero complex polynomial vanishing on $E_b$, take a basis over $\qb$ of the finite span of its coefficients. At a tuple in $\qb$ each coefficient polynomial in this basis must vanish separately. At least one of these polynomials over $\qb$ is nonzero. By continuity it vanishes on all of $E_b$. This proves the second implication.
+
+If persistence fails, clear denominators by a nonzero integer. The integral multiple is still nonpersistent. Choose $b$ equal to its squared polarization length. The given tuple belongs to $E_b$ and remains algebraically independent over $\qb$, contradicting the two implications. Algebraic independence alone would not exclude a polynomial with arbitrary complex coefficients. This is the reason for the slice argument.
+\end{proof}
+
+\proofref{\decl{lean/Geometry/Chosen.lean}{21}{level_equation}, \decl{lean/Geometry/Marked.lean}{58}{marked_slices}, \decl{lean/Geometry/Slices.lean}{28}{slice_density}, \decl{lean/Geometry/Arithmetic.lean}{47}{generic_avoids_level}, \decl{lean/Geometry/Chosen.lean}{26}{chosen_persistent}.}
+
+\subsection{From returning Hodge classes to a lift}
+\begin{proof}[Proof of Proposition~\ref{lift} assuming the isolated-point test]
+Induct on the transcendence degree. The assertion in degree zero follows by identifying the ground field with an algebraic closure of $\Q$. At a step choose an algebraically closed subfield $k_0$ of transcendence degree one less, leaving one transcendence parameter. Spread the scheme over a principal open in rational affine space, first passing to a finite \'etale algebra there to record the algebraic coefficients. Shrinking the open is allowed at the given generic point. Compose the family with the finite \'etale projection. The given fibre is now a sheet of the fibre of that composite. Extend the vector by zero on the other sheets. This preserves its Hodge condition.
+
+Specialize the remaining parameters to obtain a punctured line over $k_0$. The tuple at the original geometric point still defines an injection on the rational parameter ring. Every loop in this line maps to a loop in the original base. Lemma~\ref{persist} gives Hodge type for every return by compatibility of Betti transport with pullback. When dimensions vary, apply this argument to each open and closed dimension piece and use joint injectivity of restrictions.
+
+On a fixed piece the projective polarization gives a positive definite form on the real span of the returning Hodge classes. The Weyl form defined by the relative hyperplane class is preserved by the loops. A fixed integral multiple of the orbit lies in the cohomology lattice and has constant length. Its intersection with the resulting compact sphere in this span is finite. Combining the pieces, we obtain a finite orbit of the marked class.
+
+Pass to the finite cover associated with the stabilizer and apply the fixed part theorem for the curve. In the geometric form used here this supplies a smooth projective compactification over $k_0$ with a rational class restricting to the prescribed vector on the chosen sheet. The finite cover and fixed part construction, including its realization over the smaller algebraically closed field, is \decl{lean/Bridge/SheetLift.lean}{57}{sheet_finite_lift}. Pullback on smooth projective cohomology is a morphism of polarizable pure Hodge structures. Splitting off its kernel by a rational polarization allows the rational preimage to be chosen Hodge. Apply the induction hypothesis to this preimage and compose the morphisms.
+\end{proof}
+\proofref{\decl{lean/Bridge/RationalChosen.lean}{36}{chosen_loop}, \decl{lean/Bridge/PrincipalPieces.lean}{33}{persistence_of_dimensions}, \decl{lean/Bridge/CurveInvariantOrbit.lean}{45}{finite_hodge_loops},\newline \decl{lean/Bridge/RationalSlices.lean}{32}{slice_preimage}, \decl{lean/Bridge/RationalTarget.lean}{17}{lifts_of_rational_slices}, \decl{lean/Geometry/Lift.lean}{20}{HasLifts}.}
+
+
+\section{An arithmetic test for isolation}\label{arithmetic}
+
+The obstruction to persistence has now been reduced to a local question. Suppose a coordinate at a marked Hodge point is transcendental. We will obtain other points arbitrarily close at which the same marked vector is Hodge. The arithmetic step uses an index estimate and an exclusion at one dyadic distance, following the idea of \cite[Proposition 4.4]{fu}. We give the lattice argument first.
+
+\subsection{A gap in a normalized orbit}
+Let $\Gamma\subset\mathrm{GL}_m(\Z_2)$ be congruent to $1$ modulo $4$, and let $v\in\Z_2^m$ have a coordinate $a$ equal to $1$ on its entire orbit $O$. Use the maximum norm with $|2|_2=1/2$. Put
+\[
+ L=\langle O\rangle_{\Z_2},\qquad
+ L^{\rm sat}=\langle O\rangle_{\Q_2}\cap\Z_2^m,\qquad
+ D=[L^{\rm sat}:L].
+\]
+\begin{lemma}[One forbidden distance]\label{gap}
+Suppose $D$ is finite, $s\geq v_2(D)$ is integral, and no $\gamma\in\Gamma$ satisfies $\|\gamma v-v\|_2=2^{-s}$. Then $\Gamma$ fixes $v$.
+\end{lemma}
+\begin{proof}
+For $\delta=\gamma v-v\ne0$, the identity
+\[
+ \gamma^2v-v=2\delta+(\gamma-1)\delta
+\]
+has summands of norms $\|\delta\|_2/2$ and at most $\|\delta\|_2/4$. Repeated squaring realizes every integral depth from the first one onwards. Avoidance of depth $s$ forces $\|x-v\|_2<2^{-s}\leq |D|_2$ for every $x\in O$.
+
+If $x\ne v$, choose a coordinate $j$ maximizing $|x_j-v_j|_2$ and set $z=(x-v)/(x_j-v_j)$. Then $z\in L^{\rm sat}$, $z_j=1$, $z_a=0$. The functional $l(t)=t_j-t_a v_j$ has $|l(t)|_2<|D|_2$ on $O$, hence on $L$ by the ultrametric inequality. Yet $Dz\in L$ and $l(Dz)=D$. This contradiction proves the lemma.
+\end{proof}
+\proofref{\decl{lean/Bridge/RankGap.lean}{15}{index_gap}, \decl{lean/Bridge/RankShell.lean}{67}{realize_depth}, \decl{lean/Bridge/RankShell.lean}{102}{fixed_of_depth}.}
+
+\subsection{The geometric hypothesis for period estimates}
+Let $H$ be the marked degree $2p$ system on an equidimensional projective chart. The two systems used here are
+\[
+             R=\Q(0)\oplus H(p)^\vee,\qquad R(-p).
+\]
+The dual action on the first system, written on columns, carries the normalized vector $(1,w)$ for an integral Hodge vector $w$. The extra coordinate is the coordinate $a$ of Lemma~\ref{gap}. The second system makes the coarse comparison in one weight.
+
+We specify what is required to apply the period estimates. A marked system has a \emph{cusp realization} here if it has the subquotient presentation by tangential limits used in the marked period theorem, with the rational maps, integral variation, arithmetic transports and generating condition of that theorem. The precise predicate is \texttt{Seeded} in \cite{oai}. It is preserved under subquotients and the allowed changes of marks. In Sections~\ref{pencil}--\ref{decay} we give a sufficient criterion in terms of one explicit rational map to a limit. Denote by $(*)$ the following assertion.
+\begin{quote}
+After any of the permitted pointed refinements with injective base evaluation, a further pointed refinement gives cusp realizations for both $R$ and $R(-p)$.
+\end{quote}
+Only these two systems are required on the same refinement. Their arithmetic comparisons may use different sequences of precisions.
+
+\begin{inputth}[Consequences of the marked period estimates]\label{est}
+Assume $(*)$ and fix a transcendental coordinate at the distinguished point $o$. After clearing the denominators of the specified Hodge vector there are a pointed refinement and a sequence of marked test spaces with scales $k_j\to\infty$. Denote the images of the test spaces in the original chart of marks by $C_j$ and the dual arithmetic groups on $(1,w)$ by $\Gamma_j$. The following properties hold.
+\begin{enumerate}
+\item The $\Gamma_j$ are integral, of level four, and preserve the normalizing coordinate. The saturation indices $D_j$ are eventually finite. For each $\eta>0$ eventually $D_j\leq k_j^\eta$.
+\item There is $\eps>0$ and, for arbitrarily large $j$, an integer $s_j\geq0$ with $k_j^\eps\leq 2^{s_j}$ such that the orbit misses distance $2^{-s_j}$ from $(1,w)$.
+\item There are $o_j\in C_j$ tending to $o$. For a sufficiently small compact neighbourhood $K$ of $o$ in the chart, $C_j$ meets $\partial K$ for all sufficiently large $j$. If $\Gamma_j$ fixes $(1,w)$, the norm of the marked Hodge defect is constant along the test space.
+\end{enumerate}
+\end{inputth}
+
+We describe the provenance of this combined input to make clear where the quantitative work enters. In the marked chart a Hodge defect is a continuous vector measuring failure of the transported class to belong to $F^p$. Its zero set is the marked Hodge locus. The chart construction first passes to level four, then adjoins the imaginary unit. On $R(-p)$ the coarse comparison uses the window $(3/4,9/10,19/20)$ and the marked orbit index bound. On $R$ it uses a pair of measurements with a common speed bound within that test. The source for each comparison is obtained by adapting the corresponding cusp realization. The arithmetic estimates on these sources are the substantive results used in \decl{lean/Bridge/K1ChosenSurvey.lean}{64}{chosen_coarse} and \decl{lean/Bridge/K1ChosenSurvey.lean}{86}{chosen_pair}. Their hypotheses of integral markings, purity on the projective piece, and compatibility with the filtered connection are supplied by the geometric period frame and its polarization. See \decl{lean/Bridge/K1Arithmetic.lean}{31}{chosen_tests} and \decl{lean/Bridge/RankHodge.lean}{117}{absolute_of_hodge_tests}.
+
+For clarity, the fine estimate initially has a subsequence quantifier. On every tail and for any sequence $g_j\in\Gamma_j$ it produces a subsequence on which the two integral columns $v=(1,w)$ and $g_jv$ satisfy the simultaneous comparison modulo $2^{2s_j}$. The subtraction lemma for this comparison excludes exact depth $s_j$ throughout that subsequence. The elementary reason is that exact depth gives
+\[
+               g_jv-v=2^{s_j}b_j,\qquad r_j b_j=1
+\]
+with $b_j$ integral and $r_j$ an integral row. To construct $r_j$, invert any unit coordinate of $b_j$ and put zero elsewhere. Modulo $2^{2s_j}$ the difference factors as reduction to $s_j$ digits, application of $b_j$, and inclusion into the upper $s_j$ digits by multiplication by $2^{s_j}$. In the comparison of the two blocks the source projects to the bottom object and the inverse image of the target is the top object. Subtract the two comparison maps and use this factorization. The induced map for $b_j$ goes from bottom to top. Composing with the comparison for $r_j$ makes the identity an allowed map from bottom to top. The identity criterion for the ordered comparison objects equates the two, contradicting the positive size of the short block. The precise linear conditions and the subtraction theorem are \decl{lean/Bridge/RankMoving.lean}{25}{TwoArrows} and \decl{lean/Bridge/RankSubtract.lean}{46}{subtraction}. If every sufficiently late orbit hit the forbidden distance, choose a hitting element at each such index. The subsequence statement gives a contradiction. This proves the stated order of quantifiers in part 2. The scale and crossing properties in part 3 use the test sequence for the chosen transcendental coordinate. They are independent of the subsequent choice of hitting elements.
+\proofref{\decl{lean/Bridge/HodgeFive.lean}{68}{descend_fine}, \decl{lean/Bridge/RankMoving.lean}{56}{fine_exclusion}, \decl{lean/Bridge/RankHodge.lean}{39}{frequently_rows}, \decl{lean/Bridge/SeedDefect.lean}{14}{trail_limit}, \decl{lean/Bridge/ProjectedEscape.lean}{16}{projected_boundary}, \decl{lean/Bridge/DefectPass.lean}{68}{measured_pass}, \decl{lean/Bridge/OneTrail.lean}{24}{frequent_hits}.}
+
+\begin{prop}\label{isolation}
+Assuming $(*)$, the isolated-point test holds.
+\end{prop}
+\begin{proof}
+Suppose there is a transcendental coordinate. Apply Input~\ref{est} with $\eta=\eps$. On arbitrarily late indices $D_j\leq k_j^\eps\leq 2^{s_j}$, so $v_2(D_j)\leq s_j$. Lemma~\ref{gap} gives fixation at all these indices. Let $f$ be the continuous defect norm. If $o$ is isolated in its zero set, take $K$ inside an isolating neighbourhood. Select $b_j\in C_j\cap\partial K$ at these late indices. Then $f(b_j)=f(o_j)\to f(o)=0$. But $f$ has a strictly positive minimum on the compact frontier. This is impossible.
+\end{proof}
+\proofref{\decl{lean/Bridge/OneTrail.lean}{74}{isolated_above}, \decl{lean/Bridge/OneTrail.lean}{129}{isolation_from_one}, \decl{lean/Bridge/OneTrail.lean}{144}{lifts_from_one}.}
+
+\section{A common affine source and a moving family}\label{pencil}
+
+\subsection{The two rows from one cohomology group}
+The geometric construction of $(*)$ starts with Poincar\'e duality. In dimension $d$ and for $p\leq d$ it identifies $H^{2p}(p)^\vee$ with $H^{2(d-p)}(d-p)$. In higher codimension the corresponding cohomology is zero. The formal construction allows a subquotient in the complementary degree so it also treats that case.
+
+\begin{lemma}[Reduction to a connected affine source]\label{source}
+For $(*)$ it suffices, after pointed refinement, to give a cusp realization of $H^{2a}(U)(a)$ for a smooth affine family $U$ of relative dimension $2a$, $a>0$, with path-connected marked fibre, nonzero marked rank and integral Betti and arithmetic data.
+\end{lemma}
+\begin{proof}
+Use the two Tate generators realizing $\Q(-1)$ as a subquotient in degrees one and two. Tensor powers provide the required degree shifts. More explicitly, if the complementary piece is a subquotient of $M(q)$ in degree $2q$, take $a=p+q+1$. For $r=0,p$, the untwisted targets after removing $(a)$ are
+\[
+                  \Q(-a-r),\qquad M(q-a-r).
+\]
+For the first take $2r$ factors of degree one and $a-r$ of degree two. Their cohomological degree is $2a$ and their twist is $-(a+r)$. For the second take $M$, $2r$ factors of degree one and $a-q-r$ of degree two. The degree is again $2a$. All exponents are nonnegative. Two separate degree-two products allow the two summands to be selected independently. The product construction uses unit classes in unused factors and the marked K\"unneth maps. This realizes both rows as subquotients of a single twisted degree $2a$ system.
+
+Apply the affine replacement and section theorem \decl{lean/Bridge/AffineOrdinary.lean}{55}{OrdinarySource.cut} to put that system in middle degree on a smooth affine source. The unit summand excludes rank zero. The connected slice construction \decl{lean/Bridge/BundleConnect.lean}{48}{seed_connected} realizes the required system as a subquotient after passage to a source with connected marked fibre. Pullback and transitivity of subquotients give the claim.
+\end{proof}
+\proofref{\decl{lean/Bridge/OrbitRealPanel.lean}{73}{shiftedDual}, \decl{lean/Bridge/TateRows.lean}{45}{product_of_dual}, \decl{lean/Bridge/TateAffine.lean}{29}{single_affine}, \decl{lean/Bridge/TateAffine.lean}{71}{seed_suffices}.}
+
+\subsection{A central fibre with distinguished columns}
+Put $m=2a$. Choose a smooth projective compactification $\bar U$ with normal crossings boundary $D$ after the allowed refinement. Use the ambient space $Z=\bar U\times\mathbb P^1$ with open cylinder $U\times\mathbb G_m$. Write $S$ for the reduced special support, the complement of this cylinder. In the construction the central section $b$ is a power of a boundary equation. The family is given, in line bundle coordinates, by
+\begin{equation}\label{arc}
+       b+t g+t^2\big(h-b-g+(t-1)u(t)\big)=0 .
+\end{equation}
+The first jet at $0$ is $(b,g)$, the member at $1$ is cut out by $h$, and the free term allows variation without disturbing either constraint. The degree of the power can be taken sufficiently large and even. The first-order section and the additional section used in the transverse comparison are retained together.
+
+\begin{inputth}[Geometry of the pencil]\label{geom}
+For the connected affine source of Lemma~\ref{source}, the relative section and monodromy constructions in \decl{lean/Bridge/BundleDecorated.lean}{23}{connected_decorated} give \eqref{arc} on a pointed refinement. After ramification its local monodromy is unipotent. Write $V$ for the degree $m$ cohomology of a nearby smooth member twisted by $a$, and $V_{\rm pr}$ for its quotient by restrictions from $Z$. The construction supplies the following data.
+\begin{enumerate}
+\item The quotient is polarized and has the irreducibility property at the distinguished base point used in the generation theorem. There is a connected smooth projective $a$-fold with two maps to the chosen member. Their restrictions agree on ambient classes and differ on some middle class.
+\item The cohomology of $S$ admits specialization to $V$ on a small sector. The map before quotient is injective there, sends ambient restrictions to the corresponding restrictions, and is fixed by local monodromy.
+\end{enumerate}
+\end{inputth}
+The first part gives a nonzero difference of restrictions on the quotient. The irreducibility and top-degree restriction theorem \decl{lean/Bridge/RelativeCriterion.lean}{27}{supply_of_cycles} supplies the required generators, allowing a Tate factor. A difference that vanished on the whole member would give no such conclusion. For the second part, \decl{lean/Bridge/KernelRelative.lean}{17}{relative} uses compact weak Lefschetz with the two transverse sections to detect classes from a tube by restriction to a nearby member. The comparison of this member with \eqref{arc} gives one point of injectivity. The marked restriction is constant on a sufficiently small sector, so this one point suffices for the whole sector.
+\proofref{\decl{lean/Bridge/SeedCylinderRel.lean}{18}{enter}, \decl{lean/Bridge/SeedArcRel.lean}{17}{arc}, \decl{lean/Bridge/KernelFinish.lean}{28}{some_injective}, \decl{lean/Bridge/KernelFinish.lean}{54}{injective_near}, \decl{lean/Bridge/RelativeQuotient.lean}{24}{relative_quotient}.}
+
+Let $M=H^m(U)(a)^\vee$, identified by duality with $H_c^m(U)(a)$. Choose the compactly supported classes dual to the indicated Betti basis. The relative pair $(\bar U,D)$ and excision at a corner of the cylinder give a rational map $c:M\to H^m(S)(a)$. Its image is independent of ambient classes in the sense that
+\[
+           c(x)\in\im\big(H^m(Z)(a)\to H^m(S)(a)\big)
+                \quad\Longrightarrow\quad x=0.
+\]
+This is the relative cohomology calculation \decl{lean/Bridge/SeedMarkedDual.lean}{45}{columns_mod_ambient}. To see the relative calculation, set $S_\infty=(D\times\mathbb P^1)\cup(\bar U\times\{\infty\})$. The restriction from $(S,S_\infty)$ to $(\bar U,D)$ on the zero section is an isomorphism on relative cohomology. Lift a relative class through this isomorphism and forget supports. If the resulting absolute class extends to $Z$, join the two end sections by a path in the second factor. Its restriction over $D$ stays inside $S_\infty$. The relative homotopy trace in \decl{lean/Bridge/SeedCentralRel.lean}{29}{no_ambient} recovers zero on the first pair. This retains the gluing information at $D$ which restriction to the two ends in absolute cohomology would lose.
+
+\begin{lemma}\label{inj}
+For specialization $s$ and quotient $q:V\to V_{\rm pr}$, the rational matrix $B=qsc$ is injective and satisfies $TB=B$, where $T$ is monodromy on $V_{\rm pr}$.
+\end{lemma}
+\begin{proof}
+If $B x=0$, then $sc(x)$ is the restriction of an ambient class. By specialization of that class it equals $s$ of its restriction to $S$. Injectivity before quotient and the preceding relative calculation give $x=0$. Monodromy fixes $s$ and the quotient is equivariant.
+\end{proof}
+\proofref{\decl{lean/Bridge/RelativeSpecial.lean}{27}{special_kernel}, \decl{lean/Bridge/RelativeSpecial.lean}{43}{special_fixed}, \decl{lean/Bridge/SeedBoundaryTest.lean}{27}{specialized_injective}.}
+
+
+\section{Arithmetic transport and the limiting filtration}\label{flags}
+Write $B_0=sc$ before the quotient, so $B=q B_0$. All matrices are taken in the markings of the same family. The proof has to identify the arithmetic action and the limiting Hodge structure on these very columns. A dimension count alone would not give either identification.
+
+\subsection{Arithmetic on the central fibre and tube}
+Fix a base mark. Let $\sigma$ be a field automorphism fixing every value of the marked coefficient ring. For every based route $r$ at the nearby marked point that represents transport by $\sigma$ in the specified tangential setting, the required identity is
+\begin{equation}\label{transport}
+            \rho_{V_{\rm pr}}(r) B = B\,\rho_M(\sigma)
+                    \qquad\text{over }\Q_2 .
+\end{equation}
+Here the right action is the dual of the action on the twisted ordinary system. The quantifier on $r$ includes all compatible routes. Existence of one path with this equality would be insufficient.
+
+In dual untwisted bases let $A_\sigma,C_\sigma$ be the matrices of ordinary and compactly supported transport at the centre. Poincar\'e duality and the action on the top trace give
+\[
+           A_\sigma^{\,t} C_\sigma=\chi_2(\sigma)^{-m} I .
+\]
+With the Kummer frame fixed in Section~\ref{statement}, both matrices acquire $\chi_2^a$. Their product multiplier is $\chi_2^{2a-m}=1$. Hence compactly supported transport in the chosen basis is inverse transpose to ordinary twisted transport. The algebraic pairs realizing the corner excision identify these coordinates with the columns $c$. Transport through this isomorphism gives equivariance on $S$.
+
+Specialization is restriction from an extension to a neighbourhood of $S$. The comparison of the finite coefficient tower on this neighbourhood with rational restriction is the tube comparison \decl{lean/Bridge/DyadicFinal.lean}{45}{full_ar}. It gives \eqref{transport} before quotient on arbitrarily small sectors. Composition with the equivariant quotient gives \eqref{transport}. This is a dyadic argument for the geometric lift. Simultaneity at all primes in the final answer comes from Section~\ref{transfer}.
+\proofref{\decl{lean/Bridge/ReadingPD.lean}{51}{marked_pair}, \decl{lean/Bridge/ReadingTwist.lean}{45}{twist_matrix}, \decl{lean/Bridge/ReadingCenter.lean}{23}{central_arithmetic}, \decl{lean/Bridge/DyadicFinal.lean}{64}{projected_ar}, \decl{lean/Bridge/ReadingFinal.lean}{24}{arithmetic}.}
+
+\subsection{The two limit conditions}
+Write $N=\log T$ on the primitive quotient and $\mathcal F(z)$ for its period filtration on a half-plane after the unipotent base change. The coordinate is normalized so one turn translates $z$ by $1$. The limit criterion asks for
+\begin{align}
+ B(W_{-k} M)&\subset\im N^k &&(k\ge1),\label{neg}\\
+ v\in F^j M_\C&\ \Longrightarrow\
+ u_n\longrightarrow Bv,\quad
+ u_n\in e^{-z_nN}\mathcal F^j(z_n)\quad(n\gg0) .\label{flag}
+\end{align}
+In \eqref{neg} use the initial mark. In \eqref{flag}, at each mark with injective coefficient evaluation there must be one sequence $\operatorname{Im} z_n\to+\infty$ working for all $j,v$, with approximants depending on them. The distinction between a weight inclusion and a statement about an ordinary limit is crucial.
+
+\begin{lemma}[Weak metric test]\label{weak}
+Let $Q$ be the fixed polarization of the quotient and $\|\cdot\|_y$ its positive Hodge norm at $iy$. For any $k\geq1$, condition \eqref{neg} at $k$ follows from
+\begin{equation}\label{weaktest}
+     \liminf_{y\to+\infty} y^{k-1}\|Bv\|_y^2=0
+                   \qquad(v\in W_{-k}M).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $N^k w=0$. The monodromy weight filtration centred at zero contains $\ker N^k$ in weight at most $k-1$. For instance, on a Jordan string of length $l+1$ the weights run from $-l$ to $l$ by twos, and the bottom $\min(k,l+1)$ positions have weights at most $k-1$. The fixed-vector growth theorem for the polarized period disk \cite{oai} gives $\|w\|_y^2\leq C_w y^{k-1}$ for large $y$. The polarization inequality yields
+\[
+ |Q(w,Bv)|^2\leq\|w\|_y^2\|Bv\|_y^2
+                 \leq C_w y^{k-1}\|Bv\|_y^2.
+\]
+The left side is constant, so it vanishes. Nondegeneracy and skew adjointness of $N$ identify $(\ker N^k)^\perp$ with $\im N^k$. This proves the claim without choosing a basis of $W_{-k}$ or one sequence common to all $v$.
+\end{proof}
+\proofref{\decl{lean/Bridge/CuspMetricLow.lean}{69}{negative_of_weak_metric}, \decl{lean/Bridge/CuspMetricLow.lean}{51}{skew_range_of_annihilates}, \decl{lean/Bridge/CuspGauge.lean}{19}{NegativeLifts}.}
+
+\subsection{Approximation in the Hodge filtration}
+We explain the separate filtered estimate, using the full nearby cohomology before projection. For $v\in F^j M_\C$ and every integer $b$, the estimate is
+\begin{equation}\label{rapid}
+  \text{for all sufficiently large }y,\qquad
+  \inf_{\xi\in F^j V(iy)}\|B_0v-\xi\|_{V,y}^2\le 2 y^b.
+\end{equation}
+There are two issues here. The period class has to be the actual marked column, and the correction making a form filtered must remain controlled where it is cut off.
+
+The cycle transport theorem for a connected marked fibre supplies one common nonzero rational rescaling of the comparison columns at each required mark. If it is $\lambda$, apply the open representative construction to $\lambda^{-1}v$. Linearity of the integral pairing makes the spread form represent $B_0v$. This is the normalization in \decl{lean/Bridge/ReadingNormal.lean}{34}{read_normal}. A scalar chosen separately for every entry would not give the matrix identity.
+
+The filtered open representative theorem \decl{lean/Bridge/ReadingHodgeLimit.lean}{43}{filtered_limit} supplies a degree $m$ form $\alpha$ supported off the boundary and a correction $h$ with $\alpha+dh$ in filtration $j+a$. More precisely, for a logarithmic pole with local equation there is an integer $l>0$ such that for all small $u>0$ the representative vanishes where the pole radius is at most $u^l$. The primitive can be taken with spread bounded by $u$ on the corresponding part of the ambient space. This uses vanishing of its tangential restrictions along the boundary. The estimate for the actual moving fibre puts the transition region within this range for $u=y^{-A}$, for every fixed positive integer $A$ and sufficiently large $y$.
+
+The cutoff estimate \decl{lean/Bridge/CuspVariableFlag.lean}{30}{Mask.variable_flag} now gives a closed representative of the same class and a filtered form whose difference has squared energy at most $K h^0_y u$, where $h^0_y$ is the dimension of harmonic degree zero. The filtered form itself need not be closed. Harmonic projection preserves the filtration and estimates the error in cohomology. The marked norm comparison contributes a constant independent of $y$, and $h^0_y$ is bounded by the middle Betti rank as shown below. Choosing $A$ sufficiently large gives \eqref{rapid}.
+\proofref{\decl{lean/Bridge/OpenFinal.lean}{61}{marked_flag_open}, \decl{lean/Bridge/ReadingFlag.lean}{46}{actual_flags}, \decl{lean/Bridge/ReadingHodgeLimit.lean}{52}{specialization_flags}.}
+
+The quotient map is a morphism of polarized variations with uniformly bounded Hodge operator norm in the comparison estimate. Thus \eqref{rapid} holds on the quotient after adjusting the exponent. The fixed-vector growth estimate and its dual bound comparison with a fixed norm by a power of $y$. Also $e^{-iyN}$ is polynomial in $y$, and $NB=0$. Choose the exponent in \eqref{rapid} negative enough to absorb both polynomial losses. Multiplication of the approximants by $e^{-iyN}$ then gives \eqref{flag} on the common sequence $z_n=in$.
+\proofref{\decl{lean/Bridge/CuspMetric.lean}{54}{approaches_of_metric}, \decl{lean/Bridge/CuspMetricPencil.lean}{25}{pencil_metric_checks}, \decl{lean/Bridge/CuspMetricChecks.lean}{36}{limitChecks_of_weak_metric}.}
+
+\section{The estimate for negative weights}\label{decay}
+At weight $-1$ the required statement is decay of the squared length to zero. At weight $-2$ it already requires the product of that length with $y$ to become arbitrarily small. A single estimate tending to zero with unspecified rate cannot justify the deeper steps.
+
+\subsection{Representatives near the intersections}
+Fix the mark, $k\ge2$ and $v\in W_{-k}M_\C$. Normalize as in Section~\ref{flags}. Write $D_i$ for the finitely many ordered components of the boundary in $\bar U$. The compactly supported weight calculation \decl{lean/Bridge/OpenDeepMark.lean}{53}{marked_deep_open} gives a form $\alpha$ supported on a compact subset of $U$, and forms $\gamma_A$ of degree $m-|A|-1$ indexed by subsets of components. They satisfy $d\gamma_\varnothing=\alpha$. For $0<|A|<k$ the identity
+\begin{equation}\label{faces}
+       (\partial\gamma)_A+(-1)^{|A|}d\gamma_A=0,\qquad
+       (\partial\gamma)_A=\sum_{i\in A}(-1)^{\#\{j\in A:j<i\}}\gamma_{A\setminus\{i\}}
+\end{equation}
+is required locally along the intersection of the $D_i$ for $i\in A$. This is the truncated system of primitive equations for the weight condition. It does not assert that every compactly supported class on $U$ is exact on $\bar U$.
+
+Choose logarithmic radii $r_i$ with zero sets $D_i$. Take functions $g_i$ which vanish at the inner radius and equal one beyond the outer radius. There are constants $0<b<c$ and $C>0$ for which the transition can be confined to
+\[
+               e^{-cy}\le r_i\le e^{-by},\qquad
+               \text{logarithmic slope at most }\epsilon_y=C/y .
+\]
+A fixed smooth transition in $(\log r_i+cy)/((c-b)y)$ explains the slope. The nontrivial uniformity in \decl{lean/Bridge/OffReady.lean}{34}{component_profiles} comes from the rate of approach of the moving equation to the boundary. It gives one profile for all components and all good lifts at the chosen height. In the region where the auxiliary spatial cutoff changes on the moving member, some $r_i$ is below the inner radius.
+
+\subsection{An exact cancellation}
+Use the ordered product $e_A$ and the truncated sum $H_{<k}$ given by
+\[
+ e_A=\prod_{i}^{\longrightarrow}
+  \begin{cases}dg_i&i\in A,\\g_i&i\notin A,\end{cases}
+ \qquad
+ H_{<k}=\sum_{|A|<k}e_A\wedge\gamma_A.
+\]
+Products of forms are exterior products. Write
+$\Lambda_k=\sum_{|A|=k}e_A\wedge(\partial\gamma)_A$.
+
+\begin{lemma}[Truncation]\label{truncate}
+For sufficiently large $y$,
+\begin{equation}\label{layer}
+                    \alpha-dH_{<k}=-\Lambda_k.
+\end{equation}
+After spreading and pulling back to the moving member the right side is a closed representative of $B_0v$.
+\end{lemma}
+\begin{proof}
+Differentiating an undifferentiated $g_i$ in $e_A$ adds $i$ to $A$. Moving the new one-form past earlier differentiated factors gives precisely the sign in \eqref{faces}. Differentiating the last factor $\gamma_A$ gives $(-1)^{|A|}$. For $A=\varnothing$, $\prod g_i$ is one on the support of $\alpha$. For $0<|A|<k$ the two terms cancel wherever $e_A$ is nonzero. Indeed all radii with indices in $A$ are then at most $e^{-by}$. By compactness this region eventually lies in the neighbourhood where \eqref{faces} holds. If the intersection is empty the product eventually vanishes. There are only finitely many such conditions. At $|A|=k$ only faces remain, giving \eqref{layer}.
+
+Let $\theta$ denote the spatial cutoff in the spreading operation. Multiplication by $\theta$ can introduce a term $d\theta\wedge H_{<k}$ after pullback. On its possible support one component cutoff and its differential both vanish by the inner-radius property. Every term in $H_{<k}$ contains one of these factors. Thus the extra term is zero on the actual member. This proves exactness of the correction there, so the marked cohomology class is unchanged.
+\end{proof}
+\proofref{\decl{lean/Bridge/ReadingWedge.lean}{14}{coeff}, \decl{lean/Bridge/ReadingStokes.lean}{40}{diff_mix}, \decl{lean/Bridge/ReadingTruncation.lean}{37}{truncate_mix}, \decl{lean/Bridge/ReadingDecay.lean}{19}{corrected_layer}, \decl{lean/Bridge/OffCorrection.lean}{63}{Mask.corrected_mix_class}.}
+
+For $k=2$, the surviving term for $i<j$ contains $dg_i\wedge dg_j$ and the difference $\gamma_{\{j\}}-\gamma_{\{i\}}$. Keeping only the primitive $\gamma_\varnothing$ would leave terms with just one differentiated factor. This small case explains the truncation depth.
+
+\subsection{Energy on the actual fibres}
+\begin{inputth}[Uniform metric estimate]\label{energy}
+Fix an ambient K\"ahler form $\tau$, finitely many logarithmic poles and a finite list of smooth forms serving as coefficients. For a logarithmic profile of slope $\epsilon\in[0,1]$ and a compact holomorphically immersed $m$-fold $f:Y'\to Z$, there is a K\"ahler form $S'$ with $[S']=[f^*\tau]$. For a sum of degree $m$ terms each containing at least $k$ differentiated cutoffs, the remaining scalar factors bounded by one and the form factors from the fixed list, its pulled-back squared energy is bounded by
+\begin{equation}\label{energybd}
+          \dim_\C\mathcal H^0(Y',S')\,K\epsilon^k .
+\end{equation}
+The constant $K$ is independent of the moving member and the profile.
+\end{inputth}
+We recall how the estimate is assembled. The metric construction \decl{lean/Bridge/CuspMetricPull.lean}{35}{metric_uniform} gives a cohomologous metric dominating half the induced metric and controlling the squared size of each cutoff differential by a constant times $\epsilon$. The remaining smooth factors have uniform bounds for the weaker metric by compactness of the ambient space. The exterior product bound therefore contributes a factor $\epsilon^k$ to the squared estimate. The finite sum inequality absorbs the cross terms. The energy comparison in \decl{lean/Bridge/CuspMetricIteration.lean}{18}{uniform_chain_estimate} gives \eqref{energybd} in the normalization of the formal development. It is essential that the change of metric preserve the Betti class, since the period norm below is attached to the original polarization.
+
+\begin{prop}[Weight estimate]\label{depth}
+For every $k\ge1$, \eqref{weaktest} holds on the primitive quotient.
+\end{prop}
+\begin{proof}
+For $k=1$ the single-boundary estimate \decl{lean/Bridge/ReadingWeight.lean}{47}{actual_negative} gives decay on $W_{-1}$ before quotient. For $k\ge2$ apply Lemma~\ref{truncate}. Each term of the spread layer has $k$ differentiated factors, bounded undifferentiated factors and a fixed form coming from a face. Terms with $k>m$ vanish by degree. Apply Input~\ref{energy} with $\epsilon=C/y$ for $y$ sufficiently large.
+
+Write $R_0$ for the common rank of the full middle cohomology of the nearby members. The map on degree zero induced by multiplication by $[S']^a$ is injective. Indeed another multiplication by $[S']^a$ gives the hard Lefschetz isomorphism from degree zero to degree $2m$. Consequently $\dim_\C\mathcal H^0(Y',S')\le R_0$. This bound does not assume the moving member is connected.
+
+In the fixed marking, the Lefschetz matrix is constant. The comparison of the polarized squared length with the energy of a closed representative in any of the cohomologous metrics supplies a constant $B_1$ independent of the member. Thus, before quotient,
+\[
+    y^{k-1}\|B_0v\|_{V,y}^2
+           \le y^{k-1} B_1 R_0 K(C/y)^k
+           =\frac{B_1 R_0 K C^k}{y}.
+\]
+The bound applies at arbitrarily large admissible heights. Constants may depend on the mark, $k$ and $v$. The uniform bound on the quotient morphism transfers the small values to $Bv$. This proves \eqref{weaktest} and hence \eqref{neg} by Lemma~\ref{weak}.
+\end{proof}
+\proofref{\decl{lean/Bridge/CuspMetricLayer.lean}{19}{uniform_layer_estimate}, \decl{lean/Bridge/CuspMetricMarked.lean}{30}{actual_length_modified}, \decl{lean/Bridge/ReadingVolume.lean}{46}{volume_bound}, \decl{lean/Bridge/ReadingFull.lean}{50}{deep_estimate}, \decl{lean/Bridge/ReadingDeep.lean}{57}{actual_limit}.}
+
+
+\section{Completion of the proof}\label{end}
+\begin{prop}\label{completecusp}
+The common cusp realization $(*)$ of Section~\ref{arithmetic} holds.
+\end{prop}
+\begin{proof}
+Using Lemma~\ref{source}, start with the connected affine source, choose its framed compactification, the decorated pencil of Input~\ref{geom}, and one extension on a tube of the central support. Work in a sector where the extension is defined and its marked restriction is constant. Shrink it to the range of Lemma~\ref{inj}. The arithmetic comparison and the limit estimates give witnesses in every sufficiently small sector. They need not be witnessed at the same parameter. Since the two marked specialization matrices agree, the assertions about the limit transfer to the matrix at the arithmetic witness. Equality of the matrices is essential here, since two sets accumulating at zero can be disjoint.
+
+Thus $B$ is a rational injection, satisfies $TB=B$ and \eqref{transport}, and has properties \eqref{neg} and \eqref{flag}. On $\ker N$ the monodromy filtration in degree $-k$ is $\ker N\cap\im N^k$, as is seen on the same strings as in Lemma~\ref{weak}. The nonnegative steps contain $\ker N$. Hence $B$ preserves weights. The limit of the untwisted flags and \eqref{flag} give preservation of the Hodge filtration at the injective marks. The horizontal extension and generic transport theorem for the marked system extends these compatibilities. Horizontality comes from the geometric Gauss--Manin system and is preserved by the twist and dual.
+
+The dual realization criterion \decl{lean/Bridge/SeedDualTest.lean}{36}{DualTest.seeded} now applies. It uses the integral polarization, unipotence, generation from Input~\ref{geom}, and these compatibilities to place the dual as a subsystem of the tuned limit and then dualizes to obtain the required subquotient. This gives the connected affine realization. Taking the two subquotients of Lemma~\ref{source} on the resulting refinement proves $(*)$.
+\end{proof}
+\proofref{\decl{lean/Bridge/KernelEndpoint.lean}{63}{combine}, \decl{lean/Bridge/SharpFinal.lean}{49}{at_boundary_near}, \decl{lean/Bridge/SeedBoundaryTest.lean}{47}{AtBoundary.realize}, \decl{lean/Bridge/KernelEndpoint.lean}{117}{connected_seed}, \decl{lean/Bridge/ReadingFull.lean}{99}{unconditional_deep}.}
+
+\begin{proof}[Proof of Theorem~\ref{ground}]
+Propositions~\ref{completecusp} and \ref{isolation} establish the isolated-point test. Apply Lemma~\ref{persist} and Proposition~\ref{lift}, and write $v=g_i^*w$. Proposition~\ref{algcase} gives the de Rham class $d_X$ for $w$ and a rational Hodge vector $w_{tu}$ at each embedding $tu$ of $\qb$. Set
+\[
+                     d=g^*d_X,\qquad w_t=g_t^*w_{tu}.
+\]
+The Hodge condition follows from functoriality. The period comparison square gives $P_t(d)=\lambda_p w_t$. For every $\sigma i=t$ we have $\sigma iu=tu$. Pulling back the finite equation for $w_{tu}$ gives
+\[
+ E_{\ell,t}(w_t)=g^*E_{\ell,tu}(w_{tu})
+  =\chi_\ell(\sigma)^p g^*E_{\ell,iu}(w)
+  =\chi_\ell(\sigma)^p E_{\ell,i}(v).
+\]
+The same integer works after pullback on the integral towers. Each embedding change extends to an automorphism of $\C$ by matching transcendence bases. Equality at $2$ for any one extension implies equality of the rational vectors. This proves the asserted uniqueness.
+\end{proof}
+\proofref{\decl{lean/Geometry/Lift.lean}{36}{of_lifts}, \decl{lean/Bridge/NumberTarget.lean}{14}{absolute_of_lifts}, \decl{lean/Bridge/ReadingFull.lean}{103}{absolute_hodge_full}, \decl{lean/Bridge/ReadingSolution.lean}{17}{deligne}.}
+
+\begin{proof}[Proof of Theorem~\ref{complex}]
+Choose a finite type model over a finitely generated subfield of $\C$ and pass to its relative algebraic closure $k$ in $\C$. Projectivity and smoothness descend in this model construction. The Cartesian identification at $i:k\hookrightarrow\C$ carries the marked vector to a Hodge vector on the model. Apply Theorem~\ref{ground} at $t=\sigma i$. The Cartesian square for base change identifies its Betti fibre with the complex points of $Y^\sigma$. Transport the vector through this identification. Period base change and the geometric \'etale comparison square give exactly \eqref{eqC}. The integer and the uniqueness transfer through the same square.
+\end{proof}
+\proofref{\decl{lean/Bridge/OpenComplexCase.lean}{19}{paired}, \decl{lean/Bridge/OpenComplexCase.lean}{43}{absolute_of_paired}, \decl{lean/Bridge/ReadingSolution.lean}{20}{deligne_complex}.}
+
+\section{Formal correspondence and provenance}\label{audit}
+The linked declarations use the fixed proof revision of 28 December 2026. The new text reorganizes that proof and records the mathematical inputs used at the reductions. In particular it does not assert that a kernel checked the English interpretation of the definitions. The table follows the dependence from the endpoints down to the final estimate.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.40\linewidth}p{.56\linewidth}@{}}
+\toprule
+\textbf{Mathematical step}&\textbf{Declaration in the fixed sources}\\\midrule
+Theorems~\ref{complex} and \ref{ground} & \file{Submission.lean}{\texttt{Submission.solution}},\newline \file{Submission.lean}{\texttt{Submission.ground\_field}}\\[3pt]
+Algebraic case & \decl{lean/Bridge/AlgebraicTransfer.lean}{14}{algebraic_transfer}\\[3pt]
+Passage to a geometric lift & \decl{lean/Bridge/OneTrail.lean}{144}{lifts_from_one}\\[3pt]
+Two arithmetic tests & \decl{lean/Bridge/K1Arithmetic.lean}{59}{pure_of_cusp}\\[3pt]
+Common source for both rows & \decl{lean/Bridge/TateAffine.lean}{71}{seed_suffices}\\[3pt]
+Arithmetic and limit on one tube & \decl{lean/Bridge/KernelEndpoint.lean}{140}{absolute_of_ar_limit}\\[3pt]
+Remaining weight condition & \decl{lean/Bridge/ReadingEndpoint.lean}{58}{absolute_of_deep}\\[3pt]
+Negative weights & \decl{lean/Bridge/ReadingFull.lean}{50}{deep_estimate}\\[3pt]
+Full ground-field conclusion & \decl{lean/Bridge/ReadingFull.lean}{103}{absolute_hodge_full}\\
+\bottomrule
+\end{tabular}
+\medskip
+
+\paragraph{Reproduction.}
+The fixed revision is \href{\gitroot/commit/\sha}{\texttt{\sha}}.
+The \file{lean/README.md}{reproduction instructions} specify Lean 4.34.1, the pinned mathlib dependency, the source archive and the commands. The \file{lean/reproduction/sources.tsv}{source manifest} records 10,834 files outside mathlib and the toolchain. The \file{lean/reproduction/ADAPTATIONS.md}{adaptation list} distinguishes extracted and assembled modules from unmodified sources.
+
+The \file{lean/evidence/period/joint-kernel.log}{joint replay} covers 1,650 modules using existing compiled imports. The \file{lean/evidence/period/Submission.log}{root check} is separate. The two declarations report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A clean rebuild of the entire dependency tree was outside that replay. The source identifications and interpretation of the target remain open to independent inspection.
+
+\paragraph{Authorship and versions.}
+OpenAI Codex developed the project formalization and prepared the manuscript under the direction of \href{https://github.com/dawncx0825}{Xiru An}. The original trace argument \cite{v1} and its public record remain separately identifiable. The results on arithmetic tensor systems, period estimates and analytic geometry depend extensively on \cite{oai}. The linked assembly points above distinguish those uses from the deductions in this manuscript.
+
+\clearpage\begin{thebibliography}{10}
+\small
+\bibitem{barez} S. Barez, \href{https://hexagonmath.org/2612.04513v1}{Mixed Mumford--Tate comparison at every prime from affine monodromy over $\Q$}, 2026.
+\bibitem{cdk} E. Cattani, P. Deligne and A. Kaplan, \href{https://arxiv.org/abs/alg-geom/9402009}{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{fu} Y. Fu, \href{https://hexagonmath.org/2612.01938v1}{Absolute Hodge classes and the Mumford--Tate conjecture}, research draft, 2026.
+\bibitem{goel} D. Goel, \href{https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/tree/b0c706f1fcc0ee64f82f31828de2fc7b57bd26f6}{Deligne's Absolute Hodge Conjecture Holds for All Smooth Projective Complex Varieties}, version 3, 2026.
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence}{Arithmetic tensor geometry, periods and transcendence} and \href{https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer}{Birch and Swinnerton-Dyer source development}, 2026. File revisions and adaptations are specified in \cite{lean}.
+\bibitem{zy} Y. Zhang and Y. Yang, \href{https://hexagonmath.org/2612.01726v1}{Period loci, Hodge classes and dyadic monodromy}, 2026.
+\bibitem{v1} Xiru An with OpenAI Codex, \href{\gitroot/blob/b56a125a735181776bc092165fac3f373712abec/paper/absolute-hodge.pdf}{Recovering absolute Hodge classes from orbit averages}, version 1, 26 December 2026.
+\bibitem{lean} Xiru An with OpenAI Codex, \href{\gitroot/tree/\sha}{Absolute Hodge classes in Lean}, fixed source revision \texttt{e091ca0d}, 28 December 2026. See also the \file{lean/Solution.md}{proof guide} and \file{lean/Bridge/SpecializationComparison.md}{specialization notes}.
+\end{thebibliography}
+\end{document}
